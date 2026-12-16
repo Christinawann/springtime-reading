@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Your reading · Springtime Daisies</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#FBF5EC;--bg2:#F1E2CB;--card:#FFFDF9;--ink:#4A3427;--mute:#8A7566;--gold:#C9A36B;--rose:#C9707F;--ok:#8C6A4A}
+@media(prefers-color-scheme:dark){:root{--bg:#241C17;--bg2:#2B211B;--card:#30251E;--ink:#F3E8DA;--mute:#BCA998;--gold:#D4B07A;--rose:#E39AA6;--ok:#D8B48C}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font:17px/1.65 Georgia,"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+header img{height:46px;width:auto}.lang{display:flex;gap:6px}
+.lang button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#fff}
+h1{font-weight:400;font-size:24px;line-height:1.3;margin:6px 0 2px;text-align:center}.sub{text-align:center;color:var(--mute);font-size:15px;margin:0 0 14px}
+.hero{display:flex;flex-direction:column;align-items:center;margin:8px 0 18px}
+.hero img.card{width:min(62vw,240px);border-radius:10px;box-shadow:0 8px 24px rgba(74,52,39,.25);border:1px solid var(--gold)}.hero img.card.rev{transform:rotate(180deg)}
+.score{font-size:58px;line-height:1;margin:6px 0 2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px}
+.pair div{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;text-align:center;font-size:15px}
+.meter{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:10px 0}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline}.bar{height:9px;border-radius:99px;background:rgba(201,163,107,.25);margin:6px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--rose));border-radius:99px}.meter p{margin:0;color:var(--mute);font-size:15px}
+section{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin:12px 0}
+section h2{font-weight:400;font-size:18px;margin:0 0 6px;color:var(--ok)}section p{margin:0;white-space:pre-line}
+.blessing{text-align:center;color:var(--rose);font-style:italic;margin:22px 8px 10px}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}footer a{color:var(--ok)}
+.note{background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:16px;text-align:center}
+.fade{animation:f .6s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+</style></head><body><main>
+<header><img src="logo.png" alt="Springtime Daisies"><div class="lang"><button id="bEn" aria-pressed="true">English</button><button id="bZh" aria-pressed="false">中文</button></div></header>
+<div id="out"></div>
+<footer id="foot"></footer></main>
+<script>
+/* ===== Engine (same maths as the kiosk app) ===== */
+function epochDay(iso) { const [y, m, d] = iso.split("-").map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
+/* ---- Compatibility engine: mirrors domain/engine (Zodiac, Bazi, CompatScorer) + ZodiacBaziCompatibilityEngine ---- */
+const ymd = iso => iso.split("-").map(Number);
+const Zodiac = {
+  signIndex(iso) {
+    const [, m, day] = ymd(iso);
+    if ((m === 3 && day >= 21) || (m === 4 && day <= 19)) return 0;
+    if (m === 4 || (m === 5 && day <= 20)) return 1;
+    if (m === 5 || (m === 6 && day <= 20)) return 2;
+    if (m === 6 || (m === 7 && day <= 22)) return 3;
+    if (m === 7 || (m === 8 && day <= 22)) return 4;
+    if (m === 8 || (m === 9 && day <= 22)) return 5;
+    if (m === 9 || (m === 10 && day <= 22)) return 6;
+    if (m === 10 || (m === 11 && day <= 21)) return 7;
+    if (m === 11 || (m === 12 && day <= 21)) return 8;
+    if (m === 12 || (m === 1 && day <= 19)) return 9;
+    if (m === 1 || (m === 2 && day <= 18)) return 10;
+    return 11;
+  },
+  element: s => s % 4, modality: s => s % 3,
+  distance(a, b) { const d = Math.abs(a - b); return Math.min(d, 12 - d); },
+  ELEMENT_KEYS: ["fire", "earth", "air", "water"], MODALITY_KEYS: ["cardinal", "fixed", "mutable"],
+  score(a, b) {
+    const ea = this.element(a), eb = this.element(b), lo = Math.min(ea, eb), hi = Math.max(ea, eb);
+    let base;
+    if (ea === eb) base = 80;
+    else if ((lo === 0 && hi === 2) || (lo === 1 && hi === 3)) base = 88;
+    else if (lo === 0 && hi === 1) base = 55;
+    else if (lo === 2 && hi === 3) base = 58;
+    else if (lo === 0 && hi === 3) base = 45;
+    else base = 50;
+    const sign = { 6: 8, 4: 6, 2: 6, 3: -6, 5: -4, 1: -2, 0: 0 }[this.distance(a, b)];
+    const ma = this.modality(a), mb = this.modality(b);
+    const mod = ma !== mb ? 3 : (ma === 0 ? -4 : ma === 1 ? -3 : 0);
+    return Math.max(30, Math.min(98, base + sign + mod));
+  }
+};
+const Bazi = {
+  STEMS: ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"], BRANCHES: ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"],
+  ANIMALS: ["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"], ELEMENT_KEYS: ["wood","fire","earth","metal","water"],
+  stemElement: s => Math.floor(s / 2),
+  liChunDay(year) {
+    let c, d; if (year > 2000) { c = 3.87; d = year - 2000; } else { c = 4.6295; d = year - 1900; }
+    return Math.floor(d * 0.2422 + c) - Math.floor((d - 1) / 4);
+  },
+  yearPillar(iso) {
+    const [Y, M, D] = ymd(iso);
+    const before = M === 1 || (M === 2 && D < this.liChunDay(Y));
+    const y = before ? Y - 1 : Y; const mod = (n, k) => ((n % k) + k) % k;
+    return { stem: mod(y - 4, 10), branch: mod(y - 4, 12) };
+  },
+  dayPillar(iso) { const idx = (((epochDay(iso) + 17) % 60) + 60) % 60; return { stem: idx % 10, branch: idx % 12 }; },
+  text: p => Bazi.STEMS[p.stem] + Bazi.BRANCHES[p.branch],
+  elementRelation: (a, b) => (((b - a) % 5) + 5) % 5,
+  stemsCombine: (a, b) => Math.abs(a - b) === 5,
+  LIUHE: [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]], SANHE: [[8,0,4],[11,3,7],[2,6,10],[5,9,1]], HAI: [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]],
+  branchRelation(a, b) {
+    const inPairs = l => l.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+    if (a === b) return "same";
+    if (inPairs(this.LIUHE)) return "liuhe";
+    if (this.SANHE.some(g => g.includes(a) && g.includes(b))) return "sanhe";
+    if (Math.abs(a - b) === 6) return "chong";
+    if (inPairs(this.HAI)) return "hai";
+    return "neutral";
+  },
+  branchScore: r => ({ liuhe: 92, sanhe: 85, same: 70, neutral: 66, hai: 52, chong: 40 }[r]),
+  stemScore(a, b) {
+    if (this.stemsCombine(a, b)) return 92;
+    const r = this.elementRelation(this.stemElement(a), this.stemElement(b));
+    return (r === 1 || r === 4) ? 82 : r === 0 ? 72 : 58;
+  },
+  score(yA, dA, yB, dB) {
+    return Math.round(0.45 * this.stemScore(dA.stem, dB.stem) + 0.35 * this.branchScore(this.branchRelation(dA.branch, dB.branch)) + 0.20 * this.branchScore(this.branchRelation(yA.branch, yB.branch)));
+  }
+};
+/* Side meters (symmetric): flames / telepathy / co-dependency, 0..100 */
+const MKEY = (ea, eb) => Math.min(ea, eb) * 4 + Math.max(ea, eb);
+const MTAB = v => { const k = [[0,0],[0,1],[0,2],[0,3],[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]; const m = {}; k.forEach((p, i) => m[MKEY(p[0], p[1])] = v[i]); return m; };
+const SPARK_W = MTAB([92,62,90,70,55,55,66,70,60,74]), MIND_W = MTAB([90,62,82,52,90,54,82,90,62,90]), BOND_W = MTAB([58,66,54,70,84,56,90,52,62,92]);
+function meters(sa, sb, ya, da, yb, db) {
+  const key = MKEY(Zodiac.element(sa), Zodiac.element(sb)), d = Zodiac.distance(sa, sb);
+  const combine = Bazi.stemsCombine(da.stem, db.stem), rel = Bazi.elementRelation(Bazi.stemElement(da.stem), Bazi.stemElement(db.stem));
+  const generate = rel === 1 || rel === 4, same = rel === 0;
+  const dayRel = Bazi.branchRelation(da.branch, db.branch), yearRel = Bazi.branchRelation(ya.branch, yb.branch);
+  const r = x => Math.max(30, Math.min(99, Math.round(x)));
+  const sparkWest = SPARK_W[key] + [0,0,4,6,4,-2,8][d];
+  const sparkDay = { liuhe: 92, chong: 88, sanhe: 76, same: 66, hai: 60, neutral: 58 }[dayRel];
+  const sparkStem = combine ? 95 : generate ? 74 : same ? 62 : 78;
+  const mindWest = MIND_W[key] + [4,0,4,-6,6,-6,-2][d];
+  const mindStem = combine ? 88 : same ? 90 : generate ? 85 : 60;
+  const mindYear = { liuhe: 90, sanhe: 88, same: 82, neutral: 66, hai: 52, chong: 48 }[yearRel];
+  const bondStem = generate ? 92 : combine ? 90 : same ? 70 : 66;
+  const bondDay = { liuhe: 90, sanhe: 82, same: 76, neutral: 62, hai: 58, chong: 50 }[dayRel];
+  return { flames: r(0.35 * sparkWest + 0.35 * sparkDay + 0.30 * sparkStem), telepathy: r(0.30 * mindWest + 0.40 * mindStem + 0.30 * mindYear), bond: r(0.30 * BOND_W[key] + 0.35 * bondStem + 0.35 * bondDay) };
+}
+
+/* Compatibility from the numbers in the QR (sign / year pillar / day pillar for each person + advice seed) - no birth dates needed. */
+function analyseN(n) {
+  const [signA, ysA, ybA, dsA, dbA, signB, ysB, ybB, dsB, dbB] = n;
+  const yearA = { stem: ysA, branch: ybA }, dayA = { stem: dsA, branch: dbA }, yearB = { stem: ysB, branch: ybB }, dayB = { stem: dsB, branch: dbB };
+  const westScore = Zodiac.score(signA, signB), baziScore = Bazi.score(yearA, dayA, yearB, dayB);
+  const total = Math.max(38, Math.min(99, Math.round(0.6 * baziScore + 0.4 * westScore)));
+  return { signA, signB, yearA, dayA, yearB, dayB, westScore, baziScore, total, ...meters(signA, signB, yearA, dayA, yearB, dayB) };
+}
+const printable = secs => secs.map(s => `【${s.title}】\n${s.body}`).join("\n\n");
+function compatibility(c, n, seed) {
+  const u = c.ui, r = analyseN(n);
+  const rep = (t, m) => Object.entries(m).reduce((s, [k, v]) => s.split("{" + k + "}").join(v), t);
+  const tier = [...c.tiers].sort((x, y) => y.min - x.min).find(t => r.total >= t.min);
+  const sa = c.signs[r.signA], sb = c.signs[r.signB];
+  const ea = Zodiac.element(r.signA), eb = Zodiac.element(r.signB), ma = Zodiac.modality(r.signA), mb = Zodiac.modality(r.signB);
+  const desc = (who, s, e, m) => rep(u.describe, { who, sign: s.zh, emoji: s.emoji, element: c.elementsWestern[Zodiac.ELEMENT_KEYS[e]], modality: c.modality[Zodiac.MODALITY_KEYS[m]], planet: s.planet, trait: s.trait });
+  const pair = [Zodiac.ELEMENT_KEYS[ea], Zodiac.ELEMENT_KEYS[eb]].sort().join("-");
+  const modText = ma === mb ? c.modalityText["same" + Zodiac.MODALITY_KEYS[ma][0].toUpperCase() + Zodiac.MODALITY_KEYS[ma].slice(1)] : c.modalityText.mixed;
+  const relKey = ["same","neighbor","sextile","square","trine","quincunx","opposite"][Zodiac.distance(r.signA, r.signB)];
+  const western = [desc(u.you, sa, ea, ma), desc(u.they, sb, eb, mb), c.elementPairs[pair], modText, c.signRelation[relKey]].join("\n");
+  const line = (who, y, d) => { const st = c.stems[d.stem]; return rep(u.baziLine, { who, year: Bazi.text(y), animal: c.animals[y.branch], day: Bazi.text(d), stem: Bazi.STEMS[d.stem], label: st.label, nature: st.nature }); };
+  const eA = Bazi.stemElement(r.dayA.stem), eB = Bazi.stemElement(r.dayB.stem);
+  const dmKey = Bazi.stemsCombine(r.dayA.stem, r.dayB.stem) ? "combine" : ["same","aGeneratesB","aControlsB","bControlsA","bGeneratesA"][Bazi.elementRelation(eA, eB)];
+  const dm = rep(c.dayMaster[dmKey], { sa: Bazi.STEMS[r.dayA.stem], sb: Bazi.STEMS[r.dayB.stem], ea: c.elementNames[eA], eb: c.elementNames[eB] });
+  const dayT = rep(c.dayBranch[Bazi.branchRelation(r.dayA.branch, r.dayB.branch)], { ba: Bazi.BRANCHES[r.dayA.branch], bb: Bazi.BRANCHES[r.dayB.branch] });
+  const yearT = rep(c.yearBranch[Bazi.branchRelation(r.yearA.branch, r.yearB.branch)], { ya: Bazi.BRANCHES[r.yearA.branch], yb: Bazi.BRANCHES[r.yearB.branch], aa: c.animals[r.yearA.branch], ab: c.animals[r.yearB.branch] });
+  const bazi = [u.baziIntro, line(u.you, r.yearA, r.dayA), line(u.they, r.yearB, r.dayB), u.dayMasterLabel + dm, u.dayBranchLabel + dayT, u.yearBranchLabel + yearT].join("\n");
+  const el = (eA + eB) % 5, colors = c.lucky.colors[Bazi.ELEMENT_KEYS[el]];
+  const meterList = [["flames", r.flames], ["telepathy", r.telepathy], ["bond", r.bond]].map(([k, v]) => { const m = c.meters[k]; return { name: m.name, percent: v, note: v >= 75 ? m.high : v >= 55 ? m.mid : m.low }; });
+  const sections = [
+    { icon: "✦", title: u.secWestern, body: western }, { icon: "☯︎", title: u.secBazi, body: bazi },
+    { icon: "⚭", title: rep(u.secOverall, { tier: tier.title }), body: rep(u.overall, { total: r.total, bazi: r.baziScore, west: r.westScore, headline: tier.headline, strengths: tier.strengths, challenges: tier.challenges }) },
+    { icon: "❋", title: u.secAdvice, body: tier.suggestions[seed % tier.suggestions.length] },
+    { icon: "✧", title: u.secLucky, body: rep(u.lucky, { color: colors[seed % colors.length], n: seed % 9 + 1 }) },
+    { icon: "❖", title: u.secNote, body: c.disclaimer }
+  ];
+  const pil = (y, d) => rep(u.pillars, { y: Bazi.text(y), d: Bazi.text(d) });
+  return { score: r.total, meters: meterList, tierTitle: tier.title, blessing: tier.blessing, sections, secMeters: u.secMeters,
+           a: `${sa.emoji} ${sa.zh} · ${pil(r.yearA, r.dayA)}`, b: `${sb.emoji} ${sb.zh} · ${pil(r.yearB, r.dayB)}`, printable: printable([{ title: u.secMeters, body: meterList.map(m => `${m.name} ${m.percent}% — ${m.note}`).join("\n") }, ...sections]) };
+}
+const BLESS = {
+  e: ["May clarity and good fortune walk with you today - Springtime Daisies", "Trust the path unfolding; it is gentler than you imagine - Springtime Daisies", "The universe is quietly arranging things for you - Springtime Daisies", "Take a deep breath. You are standing exactly where you should be - Springtime Daisies"],
+  z: ["愿清晰与好运今天与你同行——Springtime Daisies", "相信正在展开的路，它比你想象的更温柔——Springtime Daisies", "宇宙正在悄悄为你安排好一切——Springtime Daisies", "深呼吸，你正好站在该站的地方——Springtime Daisies"]
+};
+function tarot(cards, d, id, rev, pk, bi, lang) {
+  const card = cards.find(c => c.id === id); if (!card) throw new Error("card");
+  const [si, ci, num, di] = pk, ctx = (g, x) => d.ui.ctx.split("{g}").join(g).split("{t}").join(x), [group, n] = id.split("_"), g = d.groups[group];
+  let second = null;
+  if (group === "major") { const k = +n, st = d.stages[k <= 7 ? "1" : k <= 14 ? "2" : "3"]; second = ctx(st.name, rev ? st.rev : st.up); }
+  else { const nn = d.numbers[n]; if (nn) second = ctx(nn.name, rev ? nn.rev : nn.up); }
+  const pool = d.suggestions[group][rev ? "rev" : "up"], colors = (d.lucky.colors[group] || []).length ? d.lucky.colors[group] : [d.ui.defaultColor];
+  const m = rev ? card.reversed : card.upright, zh = lang === "z";
+  const sections = [
+    { icon: "❖", title: zh ? "牌面深意" : "Card Insight", body: [ctx(g.name, rev ? g.rev : g.up), second].filter(Boolean).join("\n") },
+    { icon: "✦", title: zh ? "总体" : "Overall", body: m.general }, { icon: "♡", title: zh ? "爱情" : "Love", body: m.love },
+    { icon: "◈", title: zh ? "事业" : "Career", body: m.career }, { icon: "❂", title: zh ? "财运" : "Money", body: m.money },
+    { icon: "❋", title: zh ? "给你的小建议" : "A Gentle Suggestion", body: pool[si % pool.length] },
+    { icon: "✧", title: zh ? "幸运提示" : "Lucky Notes", body: d.ui.lucky.replace("{c}", colors[ci % colors.length]).replace("{n}", num).replace("{d}", d.lucky.directions[di % d.lucky.directions.length]) }
+  ];
+  return { card, rev, sections, blessing: BLESS[lang][bi % 4] };
+}
+
+/* ===== Page ===== */
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cache = {};
+async function load(name) { if (!cache[name]) cache[name] = fetch("data/" + name + ".json").then(r => { if (!r.ok) throw new Error(name); return r.json(); }); return cache[name]; }
+function parse() {
+  const p = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const lang = p.get("l") === "z" ? "z" : "e";
+  if (p.get("t")) { const a = p.get("t").split("."); if (a.length === 7 && /^[a-z]+_\d\d(_[a-z0-9_]+)?$/i.test(a[0])) return { kind: "t", lang, id: a[0], rev: a[1] === "1", pk: a.slice(2, 6).map(x => parseInt(x, 10) || 0), bi: parseInt(a[6], 10) || 0 }; }
+  if (p.get("c")) { const a = p.get("c").split(".").map(x => parseInt(x, 10)); if (a.length === 11 && a.every(Number.isFinite) && a[0] < 12 && a[5] < 12) return { kind: "c", lang, n: a.slice(0, 10), seed: a[10] }; }
+  return { kind: "none", lang };
+}
+const T = { e: { title: "Your reading", sub: "from the Springtime Oracle Box", up: "Upright", rev: "Reversed", cTitle: "Your compatibility reading", bad: "This link doesn't look right", badSub: "Please scan the QR code on your receipt again.", foot: "Made with care by Springtime Daisies", note: "For reflection and entertainment." },
+            z: { title: "你的解读", sub: "来自 万物复苏 占卜小屋", up: "正位", rev: "逆位", cTitle: "你们的合盘解读", bad: "这个链接似乎不太对", badSub: "请重新扫描小票上的二维码。", foot: "Springtime Daisies 用心制作", note: "仅供参考与娱乐。" } };
+async function render() {
+  const st = parse(), t = T[st.lang], L = st.lang === "z" ? "" : "_en";
+  document.documentElement.lang = st.lang === "z" ? "zh" : "en";
+  $("#bEn").setAttribute("aria-pressed", st.lang === "e"); $("#bZh").setAttribute("aria-pressed", st.lang === "z");
+  $("#foot").innerHTML = `${esc(t.foot)} · <a href="https://instagram.com/springtime_daisies" rel="noopener">@springtime_daisies</a><br>${esc(t.note)}`;
+  const out = $("#out");
+  try {
+    if (st.kind === "t") {
+      const [cards, d] = await Promise.all([load("tarot_cards" + L), load("tarot_depth" + L)]);
+      const r = tarot(cards, d, st.id, st.rev, st.pk, st.bi, st.lang), name = r.card.name;
+      out.innerHTML = `<div class="fade"><h1>${esc(name)}</h1><p class="sub">${st.rev ? t.rev : t.up}</p><div class="hero"><img class="card ${st.rev ? "rev" : ""}" src="cards/${encodeURIComponent(st.id)}.jpg" alt="${esc(name)}"></div>` +
+        r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
+      document.title = name + " · Springtime Daisies";
+    } else if (st.kind === "c") {
+      const c = await load("compatibility_content" + L), r = compatibility(c, st.n, st.seed);
+      out.innerHTML = `<div class="fade"><h1>${esc(t.cTitle)}</h1><p class="sub">${esc(r.tierTitle)}</p><div class="hero"><div class="score">${r.score}</div><div class="sub">/ 100</div><div class="pair"><div>${esc(r.a)}</div><div>${esc(r.b)}</div></div></div>` +
+        `<h2 style="font-weight:400;font-size:18px;color:var(--ok);margin:16px 4px 0">◐ ${esc(r.secMeters)}</h2>` +
+        r.meters.map(m => `<div class="meter"><div class="row"><span>${esc(m.name)}</span><b>${m.percent}%</b></div><div class="bar"><i style="width:${m.percent}%"></i></div><p>${esc(m.note)}</p></div>`).join("") +
+        r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
+      document.title = t.cTitle + " · Springtime Daisies";
+    } else out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`;
+  } catch (e) { out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`; }
+}
+function setLang(l) { const p = new URLSearchParams(location.hash.replace(/^#/, "")); p.set("l", l); history.replaceState(null, "", "#" + p.toString().replace(/%2E/g, ".")); render(); }
+$("#bEn").onclick = () => setLang("e"); $("#bZh").onclick = () => setLang("z");
+addEventListener("hashchange", render); render();
+</script></body></html>

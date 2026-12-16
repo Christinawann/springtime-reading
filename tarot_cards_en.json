@@ -1,0 +1,1250 @@
+[
+ {
+  "id": "major_00_fool",
+  "name": "The Fool",
+  "upright": {
+   "general": "A new beginning is waving at you. Step out with curiosity and trust; you don't need everything ready before you set off.",
+   "love": "Singles: meet someone new with an open heart. Couples: try something fresh together.",
+   "career": "A good time to start a new project or change direction. Act first, refine later.",
+   "money": "Test a new opportunity with a small amount, but don't put everything on it at once."
+  },
+  "reversed": {
+   "general": "Impulse and hesitation are both holding you back. See the direction and the risks clearly before you leap.",
+   "love": "You may be rushing in or freezing up. Work out what you truly want before deciding to move or wait.",
+   "career": "Changing course without a plan can lead you astray. Do your homework first.",
+   "money": "Watch for impulse buys and careless bets. Manage the risk first."
+  }
+ },
+ {
+  "id": "major_01_magician",
+  "name": "The Magician",
+  "upright": {
+   "general": "You already hold the tools you need. Focus your will and turn ideas into action.",
+   "love": "Charm and clear communication open doors. Be sincere and say what you feel.",
+   "career": "Your skills are in demand. A great moment to pitch, launch or show what you can do.",
+   "money": "Resourcefulness pays off. Use what you have creatively to create new income."
+  },
+  "reversed": {
+   "general": "Talent scattered in many directions, or words that don't match deeds. Gather your focus before you act.",
+   "love": "Beware sweet talk or mixed signals. Look for actions that match the words.",
+   "career": "Over-promising or unclear goals will cost you. Pick one thing and do it well.",
+   "money": "Be careful with tempting schemes that sound too good to be true."
+  }
+ },
+ {
+  "id": "major_02_high_priestess",
+  "name": "The High Priestess",
+  "upright": {
+   "general": "Quiet intuition holds the answer. Listen inward and trust what you already sense.",
+   "love": "Deep, unspoken feelings are at play. Let things unfold gently instead of forcing words.",
+   "career": "Knowledge not yet shared is your strength. Observe and wait; the picture will become clear.",
+   "money": "Don't rush a financial decision. Gather information and trust your inner sense of timing."
+  },
+  "reversed": {
+   "general": "You may be ignoring your gut or drowning in other people's opinions. Make space for silence.",
+   "love": "Hidden feelings or secrets blur the connection. Gentle honesty helps.",
+   "career": "Something is missing from the picture at work. Ask more questions before you commit.",
+   "money": "Unclear terms or missing details. Read everything twice before you sign or pay."
+  }
+ },
+ {
+  "id": "major_03_empress",
+  "name": "The Empress",
+  "upright": {
+   "general": "Abundance, beauty and nurturing energy surround you. Enjoy it and let good things grow.",
+   "love": "Warm, affectionate and sensual. A season for loving and being loved.",
+   "career": "Creativity flourishes and projects grow with patient care. Nurture your team and ideas.",
+   "money": "Income grows steadily, and comfort is within reach. Enjoy your results without overspending."
+  },
+  "reversed": {
+   "general": "You may be over-giving or smothering, or neglecting yourself. Return to your own needs.",
+   "love": "Dependence or possessiveness may creep in. Love gives space as well as comfort.",
+   "career": "Creative blocks or burnout from caring for everyone. Rest, then restart gently.",
+   "money": "Spending on comfort can get out of hand. Keep a balanced budget."
+  }
+ },
+ {
+  "id": "major_04_emperor",
+  "name": "The Emperor",
+  "upright": {
+   "general": "Structure, discipline and clear boundaries bring stability. Take charge calmly.",
+   "love": "Commitment and reliability. Steady, protective love is available, as is a need for clear boundaries.",
+   "career": "Leadership and good planning are favoured. Set rules, systems and long-term goals.",
+   "money": "Disciplined budgeting and solid planning build lasting security."
+  },
+  "reversed": {
+   "general": "Rigidity or control is getting in the way. Authority works best when it is flexible.",
+   "love": "Being too controlling, or feeling controlled. Aim for respect instead of power games.",
+   "career": "Strict rules or a difficult boss. Keep your standards while staying adaptable.",
+   "money": "Overly tight control or poor planning. Review your system rather than clamping down harder."
+  }
+ },
+ {
+  "id": "major_05_hierophant",
+  "name": "The Hierophant",
+  "upright": {
+   "general": "Tradition, guidance and shared values are helpful. A mentor or time-tested approach lights the way.",
+   "love": "Serious, committed love with shared values. Family or formal steps may come into focus.",
+   "career": "Learning from experts and following proven methods will serve you. Credentials and training pay off.",
+   "money": "Choose conventional, proven ways to manage money. Steady and trusted beats flashy."
+  },
+  "reversed": {
+   "general": "Outdated rules or pressure to conform feels heavy. Keep what serves you; question the rest.",
+   "love": "Expectations from family or convention weigh on love. Define your own version of commitment.",
+   "career": "Rigid procedures slow you down. Find your own way within the rules.",
+   "money": "Don't follow the crowd with your money. Do your own research."
+  }
+ },
+ {
+  "id": "major_06_lovers",
+  "name": "The Lovers",
+  "upright": {
+   "general": "A meaningful choice or a heartfelt bond. Choose in line with your values and your heart.",
+   "love": "A deep, honest connection with mutual attraction. Choose each other with open eyes.",
+   "career": "A decision about direction or partnership. Choose the path that matches your values.",
+   "money": "Align your spending with what you truly value. Joint ventures go well with trust."
+  },
+  "reversed": {
+   "general": "Misalignment, indecision or temptation clouds the choice. Revisit your values before deciding.",
+   "love": "Communication gaps or doubts about commitment. Talk honestly about what each of you wants.",
+   "career": "A partnership at work may be out of sync. Clarify roles and expectations.",
+   "money": "Disagreements over shared money. Talk openly and set clear agreements."
+  }
+ },
+ {
+  "id": "major_07_chariot",
+  "name": "The Chariot",
+  "upright": {
+   "general": "Willpower and focus carry you to victory. Steer with confidence and keep your direction.",
+   "love": "Move toward love with confidence. A shared goal brings you closer.",
+   "career": "Strong drive and clear goals bring achievement. Push forward with discipline.",
+   "money": "Determined effort brings gains. Keep your eye on the target and stay in control of spending."
+  },
+  "reversed": {
+   "general": "Scattered direction or forcing things. Slow down, regain control and choose a clear heading.",
+   "love": "A power struggle or lack of direction in the relationship. Cooperate rather than compete.",
+   "career": "Overwork or aggression undermines progress. Pace yourself and steer calmly.",
+   "money": "Impulsive moves with money. Pause and plan before pressing the accelerator."
+  }
+ },
+ {
+  "id": "major_08_strength",
+  "name": "Strength",
+  "upright": {
+   "general": "Gentle courage and patience win the day. Real strength is calm, kind and steady.",
+   "love": "Soft, patient love heals. Show compassion to your partner and to yourself.",
+   "career": "Quiet confidence and patience handle pressure well. Lead with kindness and composure.",
+   "money": "Patience and self-control keep your finances steady. Don't let fear drive decisions."
+  },
+  "reversed": {
+   "general": "Self-doubt or low energy. Be gentle with yourself; strength returns with rest and self-kindness.",
+   "love": "Insecurity or temper in the relationship. Soften your inner critic and speak gently.",
+   "career": "Confidence is wobbling. Remember past wins and take small, steady steps.",
+   "money": "Fear or impulse guides your money choices. Wait until you feel calm."
+  }
+ },
+ {
+  "id": "major_09_hermit",
+  "name": "The Hermit",
+  "upright": {
+   "general": "A time to slow down and look within. Solitude and reflection bring clear answers.",
+   "love": "Be sure of what you want before seeking company. Quality over quantity, depth over noise.",
+   "career": "Focused, quiet work and deep expertise are favoured. Consider a mentor or time to think.",
+   "money": "A cautious approach is best. Review your finances calmly before committing."
+  },
+  "reversed": {
+   "general": "Isolation or avoidance is dragging on. Reach out to someone you trust.",
+   "love": "Loneliness or withdrawal in love. Let one person in, a little at a time.",
+   "career": "You may be too cut off from the team. Share what you know and ask for input.",
+   "money": "Over-caution or avoidance of money matters. Face your numbers gently."
+  }
+ },
+ {
+  "id": "major_10_wheel_of_fortune",
+  "name": "Wheel of Fortune",
+  "upright": {
+   "general": "The wheel is turning and luck is shifting in your favour. Go with the change and stay flexible.",
+   "love": "Fate may bring a meaningful encounter or a turning point. Embrace the cycle.",
+   "career": "A turn of events opens a new opportunity. Be ready to adapt.",
+   "money": "Fortunes rise and fall. Make the most of good timing and save for the dips."
+  },
+  "reversed": {
+   "general": "Delays or a downturn feel frustrating, but cycles keep turning. Don't take it personally.",
+   "love": "A rough patch in love. It will pass; keep communicating.",
+   "career": "A setback or restructure at work. Learn from it and prepare for the next upswing.",
+   "money": "A temporary dip in finances. Stay patient and avoid risky bets."
+  }
+ },
+ {
+  "id": "major_11_justice",
+  "name": "Justice",
+  "upright": {
+   "general": "Fairness and truth prevail. Decide with a clear mind and take responsibility for your choices.",
+   "love": "Honest, balanced give-and-take. Be fair and straightforward in love.",
+   "career": "Contracts, decisions and evaluations are fair. Do things properly and by the book.",
+   "money": "Be accurate and fair in money matters. Read terms carefully and pay what is due."
+  },
+  "reversed": {
+   "general": "Unfairness, bias or avoiding accountability. Look honestly at your part in what happened.",
+   "love": "Imbalance in the relationship or unspoken resentment. Aim for honesty and fairness.",
+   "career": "Possible unfair treatment or a delayed decision. Keep records and stay professional.",
+   "money": "Beware errors in paperwork or contracts. Double-check everything."
+  }
+ },
+ {
+  "id": "major_12_hanged_man",
+  "name": "The Hanged Man",
+  "upright": {
+   "general": "A pause that brings a new view. Let go of control and see the situation from another angle.",
+   "love": "Slow down and look at your partner's perspective. Patience will bring clarity.",
+   "career": "Progress is on hold, and that's useful. Reconsider your approach before moving again.",
+   "money": "A good time to wait and reassess. Don't force financial decisions."
+  },
+  "reversed": {
+   "general": "Stalling, sacrifice with no reward, or clinging to the old. Decide what is worth waiting for.",
+   "love": "You may be stuck in a waiting pattern. Make a clear choice about what you want.",
+   "career": "You may be waiting too long or giving more than you get. Set a time limit.",
+   "money": "Money is stuck by indecision. Choose a small step."
+  }
+ },
+ {
+  "id": "major_13_death",
+  "name": "Death",
+  "upright": {
+   "general": "An ending that makes space for renewal. Release what is finished and welcome transformation.",
+   "love": "A chapter in love closes and a deeper or fresher one begins. Let go with grace.",
+   "career": "A role or project ends so a better one can begin. Embrace the change.",
+   "money": "Let go of old financial habits. A reset makes room for healthier ones."
+  },
+  "reversed": {
+   "general": "Resisting change or clinging to the past prolongs the pain. Accept what is over.",
+   "love": "Holding on to a relationship pattern that no longer serves you. Let it transform.",
+   "career": "Fear of change keeps you in the same place. Take a small step toward something new.",
+   "money": "Avoiding a needed financial reset. Face it gently and start fresh."
+  }
+ },
+ {
+  "id": "major_14_temperance",
+  "name": "Temperance",
+  "upright": {
+   "general": "Balance, patience and harmony. Blend opposites and move at a gentle, steady pace.",
+   "love": "A calm, harmonious bond grows through patience and compromise.",
+   "career": "Steady, balanced effort and teamwork work well. Mix creativity with discipline.",
+   "money": "Moderation and balanced spending bring stability. Save as well as enjoy."
+  },
+  "reversed": {
+   "general": "Excess or imbalance in some area of life. Come back to the middle path.",
+   "love": "Out of sync in the relationship. Find a rhythm you both feel good about.",
+   "career": "Overload or inconsistent effort. Re-balance your workload.",
+   "money": "Overspending or inconsistent habits. Return to simple rules."
+  }
+ },
+ {
+  "id": "major_15_devil",
+  "name": "The Devil",
+  "upright": {
+   "general": "Notice what binds you: habits, desires or fears. Awareness is the first step to freedom.",
+   "love": "Strong attraction, but check whether it's healthy. Dependence is not the same as love.",
+   "career": "A job or situation may feel like a trap. See your options and your own power.",
+   "money": "Watch overspending, debt or unhealthy attachments to money. Set limits."
+  },
+  "reversed": {
+   "general": "You are beginning to break free. Release a habit or belief that has held you back.",
+   "love": "Freeing yourself from an unhealthy pattern in love. Choose what feels safe and kind.",
+   "career": "Leaving a draining situation is possible. Take the first step.",
+   "money": "Breaking free of a money habit. Keep going; you're making progress."
+  }
+ },
+ {
+  "id": "major_16_tower",
+  "name": "The Tower",
+  "upright": {
+   "general": "A sudden shake-up clears what was not stable. It is unsettling, but it makes room for a truer foundation.",
+   "love": "A surprising truth or change in love. Face it honestly; something more genuine can grow.",
+   "career": "An unexpected change at work. Stay calm and rebuild on firmer ground.",
+   "money": "A shock to finances is possible. Keep an emergency fund and avoid panic decisions."
+  },
+  "reversed": {
+   "general": "You may be resisting an inevitable change, or the shock is passing. Accept and rebuild gently.",
+   "love": "Avoiding a needed conversation. Better to speak than let it build.",
+   "career": "A disruption is easing, or you're dreading one. Prepare calmly.",
+   "money": "Avoiding a financial truth. Face it early to limit the damage."
+  }
+ },
+ {
+  "id": "major_17_star",
+  "name": "The Star",
+  "upright": {
+   "general": "Hope, healing and renewed faith. A gentle light guides you; stay open and trusting.",
+   "love": "Emotional healing and genuine trust. A tender, hopeful connection is possible.",
+   "career": "Bright prospects. Long-term ideals will be recognised and suit steady growth.",
+   "money": "Finances gradually improve. Keep faith and patience; steady saving pays off."
+  },
+  "reversed": {
+   "general": "Doubt and discouragement dim your hope. Rest, and let small joys refill you.",
+   "love": "Feeling disconnected or disappointed in love. Be kind to yourself; hope returns.",
+   "career": "A lack of confidence in your path. Take one small inspiring step.",
+   "money": "Pessimism about money. Make a simple plan and start small."
+  }
+ },
+ {
+  "id": "major_18_moon",
+  "name": "The Moon",
+  "upright": {
+   "general": "Things are not fully clear. Trust your intuition, move slowly and don't decide while anxious.",
+   "love": "Feelings are mixed or hard to read. Let things become clear before you commit.",
+   "career": "Unclear information or hidden factors. Gather facts before acting.",
+   "money": "Avoid financial decisions made on uncertainty or rumour. Wait for clarity."
+  },
+  "reversed": {
+   "general": "Confusion is clearing. Fears lose their grip as the truth comes to light.",
+   "love": "Misunderstandings fade, and you see more clearly. Communicate honestly.",
+   "career": "The situation is getting clearer. Use what you now see.",
+   "money": "Hidden details come out. Review your finances with fresh eyes."
+  }
+ },
+ {
+  "id": "major_19_sun",
+  "name": "The Sun",
+  "upright": {
+   "general": "Joy, success and vitality. A bright, warm period in which things go well.",
+   "love": "Happy, open and warm love. Share the joy and celebrate together.",
+   "career": "Success, recognition and energy. A great time to show what you can do.",
+   "money": "Good fortune and clarity with money. Enjoy your gains and plan with confidence."
+  },
+  "reversed": {
+   "general": "Joy is dimmed for a while, or expectations are high. Light returns; stay positive.",
+   "love": "A temporary cloud over love. Warmth and honesty bring it back.",
+   "career": "Delay in recognition or lowered energy. Keep going; your work will shine.",
+   "money": "Slower gains. Stay optimistic and patient."
+  }
+ },
+ {
+  "id": "major_20_judgement",
+  "name": "Judgement",
+  "upright": {
+   "general": "A call to awaken. Reflect on the past, forgive, and answer your inner calling.",
+   "love": "A chance to renew a relationship or forgive. Be honest about the past and move forward.",
+   "career": "A turning point in your path. Respond to your true calling and reevaluate.",
+   "money": "A review of your finances leads to a fresh start. Learn from the past."
+  },
+  "reversed": {
+   "general": "Self-doubt or avoiding a needed reckoning. Be kind in self-review and take the lesson.",
+   "love": "Unresolved past issues linger. Forgive and release to move on.",
+   "career": "Hesitation about a big decision. Trust your inner voice.",
+   "money": "Ignoring a financial lesson. Review honestly and adjust."
+  }
+ },
+ {
+  "id": "major_21_world",
+  "name": "The World",
+  "upright": {
+   "general": "Completion and fulfilment. A cycle reaches its goal; celebrate, and prepare for the next chapter.",
+   "love": "A whole, harmonious relationship, or the end of a chapter in love. Appreciate how far you've come.",
+   "career": "A goal is achieved. Recognition and closure; consider the next big step.",
+   "money": "Financial goals are within reach. Enjoy the results and plan the next phase."
+  },
+  "reversed": {
+   "general": "Nearly there but missing a final step. Finish what you started.",
+   "love": "A loose end in love. Complete or close it so you can move on.",
+   "career": "A project almost done but dragging. Push through the last stretch.",
+   "money": "Gains are delayed. Be patient and tie up details."
+  }
+ },
+ {
+  "id": "wands_01_ace",
+  "name": "Ace of Wands",
+  "upright": {
+   "general": "A spark of inspiration and fresh energy. Act on the idea that excites you.",
+   "love": "A burst of attraction or renewed passion. Say yes to the spark.",
+   "career": "A new venture or creative project is ready to begin. Take the first bold step.",
+   "money": "A new income idea or opportunity appears. Start small and see how it grows."
+  },
+  "reversed": {
+   "general": "The spark is delayed or fizzling. Don't force it; find what truly excites you.",
+   "love": "Passion cools or timing is off. Be patient and keep the flame alive gently.",
+   "career": "A false start or lack of direction. Clarify your goal before you begin.",
+   "money": "An opportunity isn't ready yet. Wait and prepare."
+  }
+ },
+ {
+  "id": "wands_02_two",
+  "name": "Two of Wands",
+  "upright": {
+   "general": "You stand at a threshold with options ahead. Plan boldly and think long-term.",
+   "love": "Think about where the relationship is heading. Share your hopes and plans.",
+   "career": "Planning your next move. Look beyond the present and choose a direction.",
+   "money": "Plan carefully for growth. Think about long-term returns."
+  },
+  "reversed": {
+   "general": "Fear of the unknown or poor planning. Decide, and step beyond your comfort zone.",
+   "love": "Indecision about the future together. Talk about what each of you wants.",
+   "career": "Stuck in planning mode. Choose one path and start.",
+   "money": "Hesitating over a financial plan. Do your research and commit."
+  }
+ },
+ {
+  "id": "wands_03_three",
+  "name": "Three of Wands",
+  "upright": {
+   "general": "Your efforts are taking shape and opportunities are coming. Look ahead with confidence.",
+   "love": "Growing togetherness, or someone worth waiting for. Keep a wide horizon.",
+   "career": "Early results arrive. Expand your reach and welcome partners.",
+   "money": "Investments begin to pay off. Think bigger, but stay prudent."
+  },
+  "reversed": {
+   "general": "Delays or frustration with progress. Check your plan and be patient.",
+   "love": "Distance or slow movement in love. Keep communication clear.",
+   "career": "Plans stall or collaborators fall short. Reassess and adjust.",
+   "money": "Slow returns. Don't overextend while you wait."
+  }
+ },
+ {
+  "id": "wands_04_four",
+  "name": "Four of Wands",
+  "upright": {
+   "general": "A moment of stability and celebration. Enjoy what you've built, and share the joy.",
+   "love": "Happy togetherness, a milestone or a warm home. Celebrate your bond.",
+   "career": "A project reaches a happy milestone. Enjoy the team's achievement.",
+   "money": "Solid footing and comfort. A good time to enjoy your progress."
+  },
+  "reversed": {
+   "general": "Tension at home or a delayed celebration. Create peace and stability.",
+   "love": "Lack of harmony in the relationship. Rebuild trust at home.",
+   "career": "Unstable teamwork or an uncomfortable environment. Address the cause.",
+   "money": "Instability in household finances. Settle the basics first."
+  }
+ },
+ {
+  "id": "wands_05_five",
+  "name": "Five of Wands",
+  "upright": {
+   "general": "Friendly competition and clashing ideas. Use the tension to sharpen yourself.",
+   "love": "Minor friction or debates. Keep it playful and don't let it grow into hurt.",
+   "career": "Competition or crowded ideas at work. Stay focused and show your strengths.",
+   "money": "Competition in money matters. Stay alert and plan wisely."
+  },
+  "reversed": {
+   "general": "Conflict is easing, or you avoid it. Resolve things in a peaceful way.",
+   "love": "Tension is settling. Choose peace over winning.",
+   "career": "Disputes calm down. Seek a respectful compromise.",
+   "money": "Avoid unnecessary financial fights. Settle disputes calmly."
+  }
+ },
+ {
+  "id": "wands_06_six",
+  "name": "Six of Wands",
+  "upright": {
+   "general": "Victory and recognition. Accept the praise and keep your confidence.",
+   "love": "Pride in each other, or a public celebration of your bond. Support each other.",
+   "career": "Success and recognition at work. A promotion or praise is likely.",
+   "money": "Rewards from your efforts. Enjoy them, and keep investing wisely."
+  },
+  "reversed": {
+   "general": "Recognition is delayed, or ego gets in the way. Stay humble and keep working.",
+   "love": "Insecurity or comparing yourselves. Celebrate your own pace.",
+   "career": "A lack of acknowledgement. Value your work even if others don't see it yet.",
+   "money": "Gains slow or are overshadowed. Keep a steady plan."
+  }
+ },
+ {
+  "id": "wands_07_seven",
+  "name": "Seven of Wands",
+  "upright": {
+   "general": "Stand your ground. You are in a good position, so hold your values with courage.",
+   "love": "Defend what matters in love, and be clear about your boundaries.",
+   "career": "Competition or challenge. Rely on your skill and keep your position.",
+   "money": "Defend your income and protect your resources. Hold firm."
+  },
+  "reversed": {
+   "general": "Overwhelmed or ready to give up. Pick your battles and conserve energy.",
+   "love": "Defensive or tired. Soften and listen rather than fight.",
+   "career": "Pressure feels too much. Prioritise what truly matters.",
+   "money": "Stress about money. Simplify and protect essentials."
+  }
+ },
+ {
+  "id": "wands_08_eight",
+  "name": "Eight of Wands",
+  "upright": {
+   "general": "Things speed up. Messages, travel and progress move quickly, so act while the energy is high.",
+   "love": "Quick developments, fast messages or a whirlwind romance. Enjoy the pace.",
+   "career": "Rapid progress. Respond quickly and keep momentum.",
+   "money": "Fast-moving opportunities. Check details so haste doesn't cost you."
+  },
+  "reversed": {
+   "general": "Delays, miscommunication or scattered energy. Slow down and line things up.",
+   "love": "Misunderstandings from rushing. Take time to talk.",
+   "career": "Projects stall or scatter. Focus on the key tasks.",
+   "money": "Haste in money matters causes errors. Double-check before you act."
+  }
+ },
+ {
+  "id": "wands_09_nine",
+  "name": "Nine of Wands",
+  "upright": {
+   "general": "You're tired but nearly there. Stay resilient and guard your boundaries.",
+   "love": "You may be cautious after past hurt. Healing takes time; you're stronger than you think.",
+   "career": "Persistence under pressure. Keep going, and don't skip rest.",
+   "money": "Be careful and protect your savings. Hold on a little longer."
+  },
+  "reversed": {
+   "general": "Exhaustion or stubbornness. It's okay to take a break and ask for help.",
+   "love": "Walls up in love. Let someone gently in.",
+   "career": "Burnout looms. Rest and delegate.",
+   "money": "Money stress is wearing you down. Rest before you decide."
+  }
+ },
+ {
+  "id": "wands_10_ten",
+  "name": "Ten of Wands",
+  "upright": {
+   "general": "A heavy load after long effort. Prioritise and share the weight.",
+   "love": "Carrying too much in the relationship. Share responsibilities and communicate.",
+   "career": "Too many responsibilities. Delegate and focus on what matters.",
+   "money": "Heavy financial duties. Simplify and ask for support."
+  },
+  "reversed": {
+   "general": "Put down the burden. You're learning what you can release.",
+   "love": "Releasing relationship burdens. Lighten up together.",
+   "career": "Overwork eases when you delegate. Let go of extra tasks.",
+   "money": "Debts or responsibilities lighten gradually. Keep a clear plan."
+  }
+ },
+ {
+  "id": "wands_11_page",
+  "name": "Page of Wands",
+  "upright": {
+   "general": "A spark of curiosity and a message with news. Explore and try something new.",
+   "love": "A flirty or exciting new connection. Be playful and sincere.",
+   "career": "New ideas, learning and enthusiasm. A good time to experiment.",
+   "money": "A small new opportunity. Try it out without big commitments."
+  },
+  "reversed": {
+   "general": "Scattered energy or ideas not followed through. Choose one thing and finish it.",
+   "love": "Mixed signals or a lack of follow-through. Be clear about intentions.",
+   "career": "Lack of direction, or hasty starts. Plan before you begin.",
+   "money": "Impulsive spending on exciting things. Pause first."
+  }
+ },
+ {
+  "id": "wands_12_knight",
+  "name": "Knight of Wands",
+  "upright": {
+   "general": "Bold, energetic and adventurous. Charge ahead with passion, and keep an eye on direction.",
+   "love": "Passionate pursuit. Exciting, but check whether it's consistent.",
+   "career": "Ambitious action. Move fast on your goals but stay organised.",
+   "money": "Bold ventures can pay off, but avoid taking excessive risk."
+  },
+  "reversed": {
+   "general": "Impulsive or burned out. Slow down and think before acting.",
+   "love": "Hot and cold in love. Aim for consistency.",
+   "career": "Impatience or hasty decisions. Set clear priorities.",
+   "money": "Risky speculation. Wait before moving."
+  }
+ },
+ {
+  "id": "wands_13_queen",
+  "name": "Queen of Wands",
+  "upright": {
+   "general": "Warm, confident and magnetic. Shine with your natural charisma.",
+   "love": "Confident and passionate in love. Be yourself and enjoy your charm.",
+   "career": "Charismatic leadership. Inspire others and make bold plans.",
+   "money": "Resourcefulness and confidence bring income. Back your ideas."
+  },
+  "reversed": {
+   "general": "Insecurity or jealousy dims your glow. Return to your self-worth.",
+   "love": "Jealousy or need for attention. Choose confidence over comparison.",
+   "career": "Overcommitting or fiery temper at work. Cool down before responding.",
+   "money": "Spending to impress. Keep to your budget."
+  }
+ },
+ {
+  "id": "wands_14_king",
+  "name": "King of Wands",
+  "upright": {
+   "general": "A visionary leader with energy and drive. Lead with purpose and inspire others.",
+   "love": "Charismatic and generous in love. Take the lead with warmth.",
+   "career": "Strong leadership and vision. Take initiative and set bold goals.",
+   "money": "Entrepreneurial energy helps. Invest in your vision, with a plan."
+  },
+  "reversed": {
+   "general": "Overbearing, impatient or too hasty. Lead with patience.",
+   "love": "Domineering or restless in love. Listen as well as lead.",
+   "career": "Impulsive decisions or unrealistic expectations. Ground your vision.",
+   "money": "Risky ventures without a plan. Check the facts."
+  }
+ },
+ {
+  "id": "cups_01_ace",
+  "name": "Ace of Cups",
+  "upright": {
+   "general": "A heart opening to new love, joy or creativity. Let feelings flow.",
+   "love": "A new romance or deeper feelings. Open your heart gently.",
+   "career": "A job or project you love begins. Follow what feels meaningful.",
+   "money": "Emotional fulfilment before money. Gifts or gentle gains are possible."
+  },
+  "reversed": {
+   "general": "Feelings blocked or hard to express. Allow yourself to feel.",
+   "love": "Emotional fatigue or a delay in love. Take care of your heart first.",
+   "career": "Lacking passion for the work. Look for what meaning you want.",
+   "money": "Don't spend to fill an emotional gap."
+  }
+ },
+ {
+  "id": "cups_02_two",
+  "name": "Two of Cups",
+  "upright": {
+   "general": "A harmonious partnership based on mutual respect and affection.",
+   "love": "A beautiful connection. Mutual attraction and understanding.",
+   "career": "A good partnership or collaboration. Work well together.",
+   "money": "Joint finances or partnerships go well. Be fair and honest."
+  },
+  "reversed": {
+   "general": "Imbalance or miscommunication in a partnership. Restore mutual respect.",
+   "love": "Distance or imbalance. Talk and listen.",
+   "career": "Conflict between collaborators. Clarify roles and expectations.",
+   "money": "Disagreements over shared money. Keep an open, fair discussion."
+  }
+ },
+ {
+  "id": "cups_03_three",
+  "name": "Three of Cups",
+  "upright": {
+   "general": "Celebration and friendship. Share joy with those you love.",
+   "love": "Joyful social times, or love grows in a group. Enjoy it together.",
+   "career": "Team success and good cooperation. Celebrate your wins.",
+   "money": "Spending on celebrations is likely. Enjoy, but stay within budget."
+  },
+  "reversed": {
+   "general": "Overindulgence or gossip. Keep friendships healthy and kind.",
+   "love": "Third-party drama or social overload. Protect your relationship.",
+   "career": "Gossip or cliques at work. Stay professional.",
+   "money": "Overspending on parties. Keep an eye on the budget."
+  }
+ },
+ {
+  "id": "cups_04_four",
+  "name": "Four of Cups",
+  "upright": {
+   "general": "A moment of reflection. You may be overlooking something good; look again with fresh eyes.",
+   "love": "Boredom or emotional distance. Notice what's being offered to you.",
+   "career": "Unmotivated or discontent at work. Review what you actually want.",
+   "money": "An opportunity is on offer. Don't dismiss it out of apathy."
+  },
+  "reversed": {
+   "general": "You're waking up to what is offered. Re-engage with new openness.",
+   "love": "A renewed interest in love. Give it another look.",
+   "career": "Motivation returns. Take a step toward a new goal.",
+   "money": "A fresh view on money. Consider the options available."
+  }
+ },
+ {
+  "id": "cups_05_five",
+  "name": "Five of Cups",
+  "upright": {
+   "general": "Grief over what's lost. Allow the feelings, then notice what still remains.",
+   "love": "Disappointment in love. Feel it fully, and know that hope remains.",
+   "career": "A setback at work. Learn from it and see what is still possible.",
+   "money": "A financial disappointment. Focus on what remains and rebuild."
+  },
+  "reversed": {
+   "general": "Slowly recovering. You're beginning to move on and find hope.",
+   "love": "Healing after a loss. Accept and look forward.",
+   "career": "Bouncing back from a setback. Use what you've learned.",
+   "money": "Recovering financially. Take small steps."
+  }
+ },
+ {
+  "id": "cups_06_six",
+  "name": "Six of Cups",
+  "upright": {
+   "general": "Nostalgia, kindness and innocence. Reconnect with something sweet from the past.",
+   "love": "A reunion or a sweet, tender connection. Share kindness.",
+   "career": "Helping others or revisiting an earlier path. Share your knowledge.",
+   "money": "Gifts or kindness bring gains. Be generous within your means."
+  },
+  "reversed": {
+   "general": "Stuck in the past. Honour memories while living in the present.",
+   "love": "Idealising an ex or old times. Look at what's here now.",
+   "career": "Old methods no longer serve. Update your approach.",
+   "money": "Living in past habits. Update your financial approach."
+  }
+ },
+ {
+  "id": "cups_07_seven",
+  "name": "Seven of Cups",
+  "upright": {
+   "general": "Many options and dreams. Imagine freely, then choose what is real.",
+   "love": "Many fantasies or choices in love. Be honest about what you want.",
+   "career": "Several opportunities. Narrow down and act on one.",
+   "money": "Unrealistic expectations. Check the facts before investing."
+  },
+  "reversed": {
+   "general": "Clarity emerges. Choose one goal and commit.",
+   "love": "You're seeing the situation as it is. Choose realistically.",
+   "career": "Focus returns and you pick a direction. Take action.",
+   "money": "Finally making a sound financial decision. Stay disciplined."
+  }
+ },
+ {
+  "id": "cups_08_eight",
+  "name": "Eight of Cups",
+  "upright": {
+   "general": "Walking away from what no longer fulfils you. It takes courage to seek more.",
+   "love": "Moving on from an unsatisfying situation. Seek deeper fulfilment.",
+   "career": "Leaving a role or project that no longer suits you. Follow your heart.",
+   "money": "Letting go of old money habits. Seek more meaningful security."
+  },
+  "reversed": {
+   "general": "Fear of leaving, or going back and forth. Decide what is worth staying for.",
+   "love": "Hesitating to leave or return. Be honest about your needs.",
+   "career": "Staying out of fear. Consider a small step toward change.",
+   "money": "Clinging to an unfulfilling financial situation. Explore alternatives."
+  }
+ },
+ {
+  "id": "cups_09_nine",
+  "name": "Nine of Cups",
+  "upright": {
+   "general": "Wishes come true and contentment arrives. Enjoy and be grateful.",
+   "love": "Satisfaction and joy in love. Enjoy the fulfilment.",
+   "career": "Satisfaction in your work. Celebrate your achievements.",
+   "money": "Comfort and enough to enjoy. Be grateful, and treat yourself in moderation."
+  },
+  "reversed": {
+   "general": "Smugness or unfulfilled wishes. Check what would truly satisfy you.",
+   "love": "Dissatisfaction despite having what you wanted. Look deeper.",
+   "career": "Success feels empty. Reconnect with your meaning.",
+   "money": "Overindulgence in spending. Choose real needs."
+  }
+ },
+ {
+  "id": "cups_10_ten",
+  "name": "Ten of Cups",
+  "upright": {
+   "general": "Emotional fulfilment and family harmony. Cherish the happiness you have.",
+   "love": "A loving, stable home life or a deep, lasting bond.",
+   "career": "Fulfilment through shared success. A harmonious team.",
+   "money": "Stability and shared prosperity. Enjoy what you've built together."
+  },
+  "reversed": {
+   "general": "Family tension or broken ideals. Rebuild harmony step by step.",
+   "love": "Relationship strain. Rebuild trust together.",
+   "career": "Disharmony at work. Seek understanding.",
+   "money": "Disagreements over household finances. Keep the family goal in mind."
+  }
+ },
+ {
+  "id": "cups_11_page",
+  "name": "Page of Cups",
+  "upright": {
+   "general": "A gentle message or new feelings. Stay open and curious about what you feel.",
+   "love": "A sweet romantic message or a shy admirer. Respond with an open heart.",
+   "career": "Creative inspiration or a pleasant surprise. Follow your imagination.",
+   "money": "A small gift or a creative way to earn. Trust your intuition."
+  },
+  "reversed": {
+   "general": "Emotional immaturity or mood swings. Be gentle with yourself.",
+   "love": "Insecure feelings or mixed messages. Express yourself honestly.",
+   "career": "Creative block. Take a break and play.",
+   "money": "Spending on emotions. Take time to think it through."
+  }
+ },
+ {
+  "id": "cups_12_knight",
+  "name": "Knight of Cups",
+  "upright": {
+   "general": "A romantic, charming messenger. Follow your heart gracefully.",
+   "love": "Romantic gestures and an invitation. Be sincere and enjoy it.",
+   "career": "A creative offer or opportunity. Follow your passion carefully.",
+   "money": "A pleasant opportunity. Check the details before saying yes."
+  },
+  "reversed": {
+   "general": "Moody or unrealistic. Keep feet on the ground.",
+   "love": "Promises that don't match action. Look for consistency.",
+   "career": "Unrealistic expectations of a job or idea. Be practical.",
+   "money": "Be wary of overly rosy deals. Verify first."
+  }
+ },
+ {
+  "id": "cups_13_queen",
+  "name": "Queen of Cups",
+  "upright": {
+   "general": "Compassionate, intuitive and nurturing. Trust your feelings and care for others.",
+   "love": "Deep emotional understanding. Give and receive love freely.",
+   "career": "Empathy is your strength. Listen to the team and care for people.",
+   "money": "Intuition supports money choices. Combine kindness with practicality."
+  },
+  "reversed": {
+   "general": "Over-sensitive or drained by others. Protect your emotional energy.",
+   "love": "Emotional overwhelm. Set boundaries and take care of yourself.",
+   "career": "Taking on too much emotionally at work. Recharge.",
+   "money": "Letting emotions drive spending. Stay grounded."
+  }
+ },
+ {
+  "id": "cups_14_king",
+  "name": "King of Cups",
+  "upright": {
+   "general": "Emotionally mature and calm. Lead with kindness and balance.",
+   "love": "Calm, caring and reliable love. Show steady affection.",
+   "career": "Diplomatic leadership. Stay composed and compassionate.",
+   "money": "Balanced and wise with money. Use calm judgement."
+  },
+  "reversed": {
+   "general": "Moody or emotionally closed. Don't suppress your feelings.",
+   "love": "Emotional distance or manipulation. Be honest and open.",
+   "career": "Mood swings affect work. Take time to breathe.",
+   "money": "Emotional decisions about money. Pause and think."
+  }
+ },
+ {
+  "id": "swords_01_ace",
+  "name": "Ace of Swords",
+  "upright": {
+   "general": "A moment of clarity and truth. Cut through confusion and speak plainly.",
+   "love": "Honest communication clears the air. Say what you really mean.",
+   "career": "A sharp idea or breakthrough. Decide and act with clarity.",
+   "money": "A clear decision about money. Use facts and logic."
+  },
+  "reversed": {
+   "general": "Confusion or harsh words cloud things. Take a breath before you speak.",
+   "love": "Misunderstanding or cold words in love. Pause, then speak kindly.",
+   "career": "Unclear goals or a rushed decision. Gather facts first.",
+   "money": "Financial muddle. Check the details."
+  }
+ },
+ {
+  "id": "swords_02_two",
+  "name": "Two of Swords",
+  "upright": {
+   "general": "A tough choice and a need for balance. Pause, but don't avoid the decision forever.",
+   "love": "Uncertain feelings or a standoff. Open your heart as well as your mind.",
+   "career": "A decision at a standstill. Gather information and choose.",
+   "money": "Weigh up options calmly before committing funds."
+  },
+  "reversed": {
+   "general": "Indecision or information overload. Trust your instincts and choose.",
+   "love": "The truth is coming out. Face it honestly.",
+   "career": "Choosing at last. Make a decision and move on.",
+   "money": "Time to decide about money. Avoid freezing."
+  }
+ },
+ {
+  "id": "swords_03_three",
+  "name": "Three of Swords",
+  "upright": {
+   "general": "Heartache and painful truth. Let yourself feel, because healing begins with honesty.",
+   "love": "Hurt, disappointment or difficult words. Be kind to your heart.",
+   "career": "A painful setback or disagreement. Learn the lesson and keep your dignity.",
+   "money": "A disappointing financial loss. Be gentle and plan recovery."
+  },
+  "reversed": {
+   "general": "Healing begins. You're releasing pain and finding peace.",
+   "love": "Recovering after heartbreak. Forgive and move forward.",
+   "career": "Letting go of disappointment. Rebuild.",
+   "money": "Recovering from a loss. Take careful steps."
+  }
+ },
+ {
+  "id": "swords_04_four",
+  "name": "Four of Swords",
+  "upright": {
+   "general": "Rest and recovery. Pause and recharge your mind and body.",
+   "love": "Take space to heal. Quiet time strengthens love.",
+   "career": "Take a break to recover from burnout. Resting is productive.",
+   "money": "Pause before big money decisions. Give yourself time."
+  },
+  "reversed": {
+   "general": "Restlessness or burnout. Make real time for rest.",
+   "love": "Avoiding needed rest or reflection. Slow down.",
+   "career": "Returning to action after rest. Ease back in.",
+   "money": "Ready to make plans again. Move forward calmly."
+  }
+ },
+ {
+  "id": "swords_05_five",
+  "name": "Five of Swords",
+  "upright": {
+   "general": "Conflict where winning may cost you. Choose your battles and your words carefully.",
+   "love": "Arguments or hurt pride. Winning isn't worth losing connection.",
+   "career": "Workplace tension. Don't take the bait; keep your integrity.",
+   "money": "Be wary of disputes or unfair deals. Protect yourself."
+  },
+  "reversed": {
+   "general": "Reconciliation or walking away. Let go of the fight.",
+   "love": "Making peace. Choose understanding over being right.",
+   "career": "Letting go of a dispute. Move on with dignity.",
+   "money": "Ending a financial quarrel. Settle and move on."
+  }
+ },
+ {
+  "id": "swords_06_six",
+  "name": "Six of Swords",
+  "upright": {
+   "general": "Moving on to calmer waters. A transition brings relief, even if it feels bittersweet.",
+   "love": "Gentle healing and moving toward peace together.",
+   "career": "A transition to a better situation. Steady progress is coming.",
+   "money": "Gradual improvement. Travel or a shift helps finances."
+  },
+  "reversed": {
+   "general": "Resisting a needed change. Let yourself move forward.",
+   "love": "Leaving unresolved issues behind. Face them to move on.",
+   "career": "Stuck in a hard situation. Seek help.",
+   "money": "A delay in improving finances. Be patient."
+  }
+ },
+ {
+  "id": "swords_07_seven",
+  "name": "Seven of Swords",
+  "upright": {
+   "general": "Be strategic and discreet. Think carefully; not everything needs to be shared.",
+   "love": "Watch for secrets or half-truths. Be honest, and trust carefully.",
+   "career": "Use clever planning, but stay ethical. Beware of shortcuts.",
+   "money": "Watch for deception or carelessness with your valuables."
+  },
+  "reversed": {
+   "general": "Coming clean. Truth comes out and you can fix things.",
+   "love": "Confess or seek the truth. Honesty rebuilds trust.",
+   "career": "Mistakes revealed. Own up and correct.",
+   "money": "Honesty about money brings relief."
+  }
+ },
+ {
+  "id": "swords_08_eight",
+  "name": "Eight of Swords",
+  "upright": {
+   "general": "You feel trapped, but the bindings are loose. Change your thoughts to find your way out.",
+   "love": "Feeling stuck in your own thinking. You're freer than you feel.",
+   "career": "A sense of limitation. See the options you haven't considered.",
+   "money": "Fear of money limits you. Take one practical step."
+  },
+  "reversed": {
+   "general": "Freeing yourself. You're ready to take your power back.",
+   "love": "Breaking free of limiting beliefs. Step forward.",
+   "career": "Breaking out of a restrictive situation. Take action.",
+   "money": "Releasing financial fear. Plan and move ahead."
+  }
+ },
+ {
+  "id": "swords_09_nine",
+  "name": "Nine of Swords",
+  "upright": {
+   "general": "Anxiety and sleepless worries. Share your fears; things look bigger at night.",
+   "love": "Worry about love, or overthinking. Talk it through with someone kind.",
+   "career": "Stress and overwork. Take a break and seek support.",
+   "money": "Money anxiety. Face the numbers and make a small plan."
+  },
+  "reversed": {
+   "general": "Worries ease. Seek help and take care of yourself.",
+   "love": "Healing from anxiety. Slowly let go of worst-case thoughts.",
+   "career": "Stress is reducing. Keep healthy boundaries.",
+   "money": "Financial worries lessen. Keep steady habits."
+  }
+ },
+ {
+  "id": "swords_10_ten",
+  "name": "Ten of Swords",
+  "upright": {
+   "general": "A painful ending that clears the way. The worst is over; a new dawn follows.",
+   "love": "An ending in love. It hurts, but it makes room for something healthier.",
+   "career": "A project or role ends. Learn from it and rise again.",
+   "money": "A financial low point. From here the only way is up; rebuild."
+  },
+  "reversed": {
+   "general": "Recovering, slowly. You've survived the worst.",
+   "love": "Healing after a painful end. Don't relive the past.",
+   "career": "Dragging out a finished situation. Let go.",
+   "money": "Recovering financially. Take it one step at a time."
+  }
+ },
+ {
+  "id": "swords_11_page",
+  "name": "Page of Swords",
+  "upright": {
+   "general": "Curious, alert and eager to learn. Ask questions and gather facts.",
+   "love": "Playful, talkative contact. Keep communication light and honest.",
+   "career": "New ideas and learning. Research and share insights.",
+   "money": "Look into your options. Gather information before spending."
+  },
+  "reversed": {
+   "general": "Careless words or gossip. Think before you speak.",
+   "love": "Words that hurt without meaning to. Be thoughtful.",
+   "career": "Scattered thinking. Organise your ideas.",
+   "money": "Hasty decisions on money. Check the facts."
+  }
+ },
+ {
+  "id": "swords_12_knight",
+  "name": "Knight of Swords",
+  "upright": {
+   "general": "Fast, direct and determined. Act with focus, but mind your words.",
+   "love": "Fast-moving feelings or blunt words. Slow down and be kind.",
+   "career": "Rapid progress on goals. Keep a clear plan.",
+   "money": "Acting quickly can pay off, but check the details."
+  },
+  "reversed": {
+   "general": "Rash or aggressive. Stop and think before acting.",
+   "love": "Harsh words or rushing. Be gentle.",
+   "career": "Burnout from rushing. Pace yourself.",
+   "money": "Hasty money decisions. Pause and verify."
+  }
+ },
+ {
+  "id": "swords_13_queen",
+  "name": "Queen of Swords",
+  "upright": {
+   "general": "Clear-minded, honest and independent. Use your wisdom to cut through noise.",
+   "love": "Honest, direct love. Say what you mean with kindness.",
+   "career": "Sharp judgement and clear communication. Lead with logic.",
+   "money": "Analytical and careful with money. Decide with facts."
+  },
+  "reversed": {
+   "general": "Cold or overly critical. Soften your tone.",
+   "love": "Guarded or harsh in love. Let some warmth in.",
+   "career": "Overly critical at work. Be fair and constructive.",
+   "money": "Too cautious with money. Allow some flexibility."
+  }
+ },
+ {
+  "id": "swords_14_king",
+  "name": "King of Swords",
+  "upright": {
+   "general": "Wise, fair and authoritative. Lead with intellect and truth.",
+   "love": "Mature, honest communication. Strive for fair, clear commitments.",
+   "career": "Strategic thinking and sound decisions. Put expertise to use.",
+   "money": "Sound financial judgement. Use rational planning."
+  },
+  "reversed": {
+   "general": "Cold or controlling. Add empathy to your logic.",
+   "love": "Distance or harshness. Listen with care.",
+   "career": "Overly harsh decisions. Consider others' perspectives.",
+   "money": "Rigid control of money. Be open to advice."
+  }
+ },
+ {
+  "id": "pentacles_01_ace",
+  "name": "Ace of Pentacles",
+  "upright": {
+   "general": "A new opportunity with real foundations. Plant the seed and tend it steadily.",
+   "love": "A stable, promising new beginning. A grounded relationship may begin.",
+   "career": "A new job or business opportunity. Prepare well and grow it.",
+   "money": "A tangible gain or a new source of income. Make good use of it."
+  },
+  "reversed": {
+   "general": "A missed or poorly planned opportunity. Re-plan carefully.",
+   "love": "Hesitating to commit. Take time to build trust.",
+   "career": "A poorly timed offer. Check the details.",
+   "money": "Careless spending. Set a budget."
+  }
+ },
+ {
+  "id": "pentacles_02_two",
+  "name": "Two of Pentacles",
+  "upright": {
+   "general": "Juggling priorities with grace. Stay flexible and adapt.",
+   "love": "Balancing love with busy life. Make time on purpose.",
+   "career": "Multitasking at work. Prioritise and stay organised.",
+   "money": "Balance income and expenses. Keep a flexible budget."
+  },
+  "reversed": {
+   "general": "Overwhelmed by too many demands. Simplify and prioritise.",
+   "love": "Neglecting your relationship while busy. Make space.",
+   "career": "Dropping balls at work. Delegate or reduce commitments.",
+   "money": "Disorganised finances. Reorganise and track spending."
+  }
+ },
+ {
+  "id": "pentacles_03_three",
+  "name": "Three of Pentacles",
+  "upright": {
+   "general": "Teamwork and craftsmanship. Collaborate and build something solid.",
+   "love": "Building a relationship step by step. Work as a team.",
+   "career": "Skilled work is recognised. Collaborate and learn.",
+   "money": "Steady improvement through skill. Invest in your growth."
+  },
+  "reversed": {
+   "general": "Lack of teamwork or poor quality. Check how roles are shared.",
+   "love": "Not on the same page. Communicate your shared plan.",
+   "career": "Disagreements in a team. Clarify standards.",
+   "money": "Low-quality work or false economy. Invest wisely."
+  }
+ },
+ {
+  "id": "pentacles_04_four",
+  "name": "Four of Pentacles",
+  "upright": {
+   "general": "Security and stability. Protect what you've built, but stay open.",
+   "love": "Holding on tightly. Offer trust and let some walls down.",
+   "career": "Secure position at work. Maintain, but don't be rigid.",
+   "money": "Careful saving brings stability. Avoid hoarding out of fear."
+  },
+  "reversed": {
+   "general": "Loosening your grip. You're ready to share and spend wisely.",
+   "love": "Letting go of control. Trust more.",
+   "career": "Release some control over details. Trust the team.",
+   "money": "Relaxing finances. Enjoy responsibly."
+  }
+ },
+ {
+  "id": "pentacles_05_five",
+  "name": "Five of Pentacles",
+  "upright": {
+   "general": "Hardship, but help is near. Reach out and don't struggle alone.",
+   "love": "Feeling left out or worried. Seek comfort and connection.",
+   "career": "A tough period at work. Seek support and resources.",
+   "money": "Financial strain. Ask for help and make a recovery plan."
+  },
+  "reversed": {
+   "general": "Recovery begins. Support returns.",
+   "love": "Recovering from hardship. Accept help.",
+   "career": "Finding your footing again. Keep going.",
+   "money": "Improving finances. Stay careful."
+  }
+ },
+ {
+  "id": "pentacles_06_six",
+  "name": "Six of Pentacles",
+  "upright": {
+   "general": "Generosity and fair exchange. Give and receive with gratitude.",
+   "love": "Balanced, caring give-and-take. Be generous and kind.",
+   "career": "Support from mentors or fair rewards. Share your knowledge.",
+   "money": "A good time to give or receive. Keep things fair."
+  },
+  "reversed": {
+   "general": "Unequal exchange or strings attached. Check the terms.",
+   "love": "Imbalance in giving. Speak up about your needs.",
+   "career": "Unfair arrangements at work. Seek clarity.",
+   "money": "Beware debts or gifts that come with strings."
+  }
+ },
+ {
+  "id": "pentacles_07_seven",
+  "name": "Seven of Pentacles",
+  "upright": {
+   "general": "Patience and review. Assess your efforts and let growth continue.",
+   "love": "A relationship needs patient growth. Don't rush.",
+   "career": "Evaluate your progress. Be patient; results are coming.",
+   "money": "Investments need time. Review and keep cultivating."
+  },
+  "reversed": {
+   "general": "Impatience or poor results. Re-evaluate and adjust the plan.",
+   "love": "Doubt about the relationship's growth. Be patient.",
+   "career": "Frustration with slow progress. Adjust your approach.",
+   "money": "Lack of returns. Reassess and be patient."
+  }
+ },
+ {
+  "id": "pentacles_08_eight",
+  "name": "Eight of Pentacles",
+  "upright": {
+   "general": "Diligent practice and craftsmanship. Focus on improving your skills.",
+   "love": "Putting effort into the relationship. Build slowly and steadily.",
+   "career": "Dedicated learning and quality work. Your skill is growing.",
+   "money": "Hard work pays off. Keep building steadily."
+  },
+  "reversed": {
+   "general": "Perfectionism or boredom. Find fresh motivation.",
+   "love": "Neglecting love for work. Rebalance.",
+   "career": "Burnout from repetitive work. Seek meaningful goals.",
+   "money": "Poor-quality effort. Reflect and adjust."
+  }
+ },
+ {
+  "id": "pentacles_09_nine",
+  "name": "Nine of Pentacles",
+  "upright": {
+   "general": "Independence and well-earned comfort. Enjoy the fruits of your effort.",
+   "love": "Self-sufficient and content. Enjoy your own company and a loving bond.",
+   "career": "Financial independence and success. Enjoy your rewards.",
+   "money": "Comfortable prosperity. Enjoy it gracefully."
+  },
+  "reversed": {
+   "general": "Over-dependence or insecurity about money. Build self-reliance.",
+   "love": "Feeling alone despite comfort. Seek real connection.",
+   "career": "Success feels hollow. Seek meaning.",
+   "money": "Overspending for comfort. Watch the budget."
+  }
+ },
+ {
+  "id": "pentacles_10_ten",
+  "name": "Ten of Pentacles",
+  "upright": {
+   "general": "Lasting wealth, family and legacy. Build for the long term.",
+   "love": "Stable, loving family bonds. A solid future together.",
+   "career": "Long-term success and stable teamwork. Plan ahead.",
+   "money": "Security and inheritance. Plan for the future and share."
+  },
+  "reversed": {
+   "general": "Family disputes or instability. Seek harmony.",
+   "love": "Insecurity about the future together. Talk openly.",
+   "career": "Instability in the workplace. Build a firm foundation.",
+   "money": "Financial disagreements within the family. Make clear plans."
+  }
+ },
+ {
+  "id": "pentacles_11_page",
+  "name": "Page of Pentacles",
+  "upright": {
+   "general": "A diligent student with a practical goal. Learn and start small.",
+   "love": "Sincere, steady beginnings. Take your time getting to know someone.",
+   "career": "A new skill or opportunity to learn. Start with small steps.",
+   "money": "Small but real opportunities. Plan and save."
+  },
+  "reversed": {
+   "general": "Procrastination or lack of focus. Pick one practical step.",
+   "love": "Slow progress in love. Make an effort.",
+   "career": "Missed opportunity from lack of focus. Plan.",
+   "money": "Poor spending habits. Review your plan."
+  }
+ },
+ {
+  "id": "pentacles_12_knight",
+  "name": "Knight of Pentacles",
+  "upright": {
+   "general": "Reliable, patient and hardworking. Steady effort gets there.",
+   "love": "Steady, loyal love. Show commitment through actions.",
+   "career": "Hard work and reliability. Stay consistent to reach your goals.",
+   "money": "Careful, long-term investing. Slow and steady wins."
+  },
+  "reversed": {
+   "general": "Stubborn or stuck in routine. Try something new.",
+   "love": "Boredom or complacency. Add some freshness.",
+   "career": "Stagnation. Add variety to your routine.",
+   "money": "Too cautious or stuck. Consider fresh approaches."
+  }
+ },
+ {
+  "id": "pentacles_13_queen",
+  "name": "Queen of Pentacles",
+  "upright": {
+   "general": "Nurturing, practical and generous. Create comfort and abundance.",
+   "love": "Caring, down-to-earth love. Provide warmth and stability.",
+   "career": "Resourceful and efficient. Balance work and home.",
+   "money": "Practical money management and generosity. Build a nest egg."
+  },
+  "reversed": {
+   "general": "Overworked or neglecting yourself. Prioritise self-care.",
+   "love": "Neglecting your emotional needs. Give yourself care.",
+   "career": "Overextending yourself. Seek balance.",
+   "money": "Spending anxiety. Keep a calm plan."
+  }
+ },
+ {
+  "id": "pentacles_14_king",
+  "name": "King of Pentacles",
+  "upright": {
+   "general": "Successful, secure and generous. Lead with reliability and wisdom.",
+   "love": "Stable, loyal love. Offer security and warmth.",
+   "career": "Business success and leadership. Build solid, lasting results.",
+   "money": "Prosperity and wise investing. Enjoy and share success."
+  },
+  "reversed": {
+   "general": "Materialism or stubbornness. Remember what money can't buy.",
+   "love": "Possessive or workaholic. Make time for love.",
+   "career": "Too focused on status. Value people over things.",
+   "money": "Greed or reckless risk. Return to prudent choices."
+  }
+ }
+]

@@ -1,0 +1,357 @@
+{
+ "signs": [
+  {
+   "zh": "Aries",
+   "en": "Aries",
+   "emoji": "♈",
+   "planet": "Mars",
+   "trait": "Warm, direct and action-oriented; bold in love, like the first spark of firelight"
+  },
+  {
+   "zh": "Taurus",
+   "en": "Taurus",
+   "emoji": "♉",
+   "planet": "Venus",
+   "trait": "Steady and grounded, values comfort and security; slow to warm but loves for the long haul"
+  },
+  {
+   "zh": "Gemini",
+   "en": "Gemini",
+   "emoji": "♊",
+   "planet": "Mercury",
+   "trait": "Quick, curious and chatty; needs freshness and mental connection"
+  },
+  {
+   "zh": "Cancer",
+   "en": "Cancer",
+   "emoji": "♋",
+   "planet": "the Moon",
+   "trait": "Sensitive and home-loving, loyal and caring; great at looking after others and needs soothing too"
+  },
+  {
+   "zh": "Leo",
+   "en": "Leo",
+   "emoji": "♌",
+   "planet": "the Sun",
+   "trait": "Confident and generous, loves to shine; longs to be admired and knows how to love lavishly"
+  },
+  {
+   "zh": "Virgo",
+   "en": "Virgo",
+   "emoji": "♍",
+   "planet": "Mercury",
+   "trait": "Careful and practical, driven to do things well; shows care through actions rather than sweet words"
+  },
+  {
+   "zh": "Libra",
+   "en": "Libra",
+   "emoji": "♎",
+   "planet": "Venus",
+   "trait": "Graceful and balance-seeking; values harmony and fairness and dislikes direct conflict"
+  },
+  {
+   "zh": "Scorpio",
+   "en": "Scorpio",
+   "emoji": "♏",
+   "planet": "Pluto",
+   "trait": "Deep, focused and intuitive; loves and hates intensely and wants complete trust"
+  },
+  {
+   "zh": "Sagittarius",
+   "en": "Sagittarius",
+   "emoji": "♐",
+   "planet": "Jupiter",
+   "trait": "Free, optimistic and adventurous; needs space and a far horizon to run toward together"
+  },
+  {
+   "zh": "Capricorn",
+   "en": "Capricorn",
+   "emoji": "♑",
+   "planet": "Saturn",
+   "trait": "Practical, disciplined and goal-driven; slow to start but extremely reliable"
+  },
+  {
+   "zh": "Aquarius",
+   "en": "Aquarius",
+   "emoji": "♒",
+   "planet": "Uranus",
+   "trait": "Independent and unconventional, rational and full of ideas; wants both love and freedom in a relationship"
+  },
+  {
+   "zh": "Pisces",
+   "en": "Pisces",
+   "emoji": "♓",
+   "planet": "Neptune",
+   "trait": "Romantic and sensitive with a rich imagination; empathetic, and easily absorbed in their own world"
+  }
+ ],
+ "elementsWestern": {
+  "fire": "Fire",
+  "earth": "Earth",
+  "air": "Air",
+  "water": "Water"
+ },
+ "modality": {
+  "cardinal": "Cardinal",
+  "fixed": "Fixed",
+  "mutable": "Mutable"
+ },
+ "elementPairs": {
+  "air-air": "Air meets Air: you think on the same wavelength and can talk all night, igniting each other's curiosity. You both love thinking more than doing, so remember to turn lovely ideas into shared plans.",
+  "air-earth": "Air meets Earth: one loves to fly, the other loves to stay steady. Air brings Earth new ideas and Earth gives Air a place to land. At first you may find each other too airy or too stubborn; once you appreciate the difference it is a golden mix of ideas and follow-through.",
+  "air-fire": "Air meets Fire: air feeds the flame. Together you are full of energy, laughter and drive, encouraging each other's adventures and clicking easily. Just remember to care for each other's feelings when the fire runs hot.",
+  "air-water": "Air meets Water: reason meets feeling. One understands the world with the head, the other with the heart, so early on you may feel misunderstood. When you learn to translate each other's language, you gain closeness that is both deep and fun.",
+  "earth-earth": "Earth meets Earth: grounded with grounded, with similar views on life and money, so planning a future together feels secure. The risk is that life becomes routine, so create small surprises now and then to keep love fresh.",
+  "earth-fire": "Earth meets Fire: fire has drive, earth has staying power. Fire brings passion and direction, earth brings steadiness and patience. When your paces differ you may find each other too fast or too slow; match your rhythms and you'll go fast and steady together.",
+  "earth-water": "Earth meets Water: water nourishes earth and earth holds water, a classic good pairing. It's easy for you to build a warm, secure sense of home, caring for each other in a slow, lasting flow.",
+  "fire-fire": "Fire meets Fire: two flames together are fiery, direct and passionate, and neither likes to lose. In love you're like fireworks, and so are your quarrels. If you take turns being the first to step back, you'll be spectacular together.",
+  "fire-water": "Fire meets Water: they seem opposed, yet together they make steam, a fascinating chemistry. Fire's directness can scald water, and water's sensitivity can douse fire. This pairing needs the most communication and gentleness, but crossing the gap brings the most growth.",
+  "water-water": "Water meets Water: equally delicate and emotional, you can almost sense each other's feelings without a word, so intimacy is high. Beware of amplifying each other's moods and sinking together; if one of you surfaces first, the other can follow."
+ },
+ "modalityText": {
+  "sameCardinal": "You are both Cardinal signs, starters and leaders, so you sometimes compete to be captain. Clear division of roles (you take this part, I take that) makes teamwork much smoother.",
+  "sameFixed": "You are both Fixed signs, loyal and devoted but each with firm convictions and neither keen to yield first. Remember that stubbornness and steadfastness are a thin line apart; a little flexibility makes love steadier.",
+  "sameMutable": "You are both Mutable signs, adaptable and easygoing, so being together feels relaxed and plans change easily. When something big comes up, someone needs to make the call instead of both saying 'we'll see'.",
+  "mixed": "Your modalities complement each other: one starts, another persists or adjusts. A natural division of labour forms and teamwork comes easier than you'd expect."
+ },
+ "signRelation": {
+  "same": "You share the same sun sign, like looking in a mirror: strengths are amplified, and so are weaknesses. You understand each other well, but may be irritated by the same flaws.",
+  "opposite": "Your signs sit opposite each other on the chart, astrology's strongest push-and-pull pairing. The other always has the quality you lack, which attracts you and also tests you.",
+  "trine": "Your signs form a trine (120°), one of the most harmonious and flowing angles in astrology. Energy moves naturally and understanding comes easily.",
+  "sextile": "Your signs form a sextile (60°), a friendly, opportunity-rich angle. You inspire and help each other, and a little initiative brings a lot back.",
+  "square": "Your signs form a square (90°), with friction and tension: moments of irritation are likely, yet it is the pairing that pushes each other to grow the most.",
+  "quincunx": "Your signs form a quincunx (150°), like speaking slightly different dialects; it takes extra adjustment and adapting to find a comfortable way of being together.",
+  "neighbor": "Your signs are neighbours, like both neighbours and counterparts: connected in daily life but often a small step apart in focus. A bit more communication closes that step."
+ },
+ "stems": [
+  {
+   "zh": "甲",
+   "label": "Yang Wood",
+   "nature": "like a towering tree: upright, ambitious and responsible, not easy to bend"
+  },
+  {
+   "zh": "乙",
+   "label": "Yin Wood",
+   "nature": "like flowers and vines: supple, adaptable and good at borrowing strength to grow"
+  },
+  {
+   "zh": "丙",
+   "label": "Yang Fire",
+   "nature": "like the sun: warm, outgoing and open-hearted, bringing warmth wherever it goes"
+  },
+  {
+   "zh": "丁",
+   "label": "Yin Fire",
+   "nature": "like candlelight and starlight: gentle, delicate, reserved and perceptive"
+  },
+  {
+   "zh": "戊",
+   "label": "Yang Earth",
+   "nature": "like a great mountain: steady, dependable and tolerant, someone people feel safe with"
+  },
+  {
+   "zh": "己",
+   "label": "Yin Earth",
+   "nature": "like fertile farmland: practical, modest and good at nourishing and caring for others"
+  },
+  {
+   "zh": "庚",
+   "label": "Yang Metal",
+   "nature": "like a blade or steel: decisive, resolute, loyal and outspoken"
+  },
+  {
+   "zh": "辛",
+   "label": "Yin Metal",
+   "nature": "like jewels and jade: refined, sharp, tasteful and sensitive to detail and beauty"
+  },
+  {
+   "zh": "壬",
+   "label": "Yang Water",
+   "nature": "like rivers and seas: clever, free-flowing and broad-minded, with thoughts that move like water"
+  },
+  {
+   "zh": "癸",
+   "label": "Yin Water",
+   "nature": "like rain and springs: delicate, intuitive and quietly nourishing"
+  }
+ ],
+ "elementNames": [
+  "Wood",
+  "Fire",
+  "Earth",
+  "Metal",
+  "Water"
+ ],
+ "dayMaster": {
+  "combine": "Your Day Master stems combine ({sa} and {sb}). This is the famously romantic 'heavenly stem combination' in BaZi, meaning a natural attraction, a sense of knowing each other at first meeting, like the missing puzzle piece finally found.",
+  "same": "Your Day Masters share the same element (both {ea}), like meeting another version of yourself. Your values and ways of doing things are alike, so understanding comes easily; but you may compare or refuse to yield, so leave room for each to shine.",
+  "aGeneratesB": "Your Day Master is {ea}, which nourishes the other's {eb}: you are the one who gives, nurtures and lifts them, and they grow and feel cared for beside you. Just watch your own energy doesn't run dry, and it is a very warm dynamic.",
+  "bGeneratesA": "Their Day Master is {eb}, which nourishes your {ea}: they are your 'benefactor' partner, often giving support and inspiration at key moments. Give back in return so the energy flows both ways and the bond steadies.",
+  "aControlsB": "Your Day Master is {ea}, which controls the other's {eb}: you naturally lead and take charge, and can sometimes be unintentionally strong. They are motivated by you but may feel pressure; listen more and control becomes accomplishment.",
+  "bControlsA": "Their Day Master is {eb}, which controls your {ea}: they have a 'keeps you in check' influence, which helps you grow and rein in, but can feel restrictive. See it as mutual training rather than tug-of-war and it can make you both better."
+ },
+ "dayBranch": {
+  "liuhe": "Day Branches in Six Harmony ({ba} and {bb} combine): the Day Branch is the 'palace' of love and intimacy, and yours draw together like magnets. Your life rhythms match and it's easy to feel 'this is the one'.",
+  "sanhe": "Day Branches in a Three-Harmony frame ({ba} and {bb} belong to the same group): your love palaces resonate, with similar goals and values. A real 'partner' feeling that suits doing things and growing together.",
+  "same": "Same Day Branch (both {ba}): your habits and emotional needs are very close, so being together is comfortable and familiar. Watch that familiarity doesn't dull freshness.",
+  "chong": "Day Branches in clash ({ba} and {bb} clash): love palaces collide head-on, strongly attracting but also sparking and quarrelling, like fireworks: dazzling, but best at a safe distance. Learning to cool down before you talk is your key lesson.",
+  "hai": "Day Branches in harm ({ba} and {bb} harm): small, hard-to-notice frictions that make it easy to misread each other's kindness. Saying what's on your mind and guessing less resolves most of it.",
+  "neutral": "There is no obvious clash or harmony between {ba} and {bb}: the love palace is calm and neutral, so how it goes depends on how you tend it day to day, with no fated ease or difficulty."
+ },
+ "yearBranch": {
+  "liuhe": "Year Branches in Six Harmony ({aa} and {ab} combine): your animal signs harmonise, so family background, social circles and life fate accept each other easily, and others often see you as a good match.",
+  "sanhe": "Year Branches in Three Harmony ({aa} and {ab} share a group): values and general direction tend to align, like people walking the same road.",
+  "same": "Same Year Branch (both {aa}): the same animal sign means a similar background and era, with lots to talk about.",
+  "chong": "Year Branches in clash ({aa} and {ab} clash): your animal signs clash, so your family attitudes or ways of handling the world differ more and need extra understanding and adjustment.",
+  "hai": "Year Branches in harm ({aa} and {ab} harm): occasional small awkwardness in social matters; a bit more tolerance goes a long way.",
+  "neutral": "No obvious clash or harmony between {aa} and {ab}: the backdrop of your bond is calm and relies on the two of you, not outside forces, to write it."
+ },
+ "tiers": [
+  {
+   "min": 86,
+   "title": "Written in the Stars",
+   "headline": "Almost arranged by destiny: attraction, understanding and complementarity all switched on at once.",
+   "strengths": "Naturally drawn to each other and always something to talk about; you support each other at key moments and easily form shared goals and rhythm.",
+   "challenges": "When things go too smoothly you can take each other for granted and forget thanks and appreciation. Don't leave small issues unspoken just because you 'should' sense them.",
+   "blessing": "May your bond bloom like spring flowers, growing richer with every year - Springtime Daisies",
+   "suggestions": [
+    "Create a small ritual for your relationship, such as a monthly date day, so good fortune is well cherished.",
+    "Write down the three qualities that make your heart flutter most and tell them in person.",
+    "Plan a small shared goal for six months from now, turning understanding into achievement."
+   ]
+  },
+  {
+   "min": 76,
+   "title": "Soulmate Partners",
+   "headline": "Comfortable and mutually supportive, a partnership that can go far together.",
+   "strengths": "Similar values and pace, so communication costs little; you bring out the best in each other.",
+   "challenges": "You may dig in over small things; watch that habit doesn't replace care.",
+   "blessing": "May you walk side by side, each step steady and warm - Springtime Daisies",
+   "suggestions": [
+    "Set aside a phone-free time each week to talk about how you both are and feel.",
+    "When you disagree, begin with 'I understand how you feel', then share your view.",
+    "Try something new that neither of you has done, to keep the relationship fresh."
+   ]
+  },
+  {
+   "min": 66,
+   "title": "Better Together",
+   "headline": "There is understanding and difference, and you shine most when you cover for each other.",
+   "strengths": "Complementary strengths: one's weakness is often the other's strength, and you understand each other more over time.",
+   "challenges": "Different pace and ways of expressing mean a 'I thought you knew' gap can appear.",
+   "blessing": "May your differences become the loveliest scenery between you - Springtime Daisies",
+   "suggestions": [
+    "List the three things you most need the other to understand, then swap; you'll find surprises.",
+    "Replace 'why are you like this' with 'I'd like to understand why you think this way'.",
+    "Set a regular no-pressure venting time so small feelings are released in time."
+   ]
+  },
+  {
+   "min": 56,
+   "title": "Growing Together",
+   "headline": "There are clear differences in this bond, and they bring chances to grow.",
+   "strengths": "You bring each other fresh perspectives; if you're willing to adjust, it can be deeper than an easy relationship.",
+   "challenges": "Differences in values or communication style can lead to friction over small matters; more patience and humour are needed.",
+   "blessing": "May patience and understanding turn your differences into your most special bond - Springtime Daisies",
+   "suggestions": [
+    "Agree on a 'pause word' for arguments, and cool down for ten minutes each before continuing.",
+    "Start with 'I feel...' more and 'you always...' less.",
+    "See what drives you mad about them as a clue to understanding them, not a flaw."
+   ]
+  },
+  {
+   "min": 0,
+   "title": "Crossing Stars",
+   "headline": "A bond of both challenge and growth, needing more effort in understanding.",
+   "strengths": "These pairings often teach the most: you mirror each other and see sides of yourself you usually can't.",
+   "challenges": "Gaps in understanding and adjustment periods are likely; without communication small misunderstandings can grow.",
+   "blessing": "May sincerity and patience carry you through every adjustment - Springtime Daisies",
+   "suggestions": [
+    "Talk about only one issue at a time, settle the facts first and the feelings afterwards.",
+    "Give each other more space; you don't need to be in sync all the time.",
+    "Find a shared interest as a 'safe zone' and build understanding through lighter things."
+   ]
+  }
+ ],
+ "lucky": {
+  "colors": {
+   "wood": [
+    "Emerald green",
+    "Teal"
+   ],
+   "fire": [
+    "Bright red",
+    "Orange"
+   ],
+   "earth": [
+    "Cream",
+    "Coffee brown"
+   ],
+   "metal": [
+    "Moon white",
+    "Gold"
+   ],
+   "water": [
+    "Indigo",
+    "Deep black"
+   ]
+  }
+ },
+ "disclaimer": "This compatibility reading uses only the two birthdays (no birth time): Western sun signs as support and BaZi Year and Day pillars as the main cross-reference. It is for entertainment and self-exploration and is not a basis for any life decision.",
+ "animals": [
+  "Rat",
+  "Ox",
+  "Tiger",
+  "Rabbit",
+  "Dragon",
+  "Snake",
+  "Horse",
+  "Goat",
+  "Monkey",
+  "Rooster",
+  "Dog",
+  "Pig"
+ ],
+ "ui": {
+  "you": "You",
+  "they": "They",
+  "secWestern": "Star Sign Energy (supporting)",
+  "secBazi": "BaZi Cross-Reference (Year + Day Pillars)",
+  "secOverall": "Overall · {tier}",
+  "secAdvice": "Gentle Advice for You Two",
+  "secLucky": "Lucky Notes",
+  "secNote": "A Kind Note",
+  "overall": "Overall score {total} (BaZi {bazi}, 60% weight; star signs {west}, 40% weight).\n{headline}\nStrengths: {strengths}\nChallenges: {challenges}",
+  "describe": "{who}: {sign} {emoji} ({element} · {modality} sign, ruled by {planet}). {trait}.",
+  "baziIntro": "With no birth time available, we compare the Year Pillar and Day Pillar.",
+  "baziLine": "{who}: Year {year} ({animal}) · Day {day}, Day Master {stem} ({label}), {nature}.",
+  "dayMasterLabel": "Day Master relationship: ",
+  "dayBranchLabel": "Day Branch (love palace): ",
+  "yearBranchLabel": "Year Branch (background of your bond): ",
+  "lucky": "Lucky colour for you two: {color}   Lucky number: {n}",
+  "defaultColor": "Gold",
+  "pillars": "Year {y} · Day {d}",
+  "resultTitle": "Compatibility · {tier} ({score})",
+  "secMeters": "Chemistry Chart"
+ },
+ "meters": {
+  "flames": {
+   "name": "Flames",
+   "high": "Strong spark: instant chemistry, passion that arrives fast and bright",
+   "mid": "There is a spark and warmth; a little romance keeps it glowing",
+   "low": "A slow-burn bond; the spark comes from effort and care"
+  },
+  "telepathy": {
+   "name": "Telepathy",
+   "high": "You almost understand each other without words",
+   "mid": "Mostly in sync, with the odd moment that needs spelling out",
+   "low": "Your wavelengths often differ; ask 'what do you think?' more"
+  },
+  "bond": {
+   "name": "Co-dependency",
+   "high": "A deep reliance on each other; keep some space of your own too",
+   "mid": "Supportive yet independent, a healthy balance",
+   "low": "Strongly independent; closeness needs a little more initiative"
+  }
+ }
+}

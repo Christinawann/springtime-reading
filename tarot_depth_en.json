@@ -1,0 +1,230 @@
+{
+ "groups": {
+  "major": {
+   "name": "Major Arcana · Cards of Destiny",
+   "icon": "✦",
+   "up": "The Major Arcana are the big lessons of life. They don't deal with everyday trivia; they appear at important turning points. This card arriving means the universe is speaking to you seriously: pause and ask what it is really trying to teach you.",
+   "rev": "A reversed Major Arcana card often means the lesson has been delayed, avoided or misunderstood. It is not bad news but an invitation: look honestly at what is blocking you and the lesson can move forward."
+  },
+  "wands": {
+   "name": "Wands · Element of Fire",
+   "icon": "☼",
+   "up": "Wands belong to fire: action, passion, ambition and creativity. When they appear, your energy is being ignited, and what you want to do or chase is ready to be answered with action.",
+   "rev": "Reversed Wands signal fire that is suppressed or burning too fiercely: low drive and fading enthusiasm, or being impulsive and impatient. Steady the flame first, then decide where to burn."
+  },
+  "cups": {
+   "name": "Cups · Element of Water",
+   "icon": "♡",
+   "up": "Cups belong to water: feelings, relationships, intuition and dreams. When they appear, the answer lives in your emotions. Listen to your heart and be open with others, and you'll receive a gentle response.",
+   "rev": "Reversed Cups suggest suppressed emotions, distance in relationships, or being lost in fantasy or the past. Take care of your own feelings first, then decide how to face others."
+  },
+  "swords": {
+   "name": "Swords · Element of Air",
+   "icon": "✠",
+   "up": "Swords belong to air: thought, communication, judgement and truth. When they appear, handle things with a clear mind and honest words, and cut through what is vague.",
+   "rev": "Reversed Swords often mean overthinking, saying the wrong thing, or avoiding the truth. Slow your thoughts, write your worries down and take them apart one by one; they will feel less frightening."
+  },
+  "pentacles": {
+   "name": "Pentacles · Element of Earth",
+   "icon": "⬡",
+   "up": "Pentacles belong to earth: money, work, health and practical foundations. When they appear, steady effort will be seen. Build a solid base and the rewards will follow.",
+   "rev": "Reversed Pentacles may point to anxiety about money or work, or effort pointed the wrong way. Return to the basics of budget, planning and routine; steady the foundations and fortune will steady too."
+  }
+ },
+ "stages": {
+  "1": {
+   "name": "The Fool's Journey · Setting Out",
+   "up": "In the Fool's Journey, cards 0 to 7 are the setting-out stage: discovering the world, building your self and learning the rules. You are in a period of exploration and laying foundations.",
+   "rev": "Reversed in this stage, the foundations may not be firm yet, or you hesitate about a new start. Check your base, then set out."
+  },
+  "2": {
+   "name": "The Fool's Journey · Testing",
+   "up": "Cards 8 to 14 are the testing stage: facing trials, adjusting course and learning balance. You are in a time of turning points and inner integration. It is hard but worthwhile.",
+   "rev": "Reversed here, there is struggle and tug-of-war: some lessons you keep circling around. Face them and the turning point will feel lighter."
+  },
+  "3": {
+   "name": "The Fool's Journey · Awakening",
+   "up": "Cards 15 to 21 are the awakening stage: breaking free, regaining hope and moving toward completion. You are nearing a stage of results and release.",
+   "rev": "Reversed here, results are not quite ripe, or there is an attachment you haven't let go of. Don't rush; there is always one last step before completion."
+  }
+ },
+ "numbers": {
+  "01": {
+   "name": "Ace · Seeds and Beginnings",
+   "up": "Everything starts here: a new seed, a new chance has landed in your hands.",
+   "rev": "The chance hasn't taken shape yet, or you're not ready to catch it. Protect the seed and don't rush it to sprout."
+  },
+  "02": {
+   "name": "Two · Choice and Balance",
+   "up": "Two forces are in dialogue. You face a choice or a partnership, or need balance between two sides.",
+   "rev": "Indecision, imbalance or poor communication. First work out what you truly want."
+  },
+  "03": {
+   "name": "Three · Growth and Collaboration",
+   "up": "Things begin to bear fruit and echo back. Working and sharing with others helps it grow.",
+   "rev": "Teamwork is off or progress is slow. Check roles and expectations; is someone not being heard?"
+  },
+  "04": {
+   "name": "Four · Stability and Pause",
+   "up": "You've reached a stable stage, good for consolidating, resting and building order.",
+   "rev": "Too much stagnation or clinging to old habits. Stability is good, but standing still too long becomes a wall."
+  },
+  "05": {
+   "name": "Five · Conflict and Change",
+   "up": "Variables and friction arrive. They are uncomfortable but are pushing you to adjust and grow.",
+   "rev": "Conflict is easing, or you are avoiding it. Speaking openly is stronger than gritting your teeth."
+  },
+  "06": {
+   "name": "Six · Harmony and Flow",
+   "up": "Things become smoother, with help and rewards. A good time for reflection and sharing.",
+   "rev": "Giving and receiving are not equal, or you dwell too long in nostalgia. Bring your eyes back to the present."
+  },
+  "07": {
+   "name": "Seven · Testing and Reflection",
+   "up": "You're halfway and need to assess and persevere. Your patience and judgement are being tested.",
+   "rev": "Motivation slips or direction is muddled. Stopping to recalibrate beats rushing blindly."
+  },
+  "08": {
+   "name": "Eight · Action and Mastery",
+   "up": "The pace quickens. Focus and effort bring clear progress, a good time to dig in and improve.",
+   "rev": "Busy and frantic, or pushing too hard. Notice your body's signals; slowing down takes you further."
+  },
+  "09": {
+   "name": "Nine · Nearly There",
+   "up": "Near completion. You've gathered a lot and need only a last bit of persistence and care.",
+   "rev": "Fatigue and anxiety tempt you to quit. Hold on a little longer, and don't forget to ask for help."
+  },
+  "10": {
+   "name": "Ten · Completion and Transition",
+   "up": "A cycle reaches its end and the results show, while a new stage is on its way.",
+   "rev": "A heavy load or an ending that isn't clean. Put down burdens that aren't yours to free your hands for the new."
+  },
+  "11": {
+   "name": "Page · Learning and News",
+   "up": "Brings news and fresh inspiration, and the attitude of a curious learner.",
+   "rev": "News is delayed or the mindset isn't mature yet. Don't jump to conclusions; observe and ask more."
+  },
+  "12": {
+   "name": "Knight · Action and Pursuit",
+   "up": "The energy of charging toward a goal: active and focused, but careful not to overdo it.",
+   "rev": "Impulse, procrastination or unclear direction. Confirm the goal before you press the accelerator."
+  },
+  "13": {
+   "name": "Queen · Maturity and Nurture",
+   "up": "A steady influence through maturity, thoughtfulness and inner strength, skilled at caring and insight.",
+   "rev": "Emotional or over-giving. Before you care for others, fill your own cup."
+  },
+  "14": {
+   "name": "King · Mastery and Responsibility",
+   "up": "Command of the situation through experience, authority and responsibility: the energy of deciding and being accountable.",
+   "rev": "Domineering, stubborn, or anxious about losing control. True leadership is steady without pressing down."
+  }
+ },
+ "suggestions": {
+  "major": {
+   "up": [
+    "Make one small, deliberate decision for yourself today to ground this card's energy.",
+    "Find ten quiet minutes and write down the one thing you most want to change right now.",
+    "Be a little more curious and a little less certain about what's changing; the answer will surface on its own."
+   ],
+   "rev": [
+    "Don't rush to a conclusion. Set your thoughts aside and look again later.",
+    "Talk with someone you trust about what you haven't said aloud.",
+    "Do just one thing today: be a little more honest with yourself."
+   ]
+  },
+  "wands": {
+   "up": [
+    "Break your biggest wish into three small steps and complete the first one today.",
+    "Find a way to move your body, such as a walk, exercise or tidying your room, and release the energy.",
+    "Say your idea out loud or send it to a friend, and let it step out of your head into the world."
+   ],
+   "rev": [
+    "Rest or refuel first. Burning steadily beats burning out.",
+    "Cut your to-do list in half and keep only the most important thing.",
+    "Take three deep breaths before replying to the message that has you fired up."
+   ]
+  },
+  "cups": {
+   "up": [
+    "Tell someone you care about one honest thing, even if it's just \"thank you\".",
+    "Give yourself some time: play a song you love, make a warm drink and let your feelings flow.",
+    "Note the small things that warmed your heart today. They are your energy savings."
+   ],
+   "rev": [
+    "Allow yourself to have feelings and write them down instead of pressing them down.",
+    "Spend less time on social content that makes you compare or feel low.",
+    "Make peace with yourself first, then decide whether to reply to that relationship."
+   ]
+  },
+  "swords": {
+   "up": [
+    "Write what's troubling you in three sentences. What you can't put clearly is the real point.",
+    "Before you speak today, pause for a second: is it true, helpful and kind?",
+    "Make one clear decision, even a small one, to free your mind from the tug of war."
+   ],
+   "rev": [
+    "Write your worries on paper, circle what you can control and set the rest down for now.",
+    "Put your phone away for the hour before bed and let your thoughts quiet down.",
+    "Speak to yourself more gently. You don't need to figure everything out at once."
+   ]
+  },
+  "pentacles": {
+   "up": [
+    "Save a small amount for your future self today, or do one small foundation-laying task.",
+    "Tidy your budget or to-do list and put the most important item first.",
+    "Eat a proper meal and sleep early; your body is the foundation of all your luck."
+   ],
+   "rev": [
+    "Take stock of where you are first. You needn't fix it right away; seeing clearly beats panicking.",
+    "Postpone big spending or impulsive decisions and give yourself one night to cool down.",
+    "Turn an uncertain worry into one concrete small action."
+   ]
+  }
+ },
+ "lucky": {
+  "colors": {
+   "major": [
+    "Purple",
+    "Gold",
+    "Indigo"
+   ],
+   "wands": [
+    "Red",
+    "Orange",
+    "Golden yellow"
+   ],
+   "cups": [
+    "Ocean blue",
+    "Silver white",
+    "Soft pink"
+   ],
+   "swords": [
+    "Sky blue",
+    "Silver grey",
+    "White"
+   ],
+   "pentacles": [
+    "Forest green",
+    "Earth brown",
+    "Cream"
+   ]
+  },
+  "directions": [
+   "East",
+   "Southeast",
+   "South",
+   "Southwest",
+   "West",
+   "Northwest",
+   "North",
+   "Northeast"
+  ]
+ },
+ "disclaimer": "Tarot readings are for entertainment and self-reflection and are not medical, legal, investment or other professional advice.",
+ "ui": {
+  "ctx": "{g}: {t}",
+  "lucky": "Lucky colour: {c}   Lucky number: {n}   Lucky direction: {d}",
+  "defaultColor": "Gold"
+ }
+}
