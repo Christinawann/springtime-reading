@@ -193,7 +193,7 @@ function tarot(cards, d, id, rev, pk, bi, lang) {
 /* ===== Page ===== */
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cache = {};
-async function load(name) { if (!cache[name]) cache[name] = fetch("data/" + name + ".json").then(r => { if (!r.ok) throw new Error(name); return r.json(); }); return cache[name]; }
+async function load(name) { if (!cache[name]) cache[name] = fetch(name + ".json").then(r => { if (!r.ok) throw new Error("load:" + name + " (" + r.status + ")"); return r.json(); }, () => { throw new Error("load:" + name + " (offline?)"); }); return cache[name]; }
 function parse() {
   const p = new URLSearchParams(location.hash.replace(/^#/, ""));
   const lang = p.get("l") === "z" ? "z" : "e";
@@ -201,8 +201,8 @@ function parse() {
   if (p.get("c")) { const a = p.get("c").split(".").map(x => parseInt(x, 10)); if (a.length === 11 && a.every(Number.isFinite) && a[0] < 12 && a[5] < 12) return { kind: "c", lang, n: a.slice(0, 10), seed: a[10] }; }
   return { kind: "none", lang };
 }
-const T = { e: { title: "Your reading", sub: "from the Springtime Oracle Box", up: "Upright", rev: "Reversed", cTitle: "Your compatibility reading", bad: "This link doesn't look right", badSub: "Please scan the QR code on your receipt again.", foot: "Made with care by Springtime Daisies", note: "For reflection and entertainment." },
-            z: { title: "你的解读", sub: "来自 万物复苏 占卜小屋", up: "正位", rev: "逆位", cTitle: "你们的合盘解读", bad: "这个链接似乎不太对", badSub: "请重新扫描小票上的二维码。", foot: "Springtime Daisies 用心制作", note: "仅供参考与娱乐。" } };
+const T = { e: { title: "Your reading", sub: "from the Springtime Oracle Box", up: "Upright", rev: "Reversed", cTitle: "Your compatibility reading", bad: "This link doesn't look right", welcome: "Welcome to Springtime Daisies", welcomeSub: "Scan the QR code on your receipt to see your reading here.", loadFail: "We couldn't load your reading", loadSub: "Please check your connection and try again.", badSub: "Please scan the QR code on your receipt again.", foot: "Made with care by Springtime Daisies", note: "For reflection and entertainment." },
+            z: { title: "你的解读", sub: "来自 万物复苏 占卜小屋", up: "正位", rev: "逆位", cTitle: "你们的合盘解读", bad: "这个链接似乎不太对", welcome: "欢迎来到 Springtime Daisies", welcomeSub: "请扫描小票上的二维码，在这里查看你的解读。", loadFail: "暂时无法加载你的解读", loadSub: "请检查网络后重试。", badSub: "请重新扫描小票上的二维码。", foot: "Springtime Daisies 用心制作", note: "仅供参考与娱乐。" } };
 async function render() {
   const st = parse(), t = T[st.lang], L = st.lang === "z" ? "" : "_en";
   document.documentElement.lang = st.lang === "z" ? "zh" : "en";
@@ -213,7 +213,7 @@ async function render() {
     if (st.kind === "t") {
       const [cards, d] = await Promise.all([load("tarot_cards" + L), load("tarot_depth" + L)]);
       const r = tarot(cards, d, st.id, st.rev, st.pk, st.bi, st.lang), name = r.card.name;
-      out.innerHTML = `<div class="fade"><h1>${esc(name)}</h1><p class="sub">${st.rev ? t.rev : t.up}</p><div class="hero"><img class="card ${st.rev ? "rev" : ""}" src="cards/${encodeURIComponent(st.id)}.jpg" alt="${esc(name)}"></div>` +
+      out.innerHTML = `<div class="fade"><h1>${esc(name)}</h1><p class="sub">${st.rev ? t.rev : t.up}</p><div class="hero"><img class="card ${st.rev ? "rev" : ""}" src="${encodeURIComponent(st.id)}.jpg" alt="${esc(name)}"></div>` +
         r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
       document.title = name + " · Springtime Daisies";
     } else if (st.kind === "c") {
@@ -223,8 +223,14 @@ async function render() {
         r.meters.map(m => `<div class="meter"><div class="row"><span>${esc(m.name)}</span><b>${m.percent}%</b></div><div class="bar"><i style="width:${m.percent}%"></i></div><p>${esc(m.note)}</p></div>`).join("") +
         r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
       document.title = t.cTitle + " · Springtime Daisies";
-    } else out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`;
-  } catch (e) { out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`; }
+    } else if (!location.hash || location.hash === "#") out.innerHTML = `<div class="note fade"><h1>${esc(t.welcome)}</h1><p>${esc(t.welcomeSub)}</p></div>`;
+    else out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`;
+  } catch (e) {
+    const m = String(e.message || "");
+    out.innerHTML = m.startsWith("load:")
+      ? `<div class="note"><h1>${esc(t.loadFail)}</h1><p>${esc(t.loadSub)}</p><p style="font-size:13px;color:var(--mute)">${esc(m.slice(5))}</p></div>`
+      : `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`;
+  }
 }
 function setLang(l) { const p = new URLSearchParams(location.hash.replace(/^#/, "")); p.set("l", l); history.replaceState(null, "", "#" + p.toString().replace(/%2E/g, ".")); render(); }
 $("#bEn").onclick = () => setLang("e"); $("#bZh").onclick = () => setLang("z");
