@@ -193,7 +193,7 @@ function tarot(cards, d, id, rev, pk, bi, lang) {
 /* ===== Page ===== */
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cache = {};
-async function load(name) { if (!cache[name]) cache[name] = fetch("data/" + name + ".json").then(r => { if (!r.ok) throw new Error("load:" + name + " (" + r.status + ")"); return r.json(); }, () => { throw new Error("load:" + name + " (offline?)"); }); return cache[name]; }
+async function load(name) { if (!cache[name]) cache[name] = fetch(name + ".json").then(r => { if (!r.ok) throw new Error("load:" + name + " (" + r.status + ")"); return r.json(); }, () => { throw new Error("load:" + name + " (offline?)"); }); return cache[name]; }
 function parse() {
   const p = new URLSearchParams(location.hash.replace(/^#/, ""));
   const lang = p.get("l") === "z" ? "z" : "e";
@@ -213,7 +213,7 @@ async function render() {
     if (st.kind === "t") {
       const [cards, d] = await Promise.all([load("tarot_cards" + L), load("tarot_depth" + L)]);
       const r = tarot(cards, d, st.id, st.rev, st.pk, st.bi, st.lang), name = r.card.name;
-      out.innerHTML = `<div class="fade"><h1>${esc(name)}</h1><p class="sub">${st.rev ? t.rev : t.up}</p><div class="hero"><img class="card ${st.rev ? "rev" : ""}" src="cards/${encodeURIComponent(st.id)}.jpg" alt="${esc(name)}"></div>` +
+      out.innerHTML = `<div class="fade"><h1>${esc(name)}</h1><p class="sub">${st.rev ? t.rev : t.up}</p><div class="hero"><img class="card ${st.rev ? "rev" : ""}" src="${encodeURIComponent(st.id)}.jpg" alt="${esc(name)}"></div>` +
         r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
       document.title = name + " · Springtime Daisies";
     } else if (st.kind === "c") {
@@ -224,12 +224,12 @@ async function render() {
         r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
       document.title = t.cTitle + " · Springtime Daisies";
     } else if (!location.hash || location.hash === "#") out.innerHTML = `<div class="note fade"><h1>${esc(t.welcome)}</h1><p>${esc(t.welcomeSub)}</p></div>`;
-    else out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`;
+    else out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p><p style="font-size:12px;color:var(--mute);word-break:break-all">${esc(decodeURIComponent(location.hash.slice(0,300)))}</p></div>`;
   } catch (e) {
     const m = String(e.message || "");
     out.innerHTML = m.startsWith("load:")
       ? `<div class="note"><h1>${esc(t.loadFail)}</h1><p>${esc(t.loadSub)}</p><p style="font-size:13px;color:var(--mute)">${esc(m.slice(5))}</p></div>`
-      : `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p></div>`;
+      : `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p><p style="font-size:12px;color:var(--mute);word-break:break-all">${esc(decodeURIComponent(location.hash.slice(0,300)))}</p></div>`;
   }
 }
 function setLang(l) { const p = new URLSearchParams(location.hash.replace(/^#/, "")); p.set("l", l); history.replaceState(null, "", "#" + p.toString().replace(/%2E/g, ".")); render(); }
