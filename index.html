@@ -26,10 +26,11 @@ section h2{font-weight:400;font-size:18px;margin:0 0 6px;color:var(--ok)}section
 footer{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}footer a{color:var(--ok)}
 .note{background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:16px;text-align:center}
 .fade{animation:f .6s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="compat_view.css?v=1"></head><body><main>
 <header><img src="logo.png" alt="Springtime Daisies"><div class="lang"><button id="bEn" aria-pressed="true">English</button><button id="bZh" aria-pressed="false">中文</button></div></header>
 <div id="out"></div>
 <footer id="foot"></footer></main>
+<script src="compat_view.js?v=1"></script>
 <script>
 /* ===== Engine (same maths as the kiosk app) ===== */
 function epochDay(iso) { const [y, m, d] = iso.split("-").map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
@@ -218,10 +219,8 @@ async function render() {
       document.title = name + " · Springtime Daisies";
     } else if (st.kind === "c") {
       const c = await load("compatibility_content" + L), r = compatibility(c, st.n, st.seed);
-      out.innerHTML = `<div class="fade"><h1>${esc(t.cTitle)}</h1><p class="sub">${esc(r.tierTitle)}</p><div class="hero"><div class="score">${r.score}</div><div class="sub">/ 100</div><div class="pair"><div>${esc(r.a)}</div><div>${esc(r.b)}</div></div></div>` +
-        `<h2 style="font-weight:400;font-size:18px;color:var(--ok);margin:16px 4px 0">◐ ${esc(r.secMeters)}</h2>` +
-        r.meters.map(m => `<div class="meter"><div class="row"><span>${esc(m.name)}</span><b>${m.percent}%</b></div><div class="bar"><i style="width:${m.percent}%"></i></div><p>${esc(m.note)}</p></div>`).join("") +
-        r.sections.map(s => `<section><h2>${s.icon} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("") + `<p class="blessing">${esc(r.blessing)}</p></div>`;
+      out.innerHTML = `<div class="fade">${CompatView.html({ title: t.cTitle, sub: r.tierTitle, score: r.score, a: r.a, b: r.b, secMeters: r.secMeters, meters: r.meters, sections: r.sections, blessing: r.blessing }, { lang: st.lang })}</div>`;
+      CompatView.mount(out, { title: t.cTitle, sub: r.tierTitle, score: r.score, a: r.a, b: r.b, secMeters: r.secMeters, meters: r.meters, sections: r.sections, blessing: r.blessing }, { lang: st.lang });
       document.title = t.cTitle + " · Springtime Daisies";
     } else if (!location.hash || location.hash === "#") out.innerHTML = `<div class="note fade"><h1>${esc(t.welcome)}</h1><p>${esc(t.welcomeSub)}</p></div>`;
     else out.innerHTML = `<div class="note"><h1>${esc(t.bad)}</h1><p>${esc(t.badSub)}</p><p style="font-size:12px;color:var(--mute);word-break:break-all">${esc(decodeURIComponent(location.hash.slice(0,300)))}</p></div>`;
