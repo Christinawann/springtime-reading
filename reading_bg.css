@@ -1,0 +1,10 @@
+/* Candle-ring photo behind the form and reading screens (everything except the landing page, which has body.landing). */
+body:not(.landing){background:#14100d}
+body:not(.landing):before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,12,8,.40) 0%,rgba(18,12,8,.16) 45%,rgba(18,12,8,.42) 100%),url(reading_bg.jpg) center/cover no-repeat}
+body:not(.landing) header{background:none;padding:4px 2px}
+body:not(.landing) header img{height:50px;width:50px;object-fit:contain;border-radius:50%;background:#F7EDD9;padding:3px;box-shadow:0 0 0 1px rgba(232,201,143,.9),0 4px 14px rgba(0,0,0,.4)}
+body:not(.landing) .lang button{background:rgba(24,16,10,.4);color:#F7EBD3;border-color:rgba(232,201,143,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body:not(.landing) .lang button[aria-pressed=true]{background:#C9A36B;color:#fff;border-color:#C9A36B}
+body:not(.landing) #out{--card:rgba(255,253,247,.93);--soft:rgba(249,236,208,.92);--mute:#6B5748;background:linear-gradient(180deg,rgba(255,247,228,.80),rgba(250,236,208,.70));-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(232,201,143,.85);border-radius:26px;padding:18px 16px 24px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+body:not(.landing) footer{color:#E6D3B0;text-shadow:0 1px 8px rgba(0,0,0,.6)}body:not(.landing) footer a{color:#F3E4C8}
+@media(prefers-color-scheme:dark){body:not(.landing) #out{background:rgba(43,33,27,.72);--card:rgba(58,45,36,.88);--soft:rgba(70,54,42,.88)}}
