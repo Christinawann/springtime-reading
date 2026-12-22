@@ -6,7 +6,7 @@ const SDK = "https://static.airwallex.com/components/sdk/v1/index.js";
 const ORDER_KEY = "springtime_shop_order";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const DEFAULT_PRICES = { TAROT: 555, COMPATIBILITY: 888, WEEKLY: 1111 };
+const DEFAULT_PRICES = { TAROT: 555, COMPATIBILITY: 888, WEEKLY: 1111, SPOUSE: 1999 };
 let prices = { ...DEFAULT_PRICES };
 
 const T = {
@@ -16,6 +16,7 @@ const T = {
     p: {
       TAROT: ["One-Card Tarot Reading", "A single card drawn for you, with insight on overall, love, career, money, a gentle suggestion and lucky notes."],
       COMPATIBILITY: ["Compatibility Reading", "Two birthdays, one reading: Western sun signs and BaZi pillars, with scores, three side-meters and advice."],
+      SPOUSE: ["My Future Spouse", "From your birth date, time and place, a BaZi reading and an illustrated portrait of the kind of person you may share your life with."],
       WEEKLY: ["Full Weekly Fortune", "The next seven days from today, day by day, with your week's theme, brightest and gentler days, love, career, money, wellbeing and a tarot card for the week."],
     },
     buy: "Choose", back: "← Back", pay: "Pay", paying: "Opening secure checkout…",
@@ -27,6 +28,7 @@ const T = {
     notPaid: "We did not receive a payment for this order.", again: "Start again", expired: "This order expired before payment was completed.",
     save: "Keep this link to open your reading again:", copy: "Copy link", copied: "Copied", more: "Get another reading", up: "upright", rev: "reversed",
     cTitle: "Your compatibility reading", sec: "Side meters",
+    bTime: "Time of birth", bUnknown: "I don't know my birth time", bPlace: "Place of birth", bSeek: "Looking for", sHer: "Her", sHim: "Him", sAny: "Anyone", bSolar: "We use your birthplace to adjust your birth time to true solar time. Your details are used once to draw your reading and are never saved on our server.", needTime: "Please enter your birth time, or tick “I don't know my birth time”.", needSeek: "Please choose who you are looking for.",
     tz: "Prices in SGD.", wrong: "This link does not look right.",
   },
   z: {
@@ -35,6 +37,7 @@ const T = {
     p: {
       TAROT: ["单张塔罗解读", "为你抽一张牌，解读总体、爱情、事业、财运，并附小建议与幸运提示。"],
       COMPATIBILITY: ["合盘解读", "输入两人生日：西方星座与八字合参，附评分、三项侧面指标与建议。"],
+      SPOUSE: ["我的未来另一半", "由你的出生日期、时间与地点，推演八字，并绘出你未来另一半的画像与解读。"],
       WEEKLY: ["完整周运势", "从今天起的未来七天，逐日解读，含本周主题、最亮与宜放慢的日子、爱情、事业、财运、身心，以及本周一张塔罗牌。"],
     },
     buy: "选择", back: "← 返回", pay: "付款", paying: "正在打开安全收银台…",
@@ -46,6 +49,7 @@ const T = {
     notPaid: "我们没有收到此订单的付款。", again: "重新开始", expired: "此订单在付款完成前已过期。",
     save: "请保存此链接，以便再次打开你的解读：", copy: "复制链接", copied: "已复制", more: "再来一次解读", up: "正位", rev: "逆位",
     cTitle: "你们的合盘解读", sec: "侧面指标",
+    bTime: "出生时间", bUnknown: "我不知道出生时间", bPlace: "出生地点", bSeek: "我想找", sHer: "她", sHim: "他", sAny: "不限", bSolar: "我们会根据出生地点，把出生时间校正为真太阳时。你的资料只用于为你绘制解读，不会保存在我们的服务器。", needTime: "请填写出生时间，或勾选“我不知道出生时间”。", needSeek: "请选择你想找的对象。",
     tz: "价格以新加坡元计。", wrong: "这个链接似乎不太对。",
   },
 };
@@ -73,12 +77,21 @@ function form(service) {
   const x = t(), today = new Date().toISOString().slice(0, 10);
   const inputs = service === "TAROT" ? `<p class="sub">${esc(x.tarotNote)}</p>`
     : service === "COMPATIBILITY" ? `<label>${esc(x.birthA)}</label><input type="date" id="da" max="${today}"><label>${esc(x.birthB)}</label><input type="date" id="db" max="${today}">`
+    : service === "SPOUSE" ? `<label>${esc(x.birthday)}</label><input type="date" id="da" max="${today}">
+      <label>${esc(x.bTime)}</label><input type="time" id="tm" value="12:00"><label class="chk" style="margin-top:6px"><input type="checkbox" id="tu"><span>${esc(x.bUnknown)}</span></label>
+      <label>${esc(x.bPlace)}</label><select id="pl" class="sel">${window.SpouseEngine.PLACES.map((p, i) => `<option value="${i}">${esc(lang === "z" ? p[1] : p[0])}</option>`).join("")}</select>
+      <label>${esc(x.bSeek)}</label><div class="seg" id="sk"><button type="button" data-v="her">${esc(x.sHer)}</button><button type="button" data-v="him">${esc(x.sHim)}</button><button type="button" data-v="either">${esc(x.sAny)}</button></div>
+      <p class="sub" style="font-size:13px;margin:10px 0 0">${esc(x.bSolar)}</p>`
     : `<label>${esc(x.birthday)}</label><input type="date" id="da" max="${today}">`;
   $("#out").innerHTML = `<div class="fade"><h1>${esc(x.p[service][0])}</h1><p class="sub">${money(prices[service])}</p><div class="box">${inputs}
     <label class="chk"><input type="checkbox" id="ok"><span>${esc(x.agree)}</span></label>
     <details><summary>${esc(x.terms)}</summary><p class="legal">${esc(x.termsBody)}</p></details>
     <div class="err" id="err"></div><div class="row2"><button class="ghost" id="back">${esc(x.back)}</button><button class="cta" id="pay">${esc(x.pay)} ${money(prices[service])}</button></div></div></div>`;
   $("#back").onclick = home;
+  if (service === "SPOUSE") {
+    $("#tu").onchange = () => { $("#tm").disabled = $("#tu").checked; };
+    document.querySelectorAll("#sk button").forEach((b) => (b.onclick = () => { document.querySelectorAll("#sk button").forEach((o) => o.setAttribute("aria-pressed", o === b)); }));
+  }
   $("#pay").onclick = () => pay(service);
 }
 
@@ -86,17 +99,25 @@ async function pay(service) {
   const x = t(), err = (m) => ($("#err").textContent = m), a = $("#da") ? $("#da").value : "", b = $("#db") ? $("#db").value : "";
   if (service !== "TAROT" && !a) return err(x.needBirth);
   if (service === "COMPATIBILITY" && !b) return err(x.needBirth);
+  let extra = {};
+  if (service === "SPOUSE") {
+    const sk = document.querySelector("#sk button[aria-pressed=true]"), unknown = $("#tu").checked, tm = unknown ? "" : $("#tm").value;
+    if (!unknown && !tm) return err(x.needTime);
+    if (!sk) return err(x.needSeek);
+    extra = { time: tm, place: Number($("#pl").value), seek: sk.dataset.v };
+  }
   if (!$("#ok").checked) return err(x.needAgree);
   const btn = $("#pay"); btn.disabled = true; err(x.paying);
   try {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
-    const r = await api("/web/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service, a, b }), signal: ctl.signal }); clearTimeout(timer);
+    const r = await api("/web/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service, a, b, ...extra }), signal: ctl.signal }); clearTimeout(timer);
     if (r.status !== 200) { btn.disabled = false; return err(r.status === 400 ? x.needBirth : x.failed); }
     const o = r.j;
     // The link we come back to after paying carries everything needed to open the reading again.
     const back = new URL(location.origin + location.pathname);
     back.searchParams.set("o", o.id); back.searchParams.set("k", o.binding); back.searchParams.set("v", service);
     if (a) back.searchParams.set("a", a); if (b) back.searchParams.set("b", b); back.searchParams.set("t", o.start); back.searchParams.set("l", lang);
+    if (service === "SPOUSE") { if (extra.time) back.searchParams.set("tm", extra.time); back.searchParams.set("pl", extra.place); back.searchParams.set("sk", extra.seek); }
     try { localStorage.setItem(ORDER_KEY, back.toString()); } catch { /* private mode: the link still works */ }
     await new Promise((res, rej) => { if (window.AirwallexComponentsSDK) return res(); const s = document.createElement("script"); s.src = SDK; s.onload = res; s.onerror = () => rej(new Error("sdk")); document.head.appendChild(s); });
     const init = await window.AirwallexComponentsSDK.init({ env: o.sdkEnv, enabledElements: ["payments"] });
@@ -113,7 +134,7 @@ async function pay(service) {
 /* ---------- after payment: confirm, then fetch the reading ---------- */
 async function result() {
   const q = qs(), x = t(), id = q.get("o"), service = q.get("v");
-  if (!/^[0-9a-f-]{36}$/.test(id || "") || !["TAROT", "COMPATIBILITY", "WEEKLY"].includes(service)) { $("#out").innerHTML = `<div class="note"><p>${esc(x.wrong)}</p><button class="ghost" id="h">${esc(x.again)}</button></div>`; $("#h").onclick = () => (location.href = location.pathname); return; }
+  if (!/^[0-9a-f-]{36}$/.test(id || "") || !["TAROT", "COMPATIBILITY", "WEEKLY", "SPOUSE"].includes(service)) { $("#out").innerHTML = `<div class="note"><p>${esc(x.wrong)}</p><button class="ghost" id="h">${esc(x.again)}</button></div>`; $("#h").onclick = () => (location.href = location.pathname); return; }
   $("#out").innerHTML = `<div class="note fade"><div class="spin"></div><p>${esc(x.waiting)}</p><p class="sub" id="slow"></p></div>`;
   const started = Date.now();
   for (;;) {
@@ -127,7 +148,7 @@ async function result() {
     if (Date.now() - started > 20000 && $("#slow")) $("#slow").textContent = x.slow;
     await new Promise((res) => setTimeout(res, 2000));
   }
-  const body = { binding: q.get("k"), a: q.get("a") || "", b: q.get("b") || "", start: q.get("t") || "", lang };
+  const body = { binding: q.get("k"), a: q.get("a") || "", b: q.get("b") || "", start: q.get("t") || "", time: q.get("tm") || "", place: q.get("pl") || "", seek: q.get("sk") || "", lang };
   const r = await post(`/web/orders/${id}/reading`, body);
   if (r.status !== 200) { $("#out").innerHTML = `<div class="note"><p>${esc(r.status === 403 ? x.wrong : x.failed)}</p></div>`; return; }
   render(r.j.reading);
@@ -136,11 +157,12 @@ async function result() {
 /* ---------- renderers ---------- */
 const secs = (list) => list.map((s) => `<section><h2>${esc(s.icon)} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("");
 const bars = (days) => `<div class="chart">${days.map((d) => `<i style="height:${Math.max(5, d.score)}%" title="${esc(d.label)} · ${d.score}"></i>`).join("")}</div>`;
-const mountView = (r) => { const V = r.kind === "tarot" ? window.TarotView : r.kind === "compat" ? window.CompatView : window.WeeklyView; V.mount($("#out"), r, { lang }); };
+const mountView = (r) => { const V = r.kind === "tarot" ? window.TarotView : r.kind === "compat" ? window.CompatView : r.kind === "spouse" ? window.SpouseView : window.WeeklyView; V.mount($("#out"), r, { lang }); };
 function render(r, preview) {
   const x = t(); let h = "";
   if (r.kind === "tarot") h = window.TarotView.html(r, { lang });
   else if (r.kind === "compat") h = window.CompatView.html(r, { lang });
+  else if (r.kind === "spouse") h = window.SpouseView.html(r, { lang });
   else h = window.WeeklyView.html(r, { lang });
   const link = location.href;
   if (preview) { $("#out").innerHTML = `<div class="fade">${h}</div>`; mountView(r); return; }
@@ -160,13 +182,13 @@ function previewForm(last) {
   $("#out").innerHTML = `<div class="fade"><h1>Owner preview</h1><p class="sub">Not a sale. Nothing is saved or charged.</p><div class="box">
     <label>Admin password (same as /admin)</label><input type="password" id="pw" value="${esc(ownerPw)}" style="font:inherit;width:100%;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--bg);color:var(--ink)">
     <label>Reading</label><select id="sv" style="font:inherit;width:100%;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--bg);color:var(--ink)">
-      <option value="TAROT">${esc(x.p.TAROT[0])}</option><option value="COMPATIBILITY">${esc(x.p.COMPATIBILITY[0])}</option><option value="WEEKLY">${esc(x.p.WEEKLY[0])}</option></select>
+      <option value="TAROT">${esc(x.p.TAROT[0])}</option><option value="COMPATIBILITY">${esc(x.p.COMPATIBILITY[0])}</option><option value="WEEKLY">${esc(x.p.WEEKLY[0])}</option><option value="SPOUSE">${esc(x.p.SPOUSE[0])}</option></select>
     <label>${esc(x.birthA)}</label><input type="date" id="da" max="${today}" value="1990-05-17"><label>${esc(x.birthB)}</label><input type="date" id="db" max="${today}" value="1992-11-03">
     <div class="err" id="err"></div><div class="row2"><span></span><button class="cta" id="go">Show reading</button></div></div><div id="res"></div></div>`;
   if (last) $("#sv").value = last;
   $("#go").onclick = async () => {
     ownerPw = $("#pw").value; const sv = $("#sv").value;
-    const r = await api("/web/preview", { method: "POST", headers: { "content-type": "application/json", Authorization: "Basic " + btoa("admin:" + ownerPw) }, body: JSON.stringify({ service: sv, a: $("#da").value, b: $("#db").value, lang }) });
+    const r = await api("/web/preview", { method: "POST", headers: { "content-type": "application/json", Authorization: "Basic " + btoa("admin:" + ownerPw) }, body: JSON.stringify({ service: sv, a: $("#da").value, b: $("#db").value, time: "14:30", place: 0, seek: "her", lang }) });
     if (r.status !== 200) { $("#err").textContent = r.status === 401 ? "Wrong password." : t().failed; return; }
     $("#err").textContent = ""; const box = document.createElement("div"); render(r.j.reading, true);
     const out = $("#out").innerHTML; previewForm(sv); $("#res").innerHTML = out; $("#res").scrollIntoView({ behavior: "smooth" });
