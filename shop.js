@@ -140,9 +140,7 @@ function render(r, preview) {
   if (r.kind === "tarot") {
     h = `<h1>${esc(r.title)}</h1><p class="sub">${esc(r.sub)}</p><div class="hero"><img class="card ${r.rev ? "rev" : ""}" src="${encodeURIComponent(r.cardId)}.jpg" alt="${esc(r.title)}"></div>${secs(r.sections)}<p class="blessing">${esc(r.blessing)}</p>`;
   } else if (r.kind === "compat") {
-    h = `<h1>${esc(r.title)}</h1><p class="sub">${esc(r.sub)}</p><div class="hero"><div class="score">${r.score}</div><div class="sub">/ 100</div><div class="pair"><div>${esc(r.a)}</div><div>${esc(r.b)}</div></div></div>` +
-      `<h2 style="font-weight:400;font-size:18px;color:var(--ok);margin:16px 4px 0">◐ ${esc(r.secMeters)}</h2>` +
-      r.meters.map((m) => `<div class="meter"><div class="row"><span>${esc(m.name)}</span><b>${m.percent}%</b></div><div class="bar"><i style="width:${m.percent}%"></i></div><p>${esc(m.note)}</p></div>`).join("") + secs(r.sections) + `<p class="blessing">${esc(r.blessing)}</p>`;
+    h = window.CompatView.html(r, { lang });
   } else {
     const w = r.week;
     h = `<h1>${esc(r.title)}</h1><p class="sub">${esc(r.sub)}</p><section><p>${esc(r.intro)}</p></section>` +
@@ -154,9 +152,10 @@ function render(r, preview) {
       `<p class="note">${esc(r.disclaimer)}</p>`;
   }
   const link = location.href;
-  if (preview) { $("#out").innerHTML = `<div class="fade">${h}</div>`; return; }
+  if (preview) { $("#out").innerHTML = `<div class="fade">${h}</div>`; if (r.kind === "compat") window.CompatView.mount($("#out"), r, { lang }); return; }
   h += `<div class="box"><p style="margin:0 0 8px;font-size:15px">${esc(x.save)}</p><div class="row2"><button class="ghost" id="cp">${esc(x.copy)}</button><button class="ghost" id="more">${esc(x.more)}</button></div></div>`;
   $("#out").innerHTML = `<div class="fade">${h}</div>`;
+  if (r.kind === "compat") window.CompatView.mount($("#out"), r, { lang });
   document.title = (r.title || "") + " · Springtime Daisies";
   $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(link); $("#cp").textContent = x.copied; } catch { prompt(x.save, link); } };
   $("#more").onclick = () => (location.href = location.pathname + "?l=" + lang);
