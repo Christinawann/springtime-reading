@@ -32,5 +32,59 @@ ${["TAROT", "COMPATIBILITY", "WEEKLY"].map((k) => { const s = T.s[k]; return `<d
 <p class="trust">${esc(T.trust)}</p>
 <div class="ig">${esc(T.ig)}<br><a href="https://instagram.com/springtime_daisies" target="_blank" rel="noopener">@springtime_daisies</a></div></div>`;
   }
-  window.HomeView = { html };
+
+  /* ---- shooting stars + two little ducks (decorative; removed when the landing page is left) ---- */
+  const DUCK = `<svg viewBox="0 0 38 36" aria-hidden="true"><g stroke="#C9751B" stroke-width="2" stroke-linecap="round"><path d="M14 28v6M24 28v6"/></g><path d="M8 33h12M18 33h12" stroke="#F08A24" stroke-width="3" stroke-linecap="round"/><ellipse cx="18" cy="21" rx="14" ry="9.5" fill="#FFD84A"/><path d="M4 18c-3-2-4-5-3-7 3 0 6 2 7 4z" fill="#FFD84A"/><circle cx="26" cy="11" r="7.5" fill="#FFD84A"/><path d="M31 11.5c4-.5 6.5.5 6.5 2s-3 2.6-6.5 1.8z" fill="#F7931E"/><circle cx="27.5" cy="9.6" r="1.3" fill="#3B2A20"/><circle cx="24.4" cy="13.4" r="1.7" fill="#FFA6A0" opacity=".7"/><path d="M10 20c4 5 12 5 16 0-1 6-6 8-10 7-3-1-5-3-6-7z" fill="#F5C42C"/></svg>`;
+  function fx() {
+    const old = document.querySelector(".fxl"); if (old) old.remove();
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layer = document.createElement("div"); layer.className = "fxl"; document.body.appendChild(layer);
+    const timers = []; let alive = true;
+    const later = (f, ms) => { const id = setTimeout(() => { if (alive) f(); }, ms); timers.push(id); return id; };
+    const stop = () => { alive = false; timers.forEach(clearTimeout); clearInterval(watch); layer.remove(); };
+    const watch = setInterval(() => { if (!document.body.classList.contains("landing") || !layer.isConnected) stop(); }, 700);
+    const W = () => window.innerWidth, H = () => window.innerHeight, rnd = (a, b) => a + Math.random() * (b - a);
+    /* twinkling fairy-dust field */
+    const COL = ["#FFF1C9", "#FFFFFF", "#FFD9E2", "#F3D9A4"];
+    for (let i = 0; i < 34; i++) {
+      const el = document.createElement("span"), dot = i % 3 === 0, sz = dot ? rnd(2, 4) : rnd(7, 15);
+      el.className = "tw" + (dot ? " dot" : ""); el.textContent = dot ? "" : "✦";
+      el.style.cssText = `left:${rnd(2, 98)}%;top:${rnd(2, 96)}%;font-size:${sz}px;${dot ? `width:${sz}px;height:${sz}px;` : ""}color:${COL[i % 4]};--t:${rnd(2.2, 5.2)}s;--dl:${rnd(0, 5)}s;--o:${rnd(0.5, 1)}`;
+      layer.appendChild(el);
+    }
+    /* shooting stars with a glitter trail */
+    const star = (extra) => {
+      const el = document.createElement("div"), t = rnd(1.0, 1.6), a = rnd(24, 44), d = rnd(300, 470), sx = rnd(W() * 0.2, W() * 0.98), sy = rnd(6, H() * 0.55), rad = a * Math.PI / 180;
+      el.className = "ss"; el.style.cssText = `left:${sx}px;top:${sy}px;--a:${a}deg;--d:${d}px;--t:${t}s`;
+      layer.appendChild(el); el.addEventListener("animationend", () => el.remove());
+      const t0 = performance.now(), iv = setInterval(() => {
+        const k = (performance.now() - t0) / (t * 1000);
+        if (!alive || k >= 0.95) return clearInterval(iv);
+        const p = 1 - Math.pow(1 - Math.min(1, k * 1.05), 2), hx = sx + Math.cos(rad) * d * p, hy = sy + Math.sin(rad) * d * p;
+        for (let j = 0; j < 1; j++) {
+          const g = document.createElement("i"); g.className = "gl";
+          g.style.cssText = `left:${hx + rnd(-6, 6)}px;top:${hy + rnd(-6, 6)}px;--s:${rnd(2, 4.5)}px;--c:${COL[(Math.random() * 4) | 0]};--dx:${rnd(-14, 14)}px;--dy:${rnd(12, 34)}px;--t:${rnd(0.7, 1.2)}s`;
+          layer.appendChild(g); g.addEventListener("animationend", () => g.remove());
+        }
+      }, 65); timers.push(iv);
+      if (!extra) { if (Math.random() < 0.45) later(() => star(true), rnd(200, 600)); later(() => star(false), rnd(1100, 2800)); }
+    };
+    star(false);
+    /* two ducks */
+    const SPEED = 38;
+    [0, 1].forEach((n) => {
+      const w = document.createElement("div"); w.className = "duckw"; const dk = document.createElement("div"); dk.className = "dk"; dk.innerHTML = DUCK; w.appendChild(dk); layer.appendChild(w);
+      let x = n ? W() * 0.7 : W() * 0.18, y = H() * (n ? 0.78 : 0.86);
+      w.style.transition = "none"; w.style.transform = `translate(${x}px,${y}px)`;
+      (function wander() {
+        const tx = Math.min(W() - 44, Math.max(4, x + rnd(-W() * 0.7, W() * 0.7))), ty = Math.min(H() - 46, Math.max(H() * 0.3, y + rnd(-H() * 0.3, H() * 0.3)));
+        const dist = Math.hypot(tx - x, ty - y), dur = Math.max(1.5, dist / SPEED);
+        dk.classList.toggle("left", tx < x); dk.classList.add("walk");
+        w.style.transition = `transform ${dur}s linear`; void w.offsetWidth; w.style.transform = `translate(${tx}px,${ty}px)`;
+        x = tx; y = ty;
+        later(() => { dk.classList.remove("walk"); later(wander, rnd(1200, 3200)); }, dur * 1000);
+      })();
+    });
+  }
+  window.HomeView = { html, fx };
 })();

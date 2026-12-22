@@ -62,11 +62,14 @@ $("#bEn").onclick = () => setLang("e"); $("#bZh").onclick = () => setLang("z");
 
 /* ---------- home & form ---------- */
 function home() {
+  document.body.classList.add("landing");
   $("#out").innerHTML = window.HomeView.html({ lang, prices });
   document.querySelectorAll("button[data-s]").forEach((b) => (b.onclick = () => form(b.dataset.s)));
+  if (window.HomeView.fx) window.HomeView.fx();
 }
 
 function form(service) {
+  document.body.classList.remove("landing");
   const x = t(), today = new Date().toISOString().slice(0, 10);
   const inputs = service === "TAROT" ? `<p class="sub">${esc(x.tarotNote)}</p>`
     : service === "COMPATIBILITY" ? `<label>${esc(x.birthA)}</label><input type="date" id="da" max="${today}"><label>${esc(x.birthB)}</label><input type="date" id="db" max="${today}">`
@@ -172,6 +175,7 @@ function previewForm(last) {
 
 async function main() {
   const x = t();
+  document.body.classList.remove("landing");
   document.documentElement.lang = lang === "z" ? "zh" : "en";
   $("#bEn").setAttribute("aria-pressed", lang === "e"); $("#bZh").setAttribute("aria-pressed", lang === "z");
   $("#foot").innerHTML = `${esc(x.foot)} · <a href="https://instagram.com/springtime_daisies" rel="noopener">@springtime_daisies</a><br>${esc(x.note)}`;
