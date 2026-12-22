@@ -103,6 +103,7 @@ async function pay(service) {
       env: o.sdkEnv, mode: "payment", currency: o.currency, intent_id: o.intentId, client_secret: o.clientSecret,
       successUrl: back.toString(), failUrl: back.toString() + "&f=1", locale: lang === "z" ? "zh" : "en",
       appearance: { mode: "light", variables: { colorBrand: "#C9A36B" } },
+      applePayRequestOptions: { countryCode: "SG", buttonType: "buy", buttonColor: "black", totalPriceLabel: "Springtime Daisies" },
     });
   } catch { btn.disabled = false; err(x.failed); }
 }
