@@ -1,0 +1,16 @@
+/* Tarot result design (needs compat_view.css too). Scoped under .cx.tx */
+.cx.tx .cardwrap{position:relative;display:inline-block;margin:10px 0 4px;perspective:900px}
+.cx.tx .cardwrap:before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,163,107,.55),rgba(201,112,127,.18) 60%,transparent);filter:blur(6px);animation:txglow 3.2s ease-in-out infinite}
+@keyframes txglow{50%{transform:scale(1.07);opacity:.8}}
+.cx.tx .cardwrap img{position:relative;display:block;width:min(56vw,215px);border-radius:12px;border:2px solid var(--gold);box-shadow:0 14px 34px rgba(74,52,39,.35);animation:txflip 1.1s cubic-bezier(.2,.8,.2,1) both}
+.cx.tx .cardwrap img.rv{transform:rotate(180deg);animation-name:txflipr}
+@keyframes txflip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes txflipr{from{transform:rotate(180deg) rotateY(90deg) scale(.8);opacity:0}to{transform:rotate(180deg);opacity:1}}
+.cx.tx .cname{font-size:27px;line-height:1.25;margin:10px 0 2px;color:var(--ink)}
+.cx .ov{margin:16px 0 0;padding:14px 16px;border-radius:18px;background:var(--soft);border:1px solid rgba(201,163,107,.5);text-align:left;font-size:16.5px}
+.cx .ov b{display:block;font-weight:400;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.cx .topic{display:flex;gap:13px;background:var(--card);border:1px solid rgba(201,163,107,.6);border-left:5px solid var(--ac);border-radius:18px;padding:13px 15px;margin:10px 0;text-align:left}
+.cx .topic .ti{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff;background:var(--ac)}
+.cx .topic h4{margin:0 0 2px;font-weight:400;font-size:16px;color:var(--ac)}.cx .topic p{margin:0;font-size:15.5px}
+.cx .t-love{--ac:#C9707F}.cx .t-career{--ac:#B58A4B}.cx .t-money{--ac:#4F9A78}
+.cx.tx .sw .dir{width:38px;height:38px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}

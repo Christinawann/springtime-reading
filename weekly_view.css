@@ -1,0 +1,19 @@
+/* Weekly Fortune result design (needs compat_view.css and tarot_view.css). Scoped under .cx.wx */
+.cx.wx .hero .gauge{width:150px;height:150px}.cx.wx .hero .gauge svg{width:150px;height:150px}.cx.wx .gauge .n b{font-size:46px}
+.cx.wx .theme{font-size:25px;line-height:1.3;margin:8px 6px 4px}
+.cx.wx .range{display:inline-block;margin-top:4px;font-size:13.5px;color:var(--mute)}
+.cx.wx .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 10px}
+.cx.wx .d{font:inherit;color:inherit;background:var(--card);border:1px solid rgba(201,163,107,.55);border-radius:14px;padding:8px 0 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.cx.wx .d[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 2px rgba(201,112,127,.35);background:var(--soft)}
+.cx.wx .d .col{height:88px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.cx.wx .d .col i{display:block;width:46%;height:0;border-radius:7px 7px 3px 3px;background:linear-gradient(0deg,var(--gold),var(--rose));transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.cx.wx .d.care .col i{background:linear-gradient(0deg,#B9A99A,#D9C9BC);opacity:.9}
+.cx.wx .d .sc{font-size:12.5px;color:var(--ok)}.cx.wx .d .wd{font-size:12.5px;color:var(--mute)}.cx.wx .d .dn{font-size:15px;line-height:1}
+.cx.wx .d .mk{position:absolute;top:-8px;right:-3px;font-size:13px;color:var(--gold);background:var(--card);border-radius:50%;line-height:1}
+.cx.wx .dnote{background:linear-gradient(160deg,var(--soft),var(--card));border:1px solid var(--gold);border-radius:20px;padding:13px 16px;text-align:left;min-height:84px}
+.cx.wx .dnote b{font-weight:400;color:var(--ok);font-size:16px}.cx.wx .dnote .big{float:right;font-size:30px;line-height:1;color:var(--rose)}.cx.wx .dnote p{margin:6px 0 0;font-size:15.5px}
+.cx.wx .wc{display:flex;gap:15px;align-items:center;background:var(--card);border:1px solid var(--gold);border-radius:22px;padding:15px;text-align:left}
+.cx.wx .wc .im{position:relative;flex:none}.cx.wx .wc .im:before{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,163,107,.5),transparent);animation:txglow 3.2s ease-in-out infinite}
+.cx.wx .wc img{position:relative;display:block;width:96px;border-radius:9px;border:2px solid var(--gold);box-shadow:0 10px 22px rgba(74,52,39,.3)}.cx.wx .wc img.rv{transform:rotate(180deg)}
+.cx.wx .wc h4{margin:0 0 4px;font-weight:400;font-size:19px}.cx.wx .wc p{margin:7px 0 0;font-size:15px;color:var(--mute)}
+.cx.wx .topic .ti{font-size:20px}.cx.wx .t-well{--ac:#6F8FC4}.cx.wx .t-over{--ac:#C9A36B}

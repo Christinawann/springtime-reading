@@ -62,9 +62,7 @@ $("#bEn").onclick = () => setLang("e"); $("#bZh").onclick = () => setLang("z");
 
 /* ---------- home & form ---------- */
 function home() {
-  const x = t();
-  $("#out").innerHTML = `<div class="fade"><h1>${esc(x.homeTitle)}</h1><p class="sub">${esc(x.homeSub)} ${esc(x.tz)}</p>` +
-    ["TAROT", "COMPATIBILITY", "WEEKLY"].map((s) => `<div class="prod"><div><h2>${esc(x.p[s][0])}</h2><p>${esc(x.p[s][1])}</p></div><div style="text-align:center"><div class="price">${money(prices[s])}</div><button class="cta" data-s="${s}">${esc(x.buy)}</button></div></div>`).join("") + `</div>`;
+  $("#out").innerHTML = window.HomeView.html({ lang, prices });
   document.querySelectorAll("button[data-s]").forEach((b) => (b.onclick = () => form(b.dataset.s)));
 }
 
@@ -135,27 +133,17 @@ async function result() {
 /* ---------- renderers ---------- */
 const secs = (list) => list.map((s) => `<section><h2>${esc(s.icon)} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("");
 const bars = (days) => `<div class="chart">${days.map((d) => `<i style="height:${Math.max(5, d.score)}%" title="${esc(d.label)} · ${d.score}"></i>`).join("")}</div>`;
+const mountView = (r) => { const V = r.kind === "tarot" ? window.TarotView : r.kind === "compat" ? window.CompatView : window.WeeklyView; V.mount($("#out"), r, { lang }); };
 function render(r, preview) {
   const x = t(); let h = "";
-  if (r.kind === "tarot") {
-    h = `<h1>${esc(r.title)}</h1><p class="sub">${esc(r.sub)}</p><div class="hero"><img class="card ${r.rev ? "rev" : ""}" src="${encodeURIComponent(r.cardId)}.jpg" alt="${esc(r.title)}"></div>${secs(r.sections)}<p class="blessing">${esc(r.blessing)}</p>`;
-  } else if (r.kind === "compat") {
-    h = window.CompatView.html(r, { lang });
-  } else {
-    const w = r.week;
-    h = `<h1>${esc(r.title)}</h1><p class="sub">${esc(r.sub)}</p><section><p>${esc(r.intro)}</p></section>` +
-      `<h1 style="margin-top:22px;font-size:21px">${esc(w.theme)}</h1>` +
-      `<section><h2>◐ ${esc(r.labels.dayByDay)}</h2>${bars(w.days)}<div class="wk"><span>${esc(r.labels.score)}: <b>${w.score}</b></span><span>${esc(r.labels.best)}: <b>${esc(w.best.join(" · "))}</b></span><span>${esc(r.labels.care)}: <b>${esc(w.care.join(" · "))}</b></span></div>` +
-      w.days.map((d) => `<p style="margin:8px 0 0;font-size:15px"><b>${esc(d.label)}</b> · ${d.score}<br><span style="color:var(--mute)">${esc(d.note)}</span></p>`).join("") + `</section>` +
-      secs(w.sections) +
-      `<section><h2>🂠 ${esc(r.labels.card)}</h2><div class="wcard"><img class="${w.card.rev ? "rev" : ""}" src="${encodeURIComponent(w.card.id)}.jpg" alt="${esc(w.card.name)}"><div><b>${esc(w.card.name)}</b> · ${esc(w.card.orient)}<p>${esc(w.card.text)}</p></div></div></section>` +
-      `<p class="note">${esc(r.disclaimer)}</p>`;
-  }
+  if (r.kind === "tarot") h = window.TarotView.html(r, { lang });
+  else if (r.kind === "compat") h = window.CompatView.html(r, { lang });
+  else h = window.WeeklyView.html(r, { lang });
   const link = location.href;
-  if (preview) { $("#out").innerHTML = `<div class="fade">${h}</div>`; if (r.kind === "compat") window.CompatView.mount($("#out"), r, { lang }); return; }
+  if (preview) { $("#out").innerHTML = `<div class="fade">${h}</div>`; mountView(r); return; }
   h += `<div class="box"><p style="margin:0 0 8px;font-size:15px">${esc(x.save)}</p><div class="row2"><button class="ghost" id="cp">${esc(x.copy)}</button><button class="ghost" id="more">${esc(x.more)}</button></div></div>`;
   $("#out").innerHTML = `<div class="fade">${h}</div>`;
-  if (r.kind === "compat") window.CompatView.mount($("#out"), r, { lang });
+  mountView(r);
   document.title = (r.title || "") + " · Springtime Daisies";
   $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(link); $("#cp").textContent = x.copied; } catch { prompt(x.save, link); } };
   $("#more").onclick = () => (location.href = location.pathname + "?l=" + lang);
