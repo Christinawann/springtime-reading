@@ -88,7 +88,8 @@ async function pay(service) {
   if (!$("#ok").checked) return err(x.needAgree);
   const btn = $("#pay"); btn.disabled = true; err(x.paying);
   try {
-    const r = await post("/web/orders", { service, a, b });
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    const r = await api("/web/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service, a, b }), signal: ctl.signal }); clearTimeout(timer);
     if (r.status !== 200) { btn.disabled = false; return err(r.status === 400 ? x.needBirth : x.failed); }
     const o = r.j;
     // The link we come back to after paying carries everything needed to open the reading again.
@@ -189,7 +190,11 @@ async function main() {
   $("#foot").innerHTML = `${esc(x.foot)} · <a href="https://instagram.com/springtime_daisies" rel="noopener">@springtime_daisies</a><br>${esc(x.note)}`;
   if (qs().get("preview")) return previewForm();
   if (qs().get("o")) return result();
-  try { const r = await api("/web/config"); if (r.status === 200 && r.j.prices) prices = { ...DEFAULT_PRICES, ...r.j.prices }; } catch { /* use defaults */ }
-  home();
+  home();   // show the shop at once with the default prices; never wait for the server
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 5000);
+    const r = await api("/web/config", { signal: ctl.signal }); clearTimeout(timer);
+    if (r.status === 200 && r.j.prices) { prices = { ...DEFAULT_PRICES, ...r.j.prices }; if (document.querySelector("button[data-s]") && !$("#da")) home(); }
+  } catch { /* keep the defaults */ }
 }
 main();
