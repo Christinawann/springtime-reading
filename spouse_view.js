@@ -44,8 +44,9 @@
       x.fillStyle = "#8A7566"; x.font = `italic 28px ${ff}`; x.fillText(r.ui.art, W / 2, py + ph + 150);
       x.fillStyle = "#C9707F"; x.font = `italic 30px ${ff}`; x.fillText(r.blessing.length > 60 ? r.blessing.slice(0, r.blessing.indexOf(",") > 0 ? r.blessing.indexOf(",") + 1 : 60) : r.blessing, W / 2, H - 150);
       x.fillStyle = "#8A7566"; x.font = `26px ${ff}`; x.fillText("@springtime_daisies", W / 2, H - 90);
-      const a = document.createElement("a"); a.download = "springtime-future-spouse.png"; a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+      window.SaveImage(c, "springtime-future-spouse.png");
     };
+    img.onerror = () => alert(/^zh/i.test(document.documentElement.lang || "") ? "无法生成图片，请截图保存。" : "Couldn't make the picture. Please take a screenshot instead.");
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   function mount(root, r, opt) { const b = root.querySelector(".cx.sx .cxbtn"); if (b) b.onclick = () => share(r, opt); }

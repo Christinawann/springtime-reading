@@ -54,7 +54,7 @@
       x.fillStyle = ink; x.font = `30px ${ff}`; wrap(r.sections[1] ? r.sections[1].body : "", 840, 2).forEach((l, i) => x.fillText(l, W / 2, 1140 + i * 42));
       x.fillStyle = "#C9707F"; x.font = `italic 27px ${ff}`; wrap(r.blessing, 840, 1).forEach((l) => x.fillText(l, W / 2, 1245));
       x.fillStyle = "#8A7566"; x.font = `24px ${ff}`; x.fillText("@springtime_daisies", W / 2, 1292);
-      const a = document.createElement("a"); a.download = "springtime-tarot.png"; a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+      window.SaveImage(c, "springtime-tarot.png");
     };
     let st = { card: null, logo: null }; const done = () => { if (st.card !== null && st.logo !== null) finish(st.card, st.logo); };
     card.onload = () => { st.card = true; done(); }; card.onerror = () => { st.card = false; done(); };

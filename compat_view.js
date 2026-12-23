@@ -72,7 +72,7 @@
       for (const w of words) { if (x.measureText(cur + w).width > 820) { lines.push(cur); cur = w; } else cur += (cur && /^[A-Za-z]/.test(w) ? " " : "") + w; } lines.push(cur);
       lines.slice(0, 3).forEach((l, i) => x.fillText(l, W / 2, 1130 + i * 44));
       x.fillStyle = "#8A7566"; x.font = `24px ${ff}`; x.fillText("@springtime_daisies", W / 2, 1270);
-      const a = document.createElement("a"); a.download = "springtime-compatibility.png"; a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+      window.SaveImage(c, "springtime-compatibility.png");
     };
     img.onload = () => draw(true); img.onerror = () => draw(false); img.src = (opt && opt.logo) || "logo.png";
   }

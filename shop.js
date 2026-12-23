@@ -16,19 +16,19 @@ const T = {
     p: {
       TAROT: ["One-Card Tarot Reading", "A single card drawn for you, with insight on overall, love, career, money, a gentle suggestion and lucky notes."],
       COMPATIBILITY: ["Compatibility Reading", "Two birthdays, one reading: Western sun signs and BaZi pillars, with scores, three side-meters and advice."],
-      SPOUSE: ["My Future Spouse", "From your birth date, time and place, a BaZi reading and an illustrated portrait of the kind of person you may share your life with."],
+      SPOUSE: ["My Future Spouse", "From your birth date, time and place, a BaZi reading and a computer-generated illustration (not a real photo) of the kind of person you may share your life with."],
       WEEKLY: ["Full Weekly Fortune", "The next seven days from today, day by day, with your week's theme, brightest and gentler days, love, career, money, wellbeing and a tarot card for the week."],
     },
     buy: "Choose", back: "← Back", pay: "Pay", paying: "Opening secure checkout…",
     birthday: "Your birthday", birthA: "Person A's birthday", birthB: "Person B's birthday", tarotNote: "No details needed. Your card is drawn once your payment is confirmed.",
     agree: "I understand this is a digital reading for entertainment, delivered straight after payment, and cannot be refunded once shown. I agree to the terms below.",
     terms: "Terms & refunds", termsBody: "Readings are for entertainment and reflection. They are generated the moment your payment is confirmed and are digital goods, so they cannot be refunded once displayed. If you were charged but could not see your reading, message us on Instagram @springtime_daisies with the time of payment and we will make it right. Your birthday is used only to produce your reading and is not stored on our server; it stays in your link and browser.",
-    needBirth: "Please enter a valid birthday.", needAgree: "Please tick the box to continue.", failed: "Something went wrong. Please try again in a moment.",
+    needBirth: "Please enter a valid birthday.", code: "Discount code", codeOn: "Discount code added", apply: "Apply", cancel: "Cancel", badCode: "That code is not valid.", free: "Continue", needAgree: "Please tick the box to continue.", failed: "Something went wrong. Please try again in a moment.",
     waiting: "Confirming your payment…", slow: "This is taking a little longer. Keep this page open; your reading will appear as soon as the payment is confirmed.",
     notPaid: "We did not receive a payment for this order.", again: "Start again", expired: "This order expired before payment was completed.",
     save: "Keep this link to open your reading again:", copy: "Copy link", copied: "Copied", more: "Get another reading", up: "upright", rev: "reversed",
     cTitle: "Your compatibility reading", sec: "Side meters",
-    bTime: "Time of birth", bUnknown: "I don't know my birth time", bPlace: "Place of birth", bSeek: "Looking for", sHer: "Her", sHim: "Him", sAny: "Anyone", bSolar: "We use your birthplace to adjust your birth time to true solar time. Your details are used once to draw your reading and are never saved on our server.", needTime: "Please enter your birth time, or tick “I don't know my birth time”.", needSeek: "Please choose who you are looking for.",
+    bTime: "Time of birth", bUnknown: "I don't know my birth time", bPlace: "Place of birth", bSeek: "Looking for", sHer: "Her", sHim: "Him", sAny: "Anyone", bSolar: "We use your birthplace to adjust your birth time to true solar time. Your details are used once to draw your reading and are never saved on our server.", bArt: "The portrait is a computer-generated illustration, not a photo of a real person.", needTime: "Please enter your birth time, or tick “I don't know my birth time”.", needSeek: "Please choose who you are looking for.",
     tz: "Prices in SGD.", wrong: "This link does not look right.",
   },
   z: {
@@ -37,19 +37,19 @@ const T = {
     p: {
       TAROT: ["单张塔罗解读", "为你抽一张牌，解读总体、爱情、事业、财运，并附小建议与幸运提示。"],
       COMPATIBILITY: ["合盘解读", "输入两人生日：西方星座与八字合参，附评分、三项侧面指标与建议。"],
-      SPOUSE: ["我的未来另一半", "由你的出生日期、时间与地点，推演八字，并绘出你未来另一半的画像与解读。"],
+      SPOUSE: ["我的未来另一半", "由你的出生日期、时间与地点，推演八字，并生成未来另一半的插画式画像（非真人照片）与解读。"],
       WEEKLY: ["完整周运势", "从今天起的未来七天，逐日解读，含本周主题、最亮与宜放慢的日子、爱情、事业、财运、身心，以及本周一张塔罗牌。"],
     },
     buy: "选择", back: "← 返回", pay: "付款", paying: "正在打开安全收银台…",
     birthday: "你的生日", birthA: "甲方生日", birthB: "乙方生日", tarotNote: "无需填写资料，付款确认后为你抽牌。",
     agree: "我了解这是即时交付的数字解读，仅供娱乐，展示后不可退款，并同意下方条款。",
     terms: "条款与退款", termsBody: "解读仅供娱乐与自我观照。付款确认的一刻即为你生成，属于数字商品，展示后不可退款。若你已被扣款却未能看到解读，请在 Instagram @springtime_daisies 私信我们并附上付款时间，我们会妥善处理。你的生日仅用于生成解读，不会存储在我们的服务器，只保留在你的链接与浏览器中。",
-    needBirth: "请填写有效的生日。", needAgree: "请先勾选同意。", failed: "出了点问题，请稍后再试。",
+    needBirth: "请填写有效的生日。", code: "优惠码", codeOn: "已添加优惠码", apply: "确定", cancel: "取消", badCode: "优惠码无效。", free: "继续", needAgree: "请先勾选同意。", failed: "出了点问题，请稍后再试。",
     waiting: "正在确认你的付款…", slow: "确认需要多一点时间。请保持此页面打开，付款一确认，解读就会出现。",
     notPaid: "我们没有收到此订单的付款。", again: "重新开始", expired: "此订单在付款完成前已过期。",
     save: "请保存此链接，以便再次打开你的解读：", copy: "复制链接", copied: "已复制", more: "再来一次解读", up: "正位", rev: "逆位",
     cTitle: "你们的合盘解读", sec: "侧面指标",
-    bTime: "出生时间", bUnknown: "我不知道出生时间", bPlace: "出生地点", bSeek: "我想找", sHer: "她", sHim: "他", sAny: "不限", bSolar: "我们会根据出生地点，把出生时间校正为真太阳时。你的资料只用于为你绘制解读，不会保存在我们的服务器。", needTime: "请填写出生时间，或勾选“我不知道出生时间”。", needSeek: "请选择你想找的对象。",
+    bTime: "出生时间", bUnknown: "我不知道出生时间", bPlace: "出生地点", bSeek: "我想找", sHer: "她", sHim: "他", sAny: "不限", bSolar: "我们会根据出生地点，把出生时间校正为真太阳时。你的资料只用于为你绘制解读，不会保存在我们的服务器。", bArt: "画像是电脑生成的插画，并非真人照片。", needTime: "请填写出生时间，或勾选“我不知道出生时间”。", needSeek: "请选择你想找的对象。",
     tz: "价格以新加坡元计。", wrong: "这个链接似乎不太对。",
   },
 };
@@ -62,7 +62,18 @@ const api = async (path, opt) => { const r = await fetch(API + path, opt); let j
 const post = (path, body) => api(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
 function setLang(l) { lang = l; const u = new URL(location.href); u.searchParams.set("l", l); history.replaceState(null, "", u); main(); }
-$("#bEn").onclick = () => setLang("e"); $("#bZh").onclick = () => setLang("z");
+let promo = "", taps = 0, tapT = 0;
+// Hidden: press the "English" button 7 times (each press within 2.5 s of the last) to be asked for a discount code.
+function askCode() {
+  const x = t(), o = document.createElement("div");
+  o.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(40,28,20,.6);display:flex;align-items:center;justify-content:center;padding:20px";
+  o.innerHTML = `<div style="background:#FBF5EC;border-radius:16px;padding:20px;max-width:320px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)"><label style="display:block;margin-bottom:8px;font-weight:600">${esc(x.code)}</label><input type="text" id="cdx" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #C9A36B;border-radius:10px;font-size:16px"><div style="display:flex;gap:10px;margin-top:14px;justify-content:flex-end"><button type="button" class="ghost" id="cdn">${esc(x.cancel)}</button><button type="button" class="cta" id="cdy">${esc(x.apply)}</button></div></div>`;
+  document.body.appendChild(o); $("#cdx").focus();
+  const done = (v) => { o.remove(); if (v === null) return; promo = v.trim(); if (promo && $("#err")) $("#err").textContent = "✓ " + x.codeOn; };
+  $("#cdn").onclick = () => done(null); $("#cdy").onclick = () => done($("#cdx").value); $("#cdx").onkeydown = (e) => { if (e.key === "Enter") done($("#cdx").value); };
+}
+$("#bEn").onclick = () => { const n = Date.now(); taps = n - tapT < 2500 ? taps + 1 : 1; tapT = n; if (taps >= 7) { taps = 0; askCode(); } if (lang !== "e") setLang("e"); };
+$("#bZh").onclick = () => setLang("z");
 
 /* ---------- home & form ---------- */
 function home() {
@@ -81,9 +92,10 @@ function form(service) {
       <label>${esc(x.bTime)}</label><input type="time" id="tm" value="12:00"><label class="chk" style="margin-top:6px"><input type="checkbox" id="tu"><span>${esc(x.bUnknown)}</span></label>
       <label>${esc(x.bPlace)}</label><select id="pl" class="sel">${window.SpouseEngine.PLACES.map((p, i) => `<option value="${i}">${esc(lang === "z" ? p[1] : p[0])}</option>`).join("")}</select>
       <label>${esc(x.bSeek)}</label><div class="seg" id="sk"><button type="button" data-v="her">${esc(x.sHer)}</button><button type="button" data-v="him">${esc(x.sHim)}</button><button type="button" data-v="either">${esc(x.sAny)}</button></div>
-      <p class="sub" style="font-size:13px;margin:10px 0 0">${esc(x.bSolar)}</p>`
+      <p class="sub" style="font-size:13px;margin:10px 0 0">${esc(x.bSolar)}</p><p class="sub" style="font-size:13px;margin:6px 0 0"><b>${esc(x.bArt)}</b></p>`
     : `<label>${esc(x.birthday)}</label><input type="date" id="da" max="${today}">`;
   $("#out").innerHTML = `<div class="fade"><h1>${esc(x.p[service][0])}</h1><p class="sub">${money(prices[service])}</p><div class="box">${inputs}
+    ${promo ? `<p class="sub" style="font-size:13px;margin:10px 0 0">✓ ${esc(x.codeOn)}</p>` : ""}
     <label class="chk"><input type="checkbox" id="ok"><span>${esc(x.agree)}</span></label>
     <details><summary>${esc(x.terms)}</summary><p class="legal">${esc(x.termsBody)}</p></details>
     <div class="err" id="err"></div><div class="row2"><button class="ghost" id="back">${esc(x.back)}</button><button class="cta" id="pay">${esc(x.pay)} ${money(prices[service])}</button></div></div></div>`;
@@ -110,8 +122,8 @@ async function pay(service) {
   const btn = $("#pay"); btn.disabled = true; err(x.paying);
   try {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
-    const r = await api("/web/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service, a, b, ...extra }), signal: ctl.signal }); clearTimeout(timer);
-    if (r.status !== 200) { btn.disabled = false; return err(r.status === 400 ? x.needBirth : x.failed); }
+    const r = await api("/web/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service, a, b, code: promo, ...extra }), signal: ctl.signal }); clearTimeout(timer);
+    if (r.status !== 200) { btn.disabled = false; return err(r.status === 400 ? (r.j && r.j.error === "invalid code" ? x.badCode : x.needBirth) : x.failed); }
     const o = r.j;
     // The link we come back to after paying carries everything needed to open the reading again.
     const back = new URL(location.origin + location.pathname);
@@ -119,6 +131,7 @@ async function pay(service) {
     if (a) back.searchParams.set("a", a); if (b) back.searchParams.set("b", b); back.searchParams.set("t", o.start); back.searchParams.set("l", lang);
     if (service === "SPOUSE") { if (extra.time) back.searchParams.set("tm", extra.time); back.searchParams.set("pl", extra.place); back.searchParams.set("sk", extra.seek); }
     try { localStorage.setItem(ORDER_KEY, back.toString()); } catch { /* private mode: the link still works */ }
+    if (o.free) { location.href = back.toString(); return; }   // discount code: nothing to pay
     await new Promise((res, rej) => { if (window.AirwallexComponentsSDK) return res(); const s = document.createElement("script"); s.src = SDK; s.onload = res; s.onerror = () => rej(new Error("sdk")); document.head.appendChild(s); });
     const init = await window.AirwallexComponentsSDK.init({ env: o.sdkEnv, enabledElements: ["payments"] });
     const payments = init.payments || init;

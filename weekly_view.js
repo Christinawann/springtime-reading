@@ -53,7 +53,7 @@
       x.fillStyle = "#8C6A4A"; x.font = `30px ${ff}`; x.fillText("★ " + w.best.join(" · "), W / 2, 1120);
       x.fillStyle = "#C9707F"; x.font = `italic 28px ${ff}`; x.fillText(T.bless, W / 2, 1210);
       x.fillStyle = "#8A7566"; x.font = `24px ${ff}`; x.fillText("@springtime_daisies", W / 2, 1275);
-      const a = document.createElement("a"); a.download = "springtime-weekly.png"; a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+      window.SaveImage(c, "springtime-weekly.png");
     };
     logo.onload = () => draw(true); logo.onerror = () => draw(false); logo.src = (opt && opt.logo) || "logo.png";
   }
