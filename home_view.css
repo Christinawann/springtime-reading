@@ -81,3 +81,10 @@ body.landing footer{color:#E6D3B0}body.landing footer a{color:#F3E4C8}
 /* My Future Spouse card */
 .hv .s-spouse{--a1:#F3D6C8;--a2:#E8C6D3}
 .hv .sp{width:92px;height:104px;border-radius:46px 46px 10px 10px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 16px rgba(74,52,39,.25);background:#F6E8CB}.hv .sp svg{display:block;width:100%;height:auto}
+
+/* v2312: clearer "you give / you get / takes" rows + Today's Little Secret card */
+.hv .rows{display:grid;grid-template-columns:74px 1fr;gap:5px 10px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:rgba(242,224,191,.55);font-size:14px;line-height:1.45;text-align:left}
+.hv .rows dt{color:#B0586B;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase;padding-top:2px}.hv .rows dd{margin:0;color:#4A3427}
+.hv .s-today{--a1:#FBD9E1;--a2:#F3DDB4;border-color:#D9677A}
+.hv .td{display:flex;gap:16px;align-items:center;color:#fff;font-size:30px;text-shadow:0 2px 10px rgba(180,90,110,.5)}.hv .td b{font-size:46px}
+.hv .s-today .ribbon{background:#C9707F;color:#fff}

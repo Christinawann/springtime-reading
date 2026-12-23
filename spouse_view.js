@@ -12,8 +12,10 @@
    <div class="cname">${esc(r.title)}</div>
    <div class="mix"><span class="chip">${esc(u.palace)} ${esc(r.palace)}</span><span class="chip">${esc(u.hour)} ${esc(r.hour)}</span></div>
    <div class="ov"><b>${esc(u.glance)}</b>${esc(r.glance)}</div></div>
+  ${r.hello ? `<div class="advice"><p style="margin:0;font-size:17px">${esc(r.hello)}</p></div><div class="mix" style="margin-top:8px">${(r.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>${r.hourNote ? `<p class="cxnote" style="text-align:left">${esc(r.hourNote)}</p>` : ""}` : ""}
   <h3>${esc(u.first)}</h3>
   <dl class="feat">${r.features.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  ${r.luckyLine ? `<div class="star" style="margin-top:12px"><span class="ti">✦</span><div>${esc(r.luckyLine)}</div></div>` : ""}
   <details class="why"><summary>${esc(u.how)}</summary><div class="para">${r.why.map(([k, t, b]) => `<p><span class="tag">${esc(k)}</span>${t ? esc(t) + " · " : ""}<em>${esc(b)}</em></p>`).join("")}<p style="font-size:13px;color:var(--mute)">${esc(u.howNote)}</p></div></details>
   <h3>${esc(u.who)}</h3>
   <div class="topic t-love"><span class="ti">♥</span><div><h4>${esc(u.temper)}</h4><p>${esc(r.temper)}</p></div></div>

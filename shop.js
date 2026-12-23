@@ -6,7 +6,7 @@ const SDK = "https://static.airwallex.com/components/sdk/v1/index.js";
 const ORDER_KEY = "springtime_shop_order";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const DEFAULT_PRICES = { TAROT: 555, COMPATIBILITY: 888, WEEKLY: 1111, SPOUSE: 1999 };
+const DEFAULT_PRICES = { TAROT: 555, COMPATIBILITY: 888, WEEKLY: 1111, SPOUSE: 1999, TODAY: 666 };
 let prices = { ...DEFAULT_PRICES };
 
 const T = {
@@ -16,7 +16,8 @@ const T = {
     p: {
       TAROT: ["One-Card Tarot Reading", "A single card drawn for you, with insight on overall, love, career, money, a gentle suggestion and lucky notes."],
       COMPATIBILITY: ["Compatibility Reading", "Two birthdays, one reading: Western sun signs and BaZi pillars, with scores, three side-meters and advice."],
-      SPOUSE: ["My Future Spouse", "From your birth date, time and place, a BaZi reading and a computer-generated illustration (not a real photo) of the kind of person you may share your life with."],
+      SPOUSE: ["My Future Spouse", "Your own BaZi (Chinese Four Pillars) birth chart, turned into a one-of-a-kind illustrated portrait and a story about the kind of person you may share life with."],
+      TODAY: ["Today's Little Secret", "Just your birthday. A tarot card, your mood of the day, and hints for love, career and money."],
       WEEKLY: ["Full Weekly Fortune", "The next seven days from today, day by day, with your week's theme, brightest and gentler days, love, career, money, wellbeing and a tarot card for the week."],
     },
     buy: "Choose", back: "← Back", pay: "Pay", paying: "Opening secure checkout…",
@@ -28,7 +29,7 @@ const T = {
     notPaid: "We did not receive a payment for this order.", again: "Start again", expired: "This order expired before payment was completed.",
     save: "Keep this link to open your reading again:", copy: "Copy link", copied: "Copied", more: "Get another reading", up: "upright", rev: "reversed",
     cTitle: "Your compatibility reading", sec: "Side meters",
-    bTime: "Time of birth", bUnknown: "I don't know my birth time", bPlace: "Place of birth", bSeek: "Looking for", sHer: "Her", sHim: "Him", sAny: "Anyone", bSolar: "We use your birthplace to adjust your birth time to true solar time. Your details are used once to draw your reading and are never saved on our server.", bArt: "The portrait is a computer-generated illustration, not a photo of a real person.", needTime: "Please enter your birth time, or tick “I don't know my birth time”.", needSeek: "Please choose who you are looking for.",
+    bTime: "Time of birth", bUnknown: "I don't know my birth time", bPlace: "Place of birth", bSeek: "Looking for", sHer: "Her", sHim: "Him", sAny: "Anyone", bSolar: "We use your birthplace to adjust your birth time to true solar time. Your details are used once to draw your reading and are never saved on our server.", bArt: "Good to know before you start: your portrait is an illustration drawn by computer from your chart. It shows the type of person your chart points to, not a photo of a real person and not a promise of who you will meet.", peekGo: "See my free preview", peekWait: "Preparing your preview…", agreeAge: "I'm 18 or over, and I understand this is a digital reading for reflection and enjoyment, delivered straight after payment and not refundable once shown. I agree to the terms.", needAge: "Please tick the box to continue.", todayNote: "Just your birthday. You will see a free preview first.", needTime: "Please enter your birth time, or tick “I don't know my birth time”.", needSeek: "Please choose who you are looking for.",
     tz: "Prices in SGD.", wrong: "This link does not look right.",
   },
   z: {
@@ -37,7 +38,8 @@ const T = {
     p: {
       TAROT: ["单张塔罗解读", "为你抽一张牌，解读总体、爱情、事业、财运，并附小建议与幸运提示。"],
       COMPATIBILITY: ["合盘解读", "输入两人生日：西方星座与八字合参，附评分、三项侧面指标与建议。"],
-      SPOUSE: ["我的未来另一半", "由你的出生日期、时间与地点，推演八字，并生成未来另一半的插画式画像（非真人照片）与解读。"],
+      SPOUSE: ["我的未来另一半", "用你自己的八字命盘，生成一幅独一无二的插画画像，并讲述你可能共度一生的那个人。"],
+      TODAY: ["今日小秘密", "只需生日：一张塔罗牌、今天的心情，以及爱情、事业与财运的小提示。"],
       WEEKLY: ["完整周运势", "从今天起的未来七天，逐日解读，含本周主题、最亮与宜放慢的日子、爱情、事业、财运、身心，以及本周一张塔罗牌。"],
     },
     buy: "选择", back: "← 返回", pay: "付款", paying: "正在打开安全收银台…",
@@ -49,7 +51,7 @@ const T = {
     notPaid: "我们没有收到此订单的付款。", again: "重新开始", expired: "此订单在付款完成前已过期。",
     save: "请保存此链接，以便再次打开你的解读：", copy: "复制链接", copied: "已复制", more: "再来一次解读", up: "正位", rev: "逆位",
     cTitle: "你们的合盘解读", sec: "侧面指标",
-    bTime: "出生时间", bUnknown: "我不知道出生时间", bPlace: "出生地点", bSeek: "我想找", sHer: "她", sHim: "他", sAny: "不限", bSolar: "我们会根据出生地点，把出生时间校正为真太阳时。你的资料只用于为你绘制解读，不会保存在我们的服务器。", bArt: "画像是电脑生成的插画，并非真人照片。", needTime: "请填写出生时间，或勾选“我不知道出生时间”。", needSeek: "请选择你想找的对象。",
+    bTime: "出生时间", bUnknown: "我不知道出生时间", bPlace: "出生地点", bSeek: "我想找", sHer: "她", sHim: "他", sAny: "不限", bSolar: "我们会根据出生地点，把出生时间校正为真太阳时。你的资料只用于为你绘制解读，不会保存在我们的服务器。", bArt: "开始前请知悉：你的画像是依据命盘由电脑绘制的插画，呈现的是命盘所指向的「类型」，不是真人照片，也不是对你将遇见谁的保证。", peekGo: "查看免费预览", peekWait: "正在准备预览…", agreeAge: "我已年满 18 岁，了解这是即时交付、仅供自我观照与娱乐的数字解读，展示后不可退款，并同意条款。", needAge: "请先勾选方框再继续。", todayNote: "只需填写生日，先看免费预览。", needTime: "请填写出生时间，或勾选“我不知道出生时间”。", needSeek: "请选择你想找的对象。",
     tz: "价格以新加坡元计。", wrong: "这个链接似乎不太对。",
   },
 };
@@ -87,40 +89,67 @@ function home() {
 function form(service) {
   document.body.classList.remove("landing");
   const x = t(), today = new Date().toISOString().slice(0, 10);
+  const peeky = service === "SPOUSE" || service === "TODAY";
   const inputs = service === "TAROT" ? `<p class="sub">${esc(x.tarotNote)}</p>`
     : service === "COMPATIBILITY" ? `<label>${esc(x.birthA)}</label><input type="date" id="da" max="${today}"><label>${esc(x.birthB)}</label><input type="date" id="db" max="${today}">`
     : service === "SPOUSE" ? `<label>${esc(x.birthday)}</label><input type="date" id="da" max="${today}">
       <label>${esc(x.bTime)}</label><input type="time" id="tm" value="12:00"><label class="chk" style="margin-top:6px"><input type="checkbox" id="tu"><span>${esc(x.bUnknown)}</span></label>
       <label>${esc(x.bPlace)}</label><select id="pl" class="sel">${window.SpouseEngine.PLACES.map((p, i) => `<option value="${i}">${esc(lang === "z" ? p[1] : p[0])}</option>`).join("")}</select>
       <label>${esc(x.bSeek)}</label><div class="seg" id="sk"><button type="button" data-v="her">${esc(x.sHer)}</button><button type="button" data-v="him">${esc(x.sHim)}</button><button type="button" data-v="either">${esc(x.sAny)}</button></div>
-      <p class="sub" style="font-size:13px;margin:10px 0 0">${esc(x.bSolar)}</p><p class="sub" style="font-size:13px;margin:6px 0 0"><b>${esc(x.bArt)}</b></p>`
+      <p class="sub" style="font-size:13px;margin:10px 0 0">${esc(x.bSolar)}</p><p class="sub" style="font-size:13px;margin:8px 0 0"><b>${esc(x.bArt)}</b></p>`
     : `<label>${esc(x.birthday)}</label><input type="date" id="da" max="${today}">`;
-  $("#out").innerHTML = `<div class="fade"><h1>${esc(x.p[service][0])}</h1><p class="sub">${money(prices[service])}</p><div class="box">${inputs}
+  $("#out").innerHTML = `<div class="fade"><h1>${esc(x.p[service][0])}</h1><p class="sub">${peeky ? esc(x.todayNote) : money(prices[service])}</p><div class="box">${inputs}
     ${promo ? `<p class="sub" style="font-size:13px;margin:10px 0 0">✓ ${esc(x.codeOn)}</p>` : ""}
-    <label class="chk"><input type="checkbox" id="ok"><span>${esc(x.agree)}</span></label>
-    <details><summary>${esc(x.terms)}</summary><p class="legal">${esc(x.termsBody)}</p></details>
-    <div class="err" id="err"></div><div class="row2"><button class="ghost" id="back">${esc(x.back)}</button><button class="cta" id="pay">${esc(x.pay)} ${money(prices[service])}</button></div></div></div>`;
+    ${peeky ? "" : `<label class="chk"><input type="checkbox" id="ok"><span>${esc(x.agree)}</span></label>
+    <details><summary>${esc(x.terms)}</summary><p class="legal">${esc(x.termsBody)}</p></details>`}
+    <div class="err" id="err"></div><div class="row2"><button class="ghost" id="back">${esc(x.back)}</button><button class="cta" id="pay">${peeky ? esc(x.peekGo) : `${esc(x.pay)} ${money(prices[service])}`}</button></div></div></div>`;
   $("#back").onclick = home;
   if (service === "SPOUSE") {
     $("#tu").onchange = () => { $("#tm").disabled = $("#tu").checked; };
     document.querySelectorAll("#sk button").forEach((b) => (b.onclick = () => { document.querySelectorAll("#sk button").forEach((o) => o.setAttribute("aria-pressed", o === b)); }));
   }
-  $("#pay").onclick = () => pay(service);
+  $("#pay").onclick = () => (peeky ? peek(service) : pay(service));
 }
 
-async function pay(service) {
-  const x = t(), err = (m) => ($("#err").textContent = m), a = $("#da") ? $("#da").value : "", b = $("#db") ? $("#db").value : "";
-  if (service !== "TAROT" && !a) return err(x.needBirth);
-  if (service === "COMPATIBILITY" && !b) return err(x.needBirth);
+function collect(service, err) {
+  const x = t(), a = $("#da") ? $("#da").value : "", b = $("#db") ? $("#db").value : "";
+  if (service !== "TAROT" && !a) return err(x.needBirth), null;
+  if (service === "COMPATIBILITY" && !b) return err(x.needBirth), null;
   let extra = {};
   if (service === "SPOUSE") {
     const sk = document.querySelector("#sk button[aria-pressed=true]"), unknown = $("#tu").checked, tm = unknown ? "" : $("#tm").value;
-    if (!unknown && !tm) return err(x.needTime);
-    if (!sk) return err(x.needSeek);
+    if (!unknown && !tm) return err(x.needTime), null;
+    if (!sk) return err(x.needSeek), null;
     extra = { time: tm, place: Number($("#pl").value), seek: sk.dataset.v };
   }
-  if (!$("#ok").checked) return err(x.needAgree);
-  const btn = $("#pay"); btn.disabled = true; err(x.paying);
+  return { service, a, b, extra };
+}
+/* free preview first (Spouse, Today): the server sends only the free part; the rest is unlocked by paying */
+async function peek(service) {
+  const x = t(), err = (m) => ($("#err").textContent = m), c = collect(service, err); if (!c) return;
+  const btn = $("#pay"); btn.disabled = true; err(x.peekWait);
+  const r = await post("/web/peek", { service, a: c.a, ...c.extra, lang });
+  if (r.status !== 200) { btn.disabled = false; return err(r.status === 400 ? x.needBirth : x.failed); }
+  showPeek(c, r.j.peek);
+}
+function showPeek(c, pk) {
+  const x = t(), k = pk.kind === "today-peek" ? null : pk.ui.pk;
+  $("#out").innerHTML = `<div class="fade">${window.PeekView.html(pk, { lang, price: prices[c.service], agree: x.agreeAge })}</div>`;
+  window.scrollTo(0, 0);
+  const go = () => {
+    if (!$("#pkok").checked) { $("#pkerr").textContent = x.needAge; $("#pkbox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    $("#pkerr").textContent = ""; $("#pkgo").disabled = true; $("#pkgo2").disabled = true;
+    pay(c.service, c, (m) => { $("#pkerr").textContent = m; if (m !== x.paying) { $("#pkgo").disabled = false; $("#pkgo2").disabled = false; } });
+  };
+  $("#pkgo").onclick = go; $("#pkgo2").onclick = go;
+}
+
+async function pay(service, pre, errFn) {
+  const x = t(), err = errFn || ((m) => ($("#err").textContent = m));
+  const c = pre || collect(service, err); if (!c) return;
+  const { a, b, extra } = c;
+  if (!pre && !$("#ok").checked) return err(x.needAgree);
+  const btn = pre ? { disabled: false } : $("#pay"); btn.disabled = true; err(x.paying);
   try {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
     const r = await api("/web/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service, a, b, code: promo, ...extra }), signal: ctl.signal }); clearTimeout(timer);
@@ -148,7 +177,7 @@ async function pay(service) {
 /* ---------- after payment: confirm, then fetch the reading ---------- */
 async function result() {
   const q = qs(), x = t(), id = q.get("o"), service = q.get("v");
-  if (!/^[0-9a-f-]{36}$/.test(id || "") || !["TAROT", "COMPATIBILITY", "WEEKLY", "SPOUSE"].includes(service)) { $("#out").innerHTML = `<div class="note"><p>${esc(x.wrong)}</p><button class="ghost" id="h">${esc(x.again)}</button></div>`; $("#h").onclick = () => (location.href = location.pathname); return; }
+  if (!/^[0-9a-f-]{36}$/.test(id || "") || !["TAROT", "COMPATIBILITY", "WEEKLY", "SPOUSE", "TODAY"].includes(service)) { $("#out").innerHTML = `<div class="note"><p>${esc(x.wrong)}</p><button class="ghost" id="h">${esc(x.again)}</button></div>`; $("#h").onclick = () => (location.href = location.pathname); return; }
   $("#out").innerHTML = `<div class="note fade"><div class="spin"></div><p>${esc(x.waiting)}</p><p class="sub" id="slow"></p></div>`;
   const started = Date.now();
   for (;;) {
@@ -171,12 +200,13 @@ async function result() {
 /* ---------- renderers ---------- */
 const secs = (list) => list.map((s) => `<section><h2>${esc(s.icon)} ${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join("");
 const bars = (days) => `<div class="chart">${days.map((d) => `<i style="height:${Math.max(5, d.score)}%" title="${esc(d.label)} · ${d.score}"></i>`).join("")}</div>`;
-const mountView = (r) => { const V = r.kind === "tarot" ? window.TarotView : r.kind === "compat" ? window.CompatView : r.kind === "spouse" ? window.SpouseView : window.WeeklyView; V.mount($("#out"), r, { lang }); };
+const mountView = (r) => { const V = r.kind === "tarot" ? window.TarotView : r.kind === "compat" ? window.CompatView : r.kind === "spouse" ? window.SpouseView : r.kind === "today" ? window.TodayView : window.WeeklyView; V.mount($("#out"), r, { lang }); };
 function render(r, preview) {
   const x = t(); let h = "";
   if (r.kind === "tarot") h = window.TarotView.html(r, { lang });
   else if (r.kind === "compat") h = window.CompatView.html(r, { lang });
   else if (r.kind === "spouse") h = window.SpouseView.html(r, { lang });
+  else if (r.kind === "today") h = window.TodayView.html(r, { lang });
   else h = window.WeeklyView.html(r, { lang });
   const link = location.href;
   if (preview) { $("#out").innerHTML = `<div class="fade">${h}</div>`; mountView(r); return; }

@@ -3,20 +3,22 @@
   "use strict";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const L = {
-    e: { spark: "✦ ✧ ✦", title: "Springtime Readings", lead: "Pick a reading, pay securely, and read it right here on your phone.", pills: ["⚡ Ready right after payment", "🔒 Secure checkout"], tz: "Prices in SGD",
+    e: { spark: "✦ ✧ ✦", title: "Springtime Readings", lead: "Pick a reading. Each one says exactly what you give and what you get.", pills: ["⚡ Ready right after payment", "🔒 Secure checkout"], tz: "Prices in SGD", give: "You give", get: "You get", takes: "Takes", freePeek: "Free preview", unlockAt: "to unlock all", tryFree: "Try free",
       s: {
-        TAROT: { n: "One-Card Tarot Reading", d: "One card, drawn just for you, with a message for your love, career and money, plus a gentle suggestion and lucky notes.", c: ["No details needed", "Overall · Love · Career · Money"], w: "Draw my card" },
-        COMPATIBILITY: { n: "Compatibility Reading", d: "Two birthdays, one story. Western sun signs and BaZi pillars read together, with a love score, side-meters and advice for you two.", c: ["2 birthdays", "Star signs + BaZi"], w: "Read our story" },
-        SPOUSE: { n: "My Future Spouse", d: "Your birth date, time and place, read through BaZi: an illustrated portrait of the kind of person you may share your life with, how they think, where you may meet and the years to watch.", c: ["Date · time · place", "Illustrated portrait"], w: "Meet them", rb: "New" },
-        WEEKLY: { n: "Full Weekly Fortune", d: "Your next seven days, day by day: the week's theme, your brightest days, love, career, money, wellbeing and a tarot card for the week.", c: ["Your birthday", "7 days from today"], w: "Read my week", rb: "Most detailed" },
+        TODAY: { n: "Today's Little Secret", d: "A quick daily peek at what today is hiding for you: one tarot card, your mood of the day, and a hint for love, work and money, all from just your birthday.", give: "Your birthday. Nothing else.", get: "Today's card and mood, a lucky colour, plus love, career and money hints and a clue about your future partner.", time: "30 seconds", w: "Try free", rb: "New", free: true },
+        TAROT: { n: "One-Card Tarot", d: "Think of a question, pick one card, and get a clear message for today. It's the quickest way to get a gentle nudge when you're unsure.", give: "Nothing to type. Just pick a card.", get: "Your card and what it means (upright or reversed), with advice for love, career and money, and one small thing to try.", time: "1 minute", w: "Draw my card" },
+        COMPATIBILITY: { n: "Compatibility Reading", d: "Put two birthdays side by side and see how well you fit: where it comes easy, where you may clash, and how to look after each other.", give: "Two birthdays (yours and theirs). No birth time needed.", get: "A love score out of 100, three side-meters, your strengths together, likely friction points and advice for both of you.", time: "2 minutes", w: "Read our story" },
+        SPOUSE: { n: "My Future Spouse", d: "Your own BaZi (Chinese Four Pillars) birth chart, turned into a one-of-a-kind illustrated portrait and a story about the kind of person you may share life with.", give: "Your birthday, birth time if you know it, where you were born, and who you're hoping to meet.", get: "Their portrait and personality, what they're like to love, where you may meet, and the years that look luckiest.", time: "2 minutes", w: "Meet them", free: true },
+        WEEKLY: { n: "Full Weekly Fortune", d: "Your next seven days, day by day, so you know when to push ahead and when to rest.", give: "Your birthday.", get: "The week's theme, your brightest days, love, career, money, wellbeing and a tarot card for the week.", time: "1 minute", w: "Read my week", rb: "Most detailed" },
       },
       how: "How it works", st: ["Choose your reading", "Pay with PayNow or card", "Read it instantly"], trust: "Your birthday is never saved on our server. Readings are for reflection and entertainment.", ig: "Questions, or want to know more? Say hello on Instagram", choose: "Choose" },
-    z: { spark: "✦ ✧ ✦", title: "Springtime 占卜", lead: "选择一项解读，安全付款，直接在手机上阅读。", pills: ["⚡ 付款后即时阅读", "🔒 安全收银台"], tz: "价格以新加坡元计",
+    z: { spark: "✦ ✧ ✦", title: "Springtime 占卜", lead: "选择一项解读。每一项都写清楚你要提供什么、会得到什么。", pills: ["⚡ 付款后即时阅读", "🔒 安全收银台"], tz: "价格以新加坡元计", give: "你提供", get: "你会得到", takes: "耗时", freePeek: "免费先看", unlockAt: "解锁全部", tryFree: "免费试看",
       s: {
-        TAROT: { n: "单张塔罗解读", d: "为你抽一张牌，解读总体、爱情、事业与财运，并附小建议与幸运提示。", c: ["无需填写资料", "总体 · 爱情 · 事业 · 财运"], w: "抽我的牌" },
-        COMPATIBILITY: { n: "合盘解读", d: "输入两人生日，星座与八字合参，附缘分评分、三项侧面指标与相处建议。", c: ["两个生日", "星座 + 八字"], w: "读我们的故事" },
-        SPOUSE: { n: "我的未来另一半", d: "用你的出生日期、时间与地点，以八字推演：为你绘出未来另一半的画像，读懂 TA 的性格、可能相遇的场合，以及值得留意的年份。", c: ["日期 · 时间 · 地点", "手绘风画像"], w: "遇见 TA", rb: "新" },
-        WEEKLY: { n: "完整周运势", d: "从今天起的七天逐日解读：本周主题、最亮的日子、爱情、事业、财运、身心，以及本周一张塔罗牌。", c: ["你的生日", "未来 7 天"], w: "读我的这一周", rb: "最详尽" },
+        TODAY: { n: "今日小秘密", d: "只需生日，就能快速看看今天为你藏着什么：一张塔罗牌、今天的心情，以及爱情、事业与财运的小提示。", give: "你的生日，仅此而已。", get: "今日的牌与心情、幸运色，以及爱情、事业、财运提示，和一条关于未来另一半的线索。", time: "30 秒", w: "免费试看", rb: "新", free: true },
+        TAROT: { n: "单张塔罗", d: "想一个问题，抽一张牌，得到今天清晰的指引。心里没底时，这是最快的温柔提示。", give: "无需填写，抽一张牌就好。", get: "这张牌的含义（正位或逆位），附爱情、事业、财运建议，和一件可以试试的小事。", time: "1 分钟", w: "抽我的牌" },
+        COMPATIBILITY: { n: "合盘解读", d: "把两个生日放在一起，看你们有多合拍：哪里轻松、哪里可能摩擦，以及怎样照顾彼此。", give: "两个生日（你的和 TA 的），无需出生时间。", get: "100 分制的缘分评分、三项侧面指标、你们的共同优点、可能的摩擦点，以及给双方的建议。", time: "2 分钟", w: "读我们的故事" },
+        SPOUSE: { n: "我的未来另一半", d: "用你自己的八字命盘，生成一幅独一无二的插画画像，并讲述你可能共度一生的那个人。", give: "生日、出生时间（若知道）、出生地，以及你希望遇见的对象。", get: "TA 的画像与性格、和 TA 相爱的感觉、可能相遇的地点，以及最幸运的年份。", time: "2 分钟", w: "遇见 TA", free: true },
+        WEEKLY: { n: "完整周运势", d: "未来七天逐日解读，让你知道何时该冲、何时该歇。", give: "你的生日。", get: "本周主题、最亮的日子、爱情、事业、财运、身心，以及本周一张塔罗牌。", time: "1 分钟", w: "读我的这一周", rb: "最详尽" },
       },
       how: "如何进行", st: ["选择解读", "PayNow 或银行卡付款", "即时阅读"], trust: "你的生日不会保存在我们的服务器。解读仅供自我观照与娱乐。", ig: "有疑问，或想了解更多？欢迎到 Instagram 打个招呼", choose: "选择" },
   };
@@ -24,13 +26,14 @@
     TAROT: `<div class="fan"><i></i><i></i><i></i></div>`,
     COMPATIBILITY: `<div class="rings"><i>♉</i><i>☯︎</i><b>♥</b></div>`,
     SPOUSE: `<div class="sp">${window.SpousePortrait ? window.SpousePortrait.svg({ face: "oval", eyes: "almond", brows: "soft", nose: "small", mouth: "smile", hair: "#1b1916", hairstyle: "wavy", fringe: "curtain", cloth: "#D9776B", neckline: "v", skin: "#F2CBA8", earrings: true }) : ""}</div>`,
+    TODAY: `<div class="td"><i>✦</i><b>✦</b><i>✦</i></div>`,
     WEEKLY: `<div class="mini">${[52, 70, 88, 64, 78, 58, 44].map((h) => `<i style="height:${h}%"></i>`).join("")}</div>`,
   };
-  const cls = { TAROT: "s-tarot", COMPATIBILITY: "s-compat", SPOUSE: "s-spouse", WEEKLY: "s-week" };
+  const cls = { TODAY: "s-today", TAROT: "s-tarot", COMPATIBILITY: "s-compat", SPOUSE: "s-spouse", WEEKLY: "s-week" };
   function html(opt) {
     const T = L[opt && opt.lang === "z" ? "z" : "e"], pr = (opt && opt.prices) || {}, money = (c) => "S$" + (c / 100).toFixed(2);
     return `<div class="hv fade"><div class="top"><div class="spark">${T.spark}</div><h1>${esc(T.title)}</h1><p class="lead">${esc(T.lead)}</p><div class="pills">${T.pills.map((p) => `<span class="pill">${esc(p)}</span>`).join("")}</div></div>
-${["TAROT", "COMPATIBILITY", "SPOUSE", "WEEKLY"].map((k) => { const s = T.s[k]; return `<div class="svc ${cls[k]}"><div class="art">${art[k]}${s.rb ? `<span class="ribbon">${esc(s.rb)}</span>` : ""}</div><div class="body"><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="chips">${s.c.map((c) => `<span>${esc(c)}</span>`).join("")}</div><div class="buy"><div class="price">${money(pr[k])}<small>${esc(T.tz)}</small></div><button class="go" data-s="${k}">${esc(s.w)}</button></div></div></div>`; }).join("")}
+${["TODAY", "TAROT", "COMPATIBILITY", "SPOUSE", "WEEKLY"].map((k) => { const s = T.s[k]; return `<div class="svc ${cls[k]}"><div class="art">${art[k]}${s.rb ? `<span class="ribbon">${esc(s.rb)}</span>` : ""}</div><div class="body"><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><dl class="rows"><dt>${esc(T.give)}</dt><dd>${esc(s.give)}</dd><dt>${esc(T.get)}</dt><dd>${esc(s.get)}</dd><dt>${esc(T.takes)}</dt><dd>${esc(s.time)}</dd></dl><div class="buy"><div class="price">${s.free ? esc(T.freePeek) : money(pr[k])}<small>${s.free ? `${money(pr[k])} ${esc(T.unlockAt)}` : esc(T.tz)}</small></div><button class="go" data-s="${k}">${esc(s.w)}</button></div></div></div>`; }).join("")}
 <h3>${esc(T.how)}</h3><div class="steps">${T.st.map((s, i) => `<div class="st"><b>${i + 1}</b><span>${esc(s)}</span></div>`).join("")}</div>
 <p class="trust">${esc(T.trust)}</p>
 <div class="ig">${esc(T.ig)}<br><a href="https://instagram.com/springtime_daisies" target="_blank" rel="noopener">@springtime_daisies</a></div></div>`;
