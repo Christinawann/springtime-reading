@@ -63,13 +63,14 @@ const post = (path, body) => api(path, { method: "POST", headers: { "content-typ
 
 function setLang(l) { lang = l; const u = new URL(location.href); u.searchParams.set("l", l); history.replaceState(null, "", u); main(); }
 let promo = "", taps = 0, tapT = 0;
+try { promo = sessionStorage.getItem("sd_code") || ""; } catch { /* private mode */ }   // kept for this browser tab, so "get another reading" still has it
 // Hidden: press the "English" button 7 times (each press within 2.5 s of the last) to be asked for a discount code.
 function askCode() {
   const x = t(), o = document.createElement("div");
   o.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(40,28,20,.6);display:flex;align-items:center;justify-content:center;padding:20px";
   o.innerHTML = `<div style="background:#FBF5EC;border-radius:16px;padding:20px;max-width:320px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)"><label style="display:block;margin-bottom:8px;font-weight:600">${esc(x.code)}</label><input type="text" id="cdx" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #C9A36B;border-radius:10px;font-size:16px"><div style="display:flex;gap:10px;margin-top:14px;justify-content:flex-end"><button type="button" class="ghost" id="cdn">${esc(x.cancel)}</button><button type="button" class="cta" id="cdy">${esc(x.apply)}</button></div></div>`;
   document.body.appendChild(o); $("#cdx").focus();
-  const done = (v) => { o.remove(); if (v === null) return; promo = v.trim(); if (promo && $("#err")) $("#err").textContent = "✓ " + x.codeOn; };
+  const done = (v) => { o.remove(); if (v === null) return; promo = v.trim(); try { sessionStorage.setItem("sd_code", promo); } catch { /* ok */ } if (promo && $("#err")) $("#err").textContent = "✓ " + x.codeOn; };
   $("#cdn").onclick = () => done(null); $("#cdy").onclick = () => done($("#cdx").value); $("#cdx").onkeydown = (e) => { if (e.key === "Enter") done($("#cdx").value); };
 }
 $("#bEn").onclick = () => { const n = Date.now(); taps = n - tapT < 2500 ? taps + 1 : 1; tapT = n; if (taps >= 7) { taps = 0; askCode(); } if (lang !== "e") setLang("e"); };

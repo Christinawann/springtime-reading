@@ -34,7 +34,10 @@
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FBF5EC"); g.addColorStop(1, "#F1E2CB"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.strokeStyle = "#C9A36B"; x.lineWidth = 4; x.strokeRect(40, 40, W - 80, H - 80);
     const ff = 'Georgia,"Songti SC","Noto Serif CJK SC",serif'; x.textAlign = "center";
-    const svg = window.SpousePortrait.svg(r.spec).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'), img = new Image();
+    let svg = window.SpousePortrait.svg(r.spec);
+    if (!/^\s*<svg[^>]*xmlns=/.test(svg)) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');   // a second xmlns is an XML error that Safari refuses
+    svg = svg.replace("<svg", '<svg width="600" height="720"');   // Safari needs an explicit size to draw an SVG picture
+    const img = new Image();
     img.onload = () => {
       const pw = 560, ph = pw * 1.2, px = (W - pw) / 2, py = 150;
       x.save(); x.beginPath(); x.roundRect ? x.roundRect(px, py, pw, ph, [280, 280, 24, 24]) : x.rect(px, py, pw, ph); x.clip(); x.drawImage(img, px, py, pw, ph); x.restore();
