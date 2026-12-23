@@ -26,7 +26,7 @@ section h2{font-weight:400;font-size:18px;margin:0 0 6px;color:var(--ok)}section
 footer{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}footer a{color:var(--ok)}
 .note{background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:16px;text-align:center}
 .fade{animation:f .6s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-</style><link rel="stylesheet" href="compat_view.css?v=2"><link rel="stylesheet" href="tarot_view.css?v=1"><link rel="stylesheet" href="spouse_view.css?v=2"><link rel="stylesheet" href="reading_bg.css?v=3"></head><body><main>
+</style><link rel="stylesheet" href="compat_view.css?v=2"><link rel="stylesheet" href="tarot_view.css?v=1"><link rel="stylesheet" href="spouse_view.css?v=2"><link rel="stylesheet" href="peek_view.css?v=1"><link rel="stylesheet" href="reading_bg.css?v=3"></head><body><main>
 <header><img src="logo.png" alt="Springtime Daisies"><div class="lang"><button id="bEn" aria-pressed="true">English</button><button id="bZh" aria-pressed="false">中文</button></div></header>
 <div id="out"></div>
 <footer id="foot"></footer></main>
@@ -200,11 +200,14 @@ function parse() {
   const lang = p.get("l") === "z" ? "z" : "e";
   if (p.get("t")) { const a = p.get("t").split("."); if (a.length === 7 && /^[a-z]+_\d\d(_[a-z0-9_]+)?$/i.test(a[0])) return { kind: "t", lang, id: a[0], rev: a[1] === "1", pk: a.slice(2, 6).map(x => parseInt(x, 10) || 0), bi: parseInt(a[6], 10) || 0 }; }
   if (p.get("c")) { const a = p.get("c").split(".").map(x => parseInt(x, 10)); if (a.length === 11 && a.every(Number.isFinite) && a[0] < 12 && a[5] < 12) return { kind: "c", lang, n: a.slice(0, 10), seed: a[10] }; }
+  if (p.get("d")) { const a = p.get("d").split("."); if (a.length === 2 && /^\d{4}-\d\d-\d\d$/.test(a[0]) && /^\d{4}-\d\d-\d\d$/.test(a[1])) return { kind: "d", lang, b: a[0], day: a[1] }; }
   if (p.get("s")) { const ch = window.SpouseEngine.chartFromCode(p.get("s")); if (ch) return { kind: "s", lang, ch }; }
   return { kind: "none", lang };
 }
 const T = { e: { title: "Your reading", sub: "from the Springtime Oracle Box", up: "Upright", rev: "Reversed", cTitle: "Your compatibility reading", bad: "This link doesn't look right", welcome: "Welcome to Springtime Daisies", welcomeSub: "Scan the QR code on your receipt to see your reading here.", loadFail: "We couldn't load your reading", loadSub: "Please check your connection and try again.", badSub: "Please scan the QR code on your receipt again.", foot: "Made with care by Springtime Daisies", note: "For reflection and entertainment." },
             z: { title: "你的解读", sub: "来自 万物复苏 占卜小屋", up: "正位", rev: "逆位", cTitle: "你们的合盘解读", bad: "这个链接似乎不太对", welcome: "欢迎来到 Springtime Daisies", welcomeSub: "请扫描小票上的二维码，在这里查看你的解读。", loadFail: "暂时无法加载你的解读", loadSub: "请检查网络后重试。", badSub: "请重新扫描小票上的二维码。", foot: "Springtime Daisies 用心制作", note: "仅供参考与娱乐。" } };
+const jsLoaded = {};
+function loadJs(src) { return jsLoaded[src] || (jsLoaded[src] = new Promise((res, rej) => { const x = document.createElement("script"); x.src = src; x.onload = res; x.onerror = () => rej(new Error("load:" + src + " (offline?)")); document.head.appendChild(x); })); }
 async function render() {
   const st = parse(), t = T[st.lang], L = st.lang === "z" ? "" : "_en";
   document.documentElement.lang = st.lang === "z" ? "zh" : "en";
@@ -223,6 +226,11 @@ async function render() {
       out.innerHTML = `<div class="fade">${CompatView.html({ title: t.cTitle, sub: r.tierTitle, score: r.score, a: r.a, b: r.b, secMeters: r.secMeters, meters: r.meters, sections: r.sections, blessing: r.blessing }, { lang: st.lang })}</div>`;
       CompatView.mount(out, { title: t.cTitle, sub: r.tierTitle, score: r.score, a: r.a, b: r.b, secMeters: r.secMeters, meters: r.meters, sections: r.sections, blessing: r.blessing }, { lang: st.lang });
       document.title = t.cTitle + " · Springtime Daisies";
+    } else if (st.kind === "d") {
+      await loadJs("today_engine.js?v=1"); await loadJs("today_view.js?v=1");
+      const r = TodayEngine.todayReading(st.b, st.day, st.lang);
+      out.innerHTML = `<div class="fade">${TodayView.html(r, { lang: st.lang })}</div>`;
+      document.title = r.title + " · Springtime Daisies";
     } else if (st.kind === "s") {
       const r = SpouseEngine.spouseReading(st.ch, st.lang);
       out.innerHTML = `<div class="fade">${SpouseView.html(r, { lang: st.lang })}</div>`; SpouseView.mount(out, r, { lang: st.lang });
