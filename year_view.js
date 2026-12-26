@@ -50,7 +50,18 @@
   }
   function mount(el, r, opt) {
     const b = el.querySelector("#ypdf"); if (!b) return;
-    b.onclick = () => { try { localStorage.setItem("yearPrint", JSON.stringify({ r: r, lang: (opt && opt.lang) || "e", t: Date.now() })); } catch (e) { return window.print(); } const w = window.open("year_print.html", "_blank"); if (!w) location.href = "year_print.html"; };
+    const label = b.textContent, z = (opt && opt.lang) === "z";
+    const load = () => window.YearPdf ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "year_pdf.js?v=1"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+    const fallback = () => { try { localStorage.setItem("yearPrint", JSON.stringify({ r: r, lang: (opt && opt.lang) || "e", t: Date.now() })); } catch (e) { return window.print(); } const w = window.open("year_print.html", "_blank"); if (!w) location.href = "year_print.html"; };
+    b.onclick = async () => {
+      if (b.disabled) return; b.disabled = true;
+      try {
+        await load(); if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const res = await window.YearPdf.make(r, { lang: (opt && opt.lang) || "e" }, (n, N) => { b.textContent = (z ? "正在制作 PDF… " : "Making your PDF… ") + n + "/" + N; });
+        window.YearPdf.download(res.blob, "Springtime-2027-Year-Reading.pdf"); b.textContent = (z ? "✓ 已保存 · 再下载一次" : "✓ Saved · download again");
+      } catch (e) { b.textContent = label; fallback(); }
+      b.disabled = false;
+    };
   }
   window.YearView = { html, mount };
 })();
