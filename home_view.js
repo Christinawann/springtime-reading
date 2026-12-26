@@ -5,6 +5,7 @@
   const L = {
     e: { spark: "✦ ✧ ✦", title: "Springtime Readings", lead: "Pick a reading. Each one says exactly what you give and what you get.", pills: ["⚡ Ready right after payment", "🔒 Secure checkout"], tz: "Prices in SGD", give: "You give", get: "You get", takes: "Takes", freePeek: "Free preview", unlockAt: "to unlock all", tryFree: "Try free",
       s: {
+        YEAR: { n: "My 2027 Year Reading", d: "Your whole year, month by month. Your birth chart is matched against each month of 2027, with one tarot card for every month and plain-spoken advice, written for single or married life.", give: "Your birthday, birth time, birthplace, and whether you're single or married.", get: "A multi-page reading you can download: your chart, a 2027 overview, then 12 months with a tarot card, love, work, body, and good and slow-down days.", time: "2 minutes to read, keep forever", w: "See my year", rb: "New", free: true },
         TODAY: { n: "Today's Little Secret", d: "A quick daily peek at what today is hiding for you: one tarot card, your mood of the day, and a hint for love, work and money, all from just your birthday.", give: "Your birthday. Nothing else.", get: "Today's card and mood, a lucky colour, plus love, career and money hints and a clue about your future partner.", time: "30 seconds", w: "Try free", rb: "New", free: true },
         TAROT: { n: "One-Card Tarot", d: "Think of a question, pick one card, and get a clear message for today. It's the quickest way to get a gentle nudge when you're unsure.", give: "Nothing to type. Just pick a card.", get: "Your card and what it means (upright or reversed), with advice for love, career and money, and one small thing to try.", time: "1 minute", w: "Draw my card" },
         COMPATIBILITY: { n: "Compatibility Reading", d: "Put two birthdays side by side and see how well you fit: where it comes easy, where you may clash, and how to look after each other.", give: "Two birthdays (yours and theirs). No birth time needed.", get: "A love score out of 100, three side-meters, your strengths together, likely friction points and advice for both of you.", time: "2 minutes", w: "Read our story" },
@@ -14,6 +15,7 @@
       how: "How it works", st: ["Choose your reading", "Pay with PayNow or card", "Read it instantly"], trust: "Your birthday is never saved on our server. Readings are for reflection and entertainment.", ig: "Questions, or want to know more? Say hello on Instagram", choose: "Choose" },
     z: { spark: "✦ ✧ ✦", title: "Springtime 占卜", lead: "选择一项解读。每一项都写清楚你要提供什么、会得到什么。", pills: ["⚡ 付款后即时阅读", "🔒 安全收银台"], tz: "价格以新加坡元计", give: "你提供", get: "你会得到", takes: "耗时", freePeek: "免费先看", unlockAt: "解锁全部", tryFree: "免费试看",
       s: {
+        YEAR: { n: "我的 2027 年度运势", d: "你的一整年，逐月解读。用你的命盘对照 2027 年每一个月，每月配一张塔罗牌和直白的建议，分单身与已婚两种版本。", give: "你的生日、出生时间、出生地，以及你是单身还是已婚。", get: "一份可下载的多页解读：你的命盘、2027 年总览，再加 12 个月，每月有塔罗牌、感情、工作、身体，以及好日子与放慢的日子。", time: "阅读约 2 分钟，可长期保存", w: "看我的这一年", rb: "新", free: true },
         TODAY: { n: "今日小秘密", d: "只需生日，就能快速看看今天为你藏着什么：一张塔罗牌、今天的心情，以及爱情、事业与财运的小提示。", give: "你的生日，仅此而已。", get: "今日的牌与心情、幸运色，以及爱情、事业、财运提示，和一条关于未来另一半的线索。", time: "30 秒", w: "免费试看", rb: "新", free: true },
         TAROT: { n: "单张塔罗", d: "想一个问题，抽一张牌，得到今天清晰的指引。心里没底时，这是最快的温柔提示。", give: "无需填写，抽一张牌就好。", get: "这张牌的含义（正位或逆位），附爱情、事业、财运建议，和一件可以试试的小事。", time: "1 分钟", w: "抽我的牌" },
         COMPATIBILITY: { n: "合盘解读", d: "把两个生日放在一起，看你们有多合拍：哪里轻松、哪里可能摩擦，以及怎样照顾彼此。", give: "两个生日（你的和 TA 的），无需出生时间。", get: "100 分制的缘分评分、三项侧面指标、你们的共同优点、可能的摩擦点，以及给双方的建议。", time: "2 分钟", w: "读我们的故事" },
@@ -27,13 +29,14 @@
     COMPATIBILITY: `<div class="rings"><i>♉</i><i>☯︎</i><b>♥</b></div>`,
     SPOUSE: `<div class="sp">${window.SpousePortrait ? window.SpousePortrait.svg({ face: "oval", eyes: "almond", brows: "soft", nose: "small", mouth: "smile", hair: "#1b1916", hairstyle: "wavy", fringe: "curtain", cloth: "#D9776B", neckline: "v", skin: "#F2CBA8", earrings: true }) : ""}</div>`,
     TODAY: `<div class="td"><i>✦</i><b>✦</b><i>✦</i></div>`,
+    YEAR: `<div class="yr"><i>丁</i><b>2027</b><i>未</i></div>`,
     WEEKLY: `<div class="mini">${[52, 70, 88, 64, 78, 58, 44].map((h) => `<i style="height:${h}%"></i>`).join("")}</div>`,
   };
-  const cls = { TODAY: "s-today", TAROT: "s-tarot", COMPATIBILITY: "s-compat", SPOUSE: "s-spouse", WEEKLY: "s-week" };
+  const cls = { TODAY: "s-today", TAROT: "s-tarot", COMPATIBILITY: "s-compat", SPOUSE: "s-spouse", WEEKLY: "s-week", YEAR: "s-year" };
   function html(opt) {
     const T = L[opt && opt.lang === "z" ? "z" : "e"], pr = (opt && opt.prices) || {}, money = (c) => "S$" + (c / 100).toFixed(2);
     return `<div class="hv fade"><div class="top"><div class="spark">${T.spark}</div><h1>${esc(T.title)}</h1><p class="lead">${esc(T.lead)}</p><div class="pills">${T.pills.map((p) => `<span class="pill">${esc(p)}</span>`).join("")}</div></div>
-${["TODAY", "TAROT", "COMPATIBILITY", "SPOUSE", "WEEKLY"].map((k) => { const s = T.s[k]; return `<div class="svc ${cls[k]}"><div class="art">${art[k]}${s.rb ? `<span class="ribbon">${esc(s.rb)}</span>` : ""}</div><div class="body"><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><dl class="rows"><dt>${esc(T.give)}</dt><dd>${esc(s.give)}</dd><dt>${esc(T.get)}</dt><dd>${esc(s.get)}</dd><dt>${esc(T.takes)}</dt><dd>${esc(s.time)}</dd></dl><div class="buy"><div class="price">${s.free ? esc(T.freePeek) : money(pr[k])}<small>${s.free ? `${money(pr[k])} ${esc(T.unlockAt)}` : esc(T.tz)}</small></div><button class="go" data-s="${k}">${esc(s.w)}</button></div></div></div>`; }).join("")}
+${["TODAY", "YEAR", "TAROT", "COMPATIBILITY", "SPOUSE", "WEEKLY"].map((k) => { const s = T.s[k]; return `<div class="svc ${cls[k]}"><div class="art">${art[k]}${s.rb ? `<span class="ribbon">${esc(s.rb)}</span>` : ""}</div><div class="body"><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><dl class="rows"><dt>${esc(T.give)}</dt><dd>${esc(s.give)}</dd><dt>${esc(T.get)}</dt><dd>${esc(s.get)}</dd><dt>${esc(T.takes)}</dt><dd>${esc(s.time)}</dd></dl><div class="buy"><div class="price">${s.free ? esc(T.freePeek) : money(pr[k])}<small>${s.free ? `${money(pr[k])} ${esc(T.unlockAt)}` : esc(T.tz)}</small></div><button class="go" data-s="${k}">${esc(s.w)}</button></div></div></div>`; }).join("")}
 <h3>${esc(T.how)}</h3><div class="steps">${T.st.map((s, i) => `<div class="st"><b>${i + 1}</b><span>${esc(s)}</span></div>`).join("")}</div>
 <p class="trust">${esc(T.trust)}</p>
 <div class="ig">${esc(T.ig)}<br><a href="https://instagram.com/springtime_daisies" target="_blank" rel="noopener">@springtime_daisies</a></div></div>`;

@@ -52,6 +52,31 @@
   ${unlockBox({ moreH: u.lockTitle, moreP: "", list: u.lockList, unlock: u.unlock, once: u.once }, opt.price, opt.agree)}
   <p class="cxnote">${esc(u.foot)}</p><div style="height:70px"></div>${bar({ unlock: u.unlock, barSub: u.barSub }, opt.price)}</div>`;
   }
-  function html(p, opt) { return p.kind === "today-peek" ? today(p, opt) : spouse(p, opt); }
+  function year(r, opt) {
+    const zh = opt.lang === "z", u = r.ui, k = u.pk, c = r.chart, max = Math.max(1, ...c.elements.map((e) => e[1])), j = r.jan;
+    const pu = Object.assign({}, k, { list: r.list, moreH: k.moreH, moreP: k.moreP });
+    return `<div class="cx yx pk ypk">
+  <div class="hero"><div class="eyebrow">${esc(u.eyebrow)} · <b class="pkfree">${esc(k.free)}</b></div><div class="cname">${esc(r.title)}</div><p class="sub" style="margin:4px 0 0">${esc(r.sub)}</p></div>
+  <h3>${esc(u.chartH)}</h3>
+  <div class="ypil">${c.pillars.map((p) => `<div><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`).join("")}</div>
+  <div class="advice"><p style="margin:0"><b>${esc(u.dmH)} · ${esc(c.dm)}.</b> ${esc(c.dmText)}</p></div>
+  <div class="yel" style="margin-top:10px">${c.elements.map(([n, v]) => `<div><span>${esc(n)}</span><i><u style="width:${Math.round((v / max) * 100)}%"></u></i><em>${v}</em></div>`).join("")}</div>
+  ${c.missing.map((m) => `<p class="cxnote" style="text-align:left">${esc(m)}</p>`).join("")}
+  <p style="margin:8px 0">${esc(c.strengthText)}</p>
+  <h3>${esc(u.balYearH)}</h3><div class="advice"><p style="margin:0">${esc(c.balance.text)}</p></div>
+  <div class="mcol"><b>${esc(u.luckyYearH)}:</b> ${c.balance.colours.map((x) => `<span class="sw"><i style="background:${esc(x.hex)}"></i>${esc(x.name)}</span>`).join("")}</div>${c.method ? `<p class="cxnote" style="text-align:left">${esc(c.method)}</p>` : ""}
+  <h3>${esc(u.ovH)}</h3><p class="cxnote" style="text-align:left;margin-top:0">${esc(u.ovSub)}</p>
+  <div class="star"><span class="ti">✦</span><div>${esc(r.overview.text)}</div></div>
+  <div class="star" style="margin-top:10px"><span class="ti">♥</span><div>${esc(r.overview.love)}</div></div>
+  <div class="star" style="margin-top:10px"><span class="ti">☯</span><div>${esc(r.overview.zodiac)}</div></div>
+  <h3>${esc(j.name)} · ${esc(j.pillar)} · ${esc(j.animal)}${zh ? "月" : " month"}</h3><p class="mt" style="font-style:italic;color:var(--rose);margin:0">${esc(j.theme)}</p>
+  <div class="advice"><p style="margin:0">${esc(j.open)}</p></div><div class="topic t-love"><span class="ti">♥</span><div><p>${esc(j.love)}</p></div></div>
+  <h3>${esc(k.moreH)}</h3>
+  ${lockBox({ key: "jan", title: r.janLock.title, head: "", n: 28 }, zh, u)}
+  ${r.locks.map((l) => lockBox(l, zh, u)).join("")}
+  ${unlockBox(pu, opt.price, opt.agree)}
+  <p class="cxnote">${esc(u.foot)}</p><div style="height:70px"></div>${bar(k, opt.price)}</div>`;
+  }
+  function html(p, opt) { return p.kind === "today-peek" ? today(p, opt) : p.kind === "year-peek" ? year(p, opt) : spouse(p, opt); }
   window.PeekView = { html };
 })();
