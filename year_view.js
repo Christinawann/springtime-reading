@@ -25,20 +25,19 @@
   <div class="ybt"><div><b>${esc(u.bestH)}</b><p>${o.best.map(name).map(esc).join(z ? "、" : ", ")}</p></div><div><b>${esc(u.toughH)}</b><p>${o.tough.map(name).map(esc).join(z ? "、" : ", ")}</p></div></div>${foot(u, n, N)}</section>`;
   }
   function month(m, r, u, z) {
-    const c = m.card, love = r.married ? u.loveM : u.loveS;
+    const c = m.card, love = r.married ? u.loveM : u.loveS, B = m.balance, row = (l, t) => `<div class="row"><b class="lab">${esc(l)}</b><div>${t}</div></div>`;
     return `<article class="ym"><div class="mh"><div class="mn">${esc(m.name)}<small>2027</small></div><div class="mp"><b>${esc(m.pillar)}</b> · ${esc(m.animal)}${z ? "月" : " month"}</div><div class="me" title="${esc(m.easeLabel)}">${dots(m.ease)} <span>${esc(m.easeLabel)}</span></div></div>
-  <p class="mt">${esc(m.theme)}</p><p>${esc(m.open)}</p>
+  <p class="mt">${esc(m.theme)}</p><p class="mo">${esc(m.open)}</p>
   <div class="mc"><img src="${esc(c.id)}.jpg" alt="${esc(c.name)}"${c.rev ? ' class="rev"' : ""}><div><b>${esc(u.cardH)}: ${esc(c.name)} (${esc(c.rev ? u.rev : u.up)})</b><p>${esc(c.general)}</p><p><em>${esc(z ? "感情" : "Love")}:</em> ${esc(c.love)} <em>${esc(z ? "工作与财运" : "Work")}:</em> ${esc(c.work)}</p></div></div>
-  <div class="mbal"><h4>${esc(u.balH)}</h4><p>${esc(m.balance.verdict)}</p>
-   <p><b>${esc(u.addH)} ${esc(m.balance.need)}:</b> ${esc(m.balance.add[0])}; ${esc(m.balance.add[1])}.</p>${m.balance.ease ? `<p><b>${esc(u.easeH2)}:</b> ${esc(m.balance.ease)}</p>` : ""}
-   <div class="mcol"><b>${esc(u.luckyH)}:</b> ${m.balance.colours.map(sw).join("")}${m.balance.avoid.length ? ` <b class="mav">${esc(u.avoidH)}:</b> ${m.balance.avoid.map(sw).join("")}` : ""}</div><p class="ysm">${esc(m.balance.tip)}</p></div>
-  <p><b>${esc(love)}.</b> ${esc(m.love)}</p><p><b>${esc(u.workH)}.</b> ${esc(m.work)}</p><p><b>${esc(u.bodyH)}.</b> ${esc(m.body)}</p>
-  <p class="mtry"><b>${esc(u.tryH)}:</b> ${esc(m.tryIt)} <b>${esc(u.skipH)}:</b> ${esc(m.skipIt)}</p>
-  <p class="mdays"><b>${esc(u.goodH)}:</b> ${esc(days(m.good, z))} &nbsp; <b>${esc(u.slowH)}:</b> ${esc(days(m.slow, z))}</p><p class="ysm">${esc(u.shifts)}: ${z ? `${m.m} 月 ${m.shift} 日 ${esc(m.shiftTime)}` : `${esc(m.name)} ${m.shift}, ${esc(m.shiftTime)}`}</p></article>`;
+  <div class="mbal"><h4>${esc(u.balH)}</h4><p>${esc(B.verdict)}</p>
+   <p><b>${esc(u.addH)} ${esc(B.need)}:</b> ${esc(B.add[0])}; ${esc(B.add[1])}.</p>${B.ease ? `<p><b>${esc(u.easeH2)}:</b> ${esc(B.ease)}</p>` : ""}
+   <div class="mcol"><b>${esc(u.luckyH)}:</b> ${B.colours.map(sw).join("")}${B.avoid.length ? ` <b class="mav">${esc(u.avoidH)}:</b> ${B.avoid.map(sw).join("")}` : ""}</div><p class="ysm">${esc(B.tip)}</p></div>
+  <div class="rows">${row(love, esc(m.love))}${row(u.workH, esc(m.work))}${row(u.bodyH, esc(m.body))}${row(u.tryH + " / " + u.skipH, `<b>${esc(u.tryH)}:</b> ${esc(m.tryIt)} <b>${esc(u.skipH)}:</b> ${esc(m.skipIt)}`)}${row(u.goodH, esc(days(m.good, z)) + ` &nbsp;<b>${esc(u.slowH)}:</b> ${esc(days(m.slow, z))}`)}</div>
+  <p class="ysm">${esc(u.shifts)}: ${z ? `${m.m} 月 ${m.shift} 日 ${esc(m.shiftTime)}` : `${esc(m.name)} ${m.shift}, ${esc(m.shiftTime)}`}</p></article>`;
   }
   const foot = (u, n, N) => `<footer class="yfoot"><span>Springtime Daisies · 2027</span><span>${n} / ${N}</span></footer>`;
   function html(r, opt) {
-    const z = (opt && opt.lang) === "z", u = r.ui, logo = (opt && opt.logo) || "logo.png", N = 16;
+    const z = (opt && opt.lang) === "z", pr = !!(opt && opt.print), u = r.ui, logo = (opt && opt.logo) || "logo.png", N = 16;
     const b = r.born || {}, pages = [];
     pages.push(`<section class="yp ycover"><img src="${esc(logo)}" alt="" class="ylogo"><div class="yeye">${esc(u.eyebrow)}</div><h1>${esc(u.title)}</h1><p class="ysub">${esc(u.coverSub)}</p>
   <div class="ydl"><div><small>${esc(u.born)}</small><b>${esc(b.date)}${b.time ? " " + esc(b.time) : ""}</b></div><div><small>${esc(u.placeL)}</small><b>${esc(b.place)}</b></div><div><small>${esc(u.status)}</small><b>${esc(r.married ? u.married : u.single)}</b></div><div><small>${esc(u.dmH)}</small><b>${esc(r.chart.dm)}</b></div></div>
@@ -46,8 +45,12 @@
     pages.push(chartPage(r, u, z, 2, N), overviewPage(r, u, z, 3, N));
     for (let i = 0; i < 12; i++) pages.push(`<section class="yp ymp">${month(r.months[i], r, u, z)}${foot(u, 4 + i, N)}</section>`);
     pages.push(`<section class="yp yend"><h2>${esc(u.closeH)}</h2><p class="yclose">${esc(r.close)}</p><div class="bless"><img src="${esc(logo)}" alt=""></div><p class="ysm">${esc(u.foot)}</p>${foot(u, N, N)}</section>`);
+    if (pr) return `<div class="yx yprint">${pages.map((p) => p.replace(/^<section class="yp/, '<section class="yp').replace(/<section class="yp([^"]*)">/, `<section class="yp$1"><div class="yhead">Springtime Daisies · ${esc(u.title)}</div>`)).join("")}</div>`;
     return `<div class="cx yx"><div class="ybar"><button class="cta" id="ypdf" type="button">⬇ ${esc(u.save)}</button><small>${esc(u.saveHint)}</small></div>${pages.join("")}</div>`;
   }
-  function mount(el) { const b = el.querySelector("#ypdf"); if (b) b.onclick = () => window.print(); }
+  function mount(el, r, opt) {
+    const b = el.querySelector("#ypdf"); if (!b) return;
+    b.onclick = () => { try { localStorage.setItem("yearPrint", JSON.stringify({ r: r, lang: (opt && opt.lang) || "e", t: Date.now() })); } catch (e) { return window.print(); } const w = window.open("year_print.html", "_blank"); if (!w) location.href = "year_print.html"; };
+  }
   window.YearView = { html, mount };
 })();

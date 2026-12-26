@@ -1,0 +1,23 @@
+/* Clean print page for the 2027 Year Reading. No glass effects, no animations, no flex/fixed boxes on page level, so every browser paginates the same. */
+html,body{margin:0;background:#EFE6D6;color:#4A3427;font-family:Georgia,"Noto Serif SC","Songti SC","Source Han Serif SC","Times New Roman",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ptool{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:#4A3427;color:#F7EBD3;font-size:14px;text-align:center}
+.ptool button{background:#C9A36B;border:0;color:#2c1b10;font:700 16px Georgia,serif;padding:10px 22px;border-radius:99px;cursor:pointer}.ptool button[disabled]{opacity:.5}.ptool a{color:#F2E0BF}
+#doc{max-width:210mm;margin:14px auto;padding:0 8px;box-sizing:border-box}
+.yprint .yp{position:static;background:#FFFDF9;border:1px solid #C9A36B;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:12mm 13mm 8mm;margin:0 0 14px;font-size:10.5pt;line-height:1.42;overflow:visible}
+.yprint .yhead{font-size:8.5pt;letter-spacing:2px;text-transform:uppercase;color:#C9707F;text-align:center;border-bottom:1px solid #C9A36B;padding-bottom:2mm;margin-bottom:4mm}
+.yprint .yfoot{position:static;display:flex;justify-content:space-between;margin-top:5mm;padding-top:2mm;border-top:1px solid rgba(201,163,107,.6);font-size:8.5pt;break-before:avoid;page-break-before:avoid;color:#8A7566}
+.yprint h1{font-size:30pt;margin:8mm 0 3mm}.yprint h2{font-size:19pt}.yprint .ycover{display:block;text-align:center;padding-top:24mm}.yprint .ylogo{height:28mm}
+.yprint .ydl{margin:10mm 0}.yprint .ypil b{font-size:22pt}
+.yprint .ymp .mn{font-size:21pt}.yprint .mh{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;border-bottom:1px solid rgba(201,163,107,.6);padding-bottom:2mm;margin-bottom:3mm}
+.yprint .mc{margin:3mm 0;padding:2.5mm}.yprint .mc img{width:17mm}.yprint .mc p{font-size:9.6pt;margin:1mm 0}.yprint .mbal{margin:3mm 0;padding:2.5mm 4mm}.yprint .mbal p{margin:1.2mm 0}.yprint .mbal h4{font-size:10pt}.yprint .mt{margin:1mm 0}.yprint .ysm{font-size:8.5pt;margin:1mm 0}.yprint .mcol{margin:1.5mm 0;font-size:10pt}
+.yprint .rows{margin-top:3mm}.yprint .row{display:grid;grid-template-columns:30mm 1fr;gap:5mm;padding:1.6mm 0;border-top:1px solid rgba(201,163,107,.35)}.yprint .row .lab{font-size:9.5pt}
+.yprint .yend .yclose{font-size:14pt;line-height:1.75}
+.yprint .sw i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff}.ptool{display:none}
+  #doc{max-width:none;margin:0;padding:0}
+  .yprint .yp{box-shadow:none;border:0;border-radius:0;margin:0;padding:0;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  .yprint .yp:last-child{break-after:auto;page-break-after:auto}
+  .yprint .yfoot{margin-top:4mm}
+}

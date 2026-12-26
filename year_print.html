@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Springtime Daisies · 2027 Year Reading</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="year_view.css?v=6"><link rel="stylesheet" href="year_print.css?v=2"></head>
+<body><div class="ptool"><button id="go" type="button" disabled>…</button><a id="back" href="shop.html">←</a><span id="hint"></span></div><div id="doc"></div>
+<script src="year_view.js?v=6"></script>
+<script>
+(function () {
+  var doc = document.getElementById("doc"), go = document.getElementById("go"), hint = document.getElementById("hint"), raw = null;
+  try { raw = localStorage.getItem("yearPrint"); localStorage.removeItem("yearPrint"); } catch (e) {}   // read once, then wipe: birth data never stays in the browser
+  var d = null; try { d = raw && JSON.parse(raw); } catch (e) {}
+  var z = d && d.lang === "z";
+  document.getElementById("back").textContent = z ? "← 返回我的解读" : "← Back to my reading";
+  if (!d || !d.r || Date.now() - d.t > 3600000) {
+    go.style.display = "none"; hint.textContent = z ? "请回到你的解读页面，再点一次“存为 PDF”。" : "Please go back to your reading and tap Save as PDF again.";
+    return;
+  }
+  doc.innerHTML = window.YearView.html(d.r, { lang: d.lang, print: true });
+  document.title = (z ? "2027 年度运势解读" : "2027 Year Reading") + " · Springtime Daisies";
+  go.textContent = z ? "⬇ 存为 PDF / 打印" : "⬇ Save as PDF / Print";
+  hint.textContent = z ? "在打印窗口选择“另存为 PDF”，纸张选 A4，不要勾选页眉页脚。" : "In the print window choose Save as PDF, paper A4, and untick Headers and footers.";
+  var imgs = [].slice.call(doc.querySelectorAll("img")), left = imgs.length, done = function () { if (--left <= 0) go.disabled = false; };
+  if (!left) go.disabled = false; imgs.forEach(function (i) { if (i.complete) done(); else { i.onload = done; i.onerror = done; } });
+  go.onclick = function () { window.print(); };
+})();
+</script></body></html>
